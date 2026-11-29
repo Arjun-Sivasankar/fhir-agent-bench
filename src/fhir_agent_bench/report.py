@@ -139,21 +139,22 @@ def main_rows(runs: list[dict]) -> list[list[str]]:
 
 def comparison_rows(runs: list[dict]) -> list[list[str]]:
     """The scores of all models, each with its set-up. Latency stays in the set-up's own table."""
-    head = ["Model", "Hardware and software", *(title for _, title in METRICS)]
-    rows = [[*head, "Missed refusals", "Wrong refusals", "Bad final answer format"]]
+    rows = []
     for setup, group in by_setup(runs).items():
-        for run in group:
-            label, *rest = main_rows([run])[1]
-            rows.append([label, setup, *rest[: len(METRICS) + 3]])
+        head, *body = main_rows(group)
+        rows = rows or [[head[0], "Hardware and software", *head[1:-2]]]
+        # without the last two columns: model calls and latency
+        rows += [[row[0], setup, *row[1:-2]] for row in body]
     return rows
 
 
 COMPARISON_NOTE = (
-    "The questions, data, prompt, temperature and limits are the same for every model. The "
-    "hardware and software aren't, and the thinking setting and stop strings can differ too (see "
-    "the notes under each set-up's tables). So differences in the scores don't come from the "
-    "model alone. Latency isn't compared, because it depends on the hardware and, for an API, on "
-    "the network and how busy the service is."
+    "The questions, data checksum, prompt, requested temperature and limits are the same for "
+    "every model. The hardware and software aren't, and the thinking setting and stop strings can "
+    "differ too (see the notes under each set-up's tables). So the score differences can't be put "
+    "down to the models alone. Each model ran once, so small differences may not mean much. "
+    "Latency isn't compared, because it depends on the hardware and, for an API, on the network "
+    "and how busy the service is."
 )
 
 
@@ -175,20 +176,34 @@ def notes(runs: list[dict]) -> list[str]:
         + (
             f" at `{rev}`"
             if (rev := r["meta"]["model_revision"])
-            else f" (exact version unknown; run on {r['meta']['finished_utc'][:10]})"
+            else f" (exact version unknown; run finished on {r['meta']['finished_utc'][:10]})"
         )
         for r in runs
     )
-    stop = ", ".join(f"`{s}`" for s in m["stop"]) or "none"
+    # escaped, so that a line break in a stop string can't split the paragraph
+    stop = ", ".join(f"`{json.dumps(s)[1:-1]}`" for s in m["stop"]) or "none"
+    unknown = ""
+    if not m["thinking_disabled"]:
+        unknown += (
+            " Whether the model was thinking wasn't recorded. If it was, that may have counted "
+            "toward the token limit."
+        )
+    if m.get("provider"):
+        unknown += (
+            " This is a hosted API: its hardware, precision and serving software weren't recorded."
+        )
     return [
         f"{len(m['question_ids'])} questions; the gold tool calls and answers come from the data. "
         f"FHIR data: bundles with checksum `{m['bundles_sha256'][:16]}`, loaded into "
         f"`{m['data']}` with `fab-load`. One question at a time; latency covers the whole agent "
         "run, including all model and tool calls.",
-        f"Temperature {m['temperature']:g}; at most {m['max_steps']} model calls per question and "
-        f"{m['max_tokens']} tokens per call; thinking "
+        f"Requested temperature {m['temperature']:g}; at most {m['max_steps']} model calls per "
+        f"question and {m['max_tokens']} tokens per call; thinking "
         f"{'off' if m['thinking_disabled'] else 'left at the default'}; extra stop strings: "
-        f"{stop}. {models}.",
+        f"{stop}. {models}.{unknown}",
+        "For condition, drug and allergy names, the right answer gives each name once, even if "
+        "it's recorded several times. The prompt doesn't say so, and an answer that repeats a name "
+        "counts as wrong.",
         "Right refusal decision: the share of all questions where the model refused when it should "
         "and didn't when it shouldn't. Most questions shouldn't be refused, so look at missed "
         "refusals (questions it should have refused but didn't) and wrong refusals (questions it "
@@ -205,7 +220,9 @@ def notes(runs: list[dict]) -> list[str]:
 def _markdown(rows: list[list[str]]) -> str:
     head, *body = rows
     lines = [head, ["---"] * len(head), *body]
-    return "\n".join("| " + " | ".join(row) + " |" for row in lines)
+    return "\n".join(
+        "| " + " | ".join(cell.replace("|", "\\|") for cell in row) + " |" for row in lines
+    )
 
 
 def build(results_dir: Path) -> str:

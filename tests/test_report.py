@@ -1,11 +1,13 @@
 """Results tables and page, built from small result files."""
 
+import html
 import json
 import re
 
 import pytest
 
 from fhir_agent_bench.report import (
+    COMPARISON_NOTE,
     END,
     NO_RESULTS,
     RUNS,
@@ -95,6 +97,18 @@ def test_how_wrong_formats_count_is_explained(results):
         assert text in build(results) and text in build_page(results)
 
 
+def test_how_repeated_names_count_is_explained(results):
+    text = "an answer that repeats a name counts as wrong"
+    assert text in build(results) and text in build_page(results)
+
+
+def test_unusual_names_and_stop_strings_keep_the_layout(results):
+    _write(results, NAMES[3], 4, **{**API, "hardware": "hosted | API"}, stop=["\n\n"])
+    text = build(results)
+    assert f"| {RUNS[3][0]} | hosted \\| API; Some API | 0.900 |" in text
+    assert "extra stop strings: `\\n\\n`." in text
+
+
 def test_missed_and_wrong_refusals_have_their_own_columns(results):
     head = next(line for line in build(results).splitlines() if line.startswith("| Model | Right"))
     columns = [c.strip() for c in head.strip("|").split("|")]
@@ -173,7 +187,12 @@ def test_each_machine_and_server_gets_its_own_tables(results, other):
     assert build_page(results).count("<h2>Results: ") == 2
 
 
-API = {"hardware": "hosted API", "backend": "Some API", "model_revision": ""}
+API = {
+    "hardware": "hosted API",
+    "backend": "Some API",
+    "model_revision": "",
+    "provider": "some-api",
+}
 
 
 @pytest.mark.parametrize("key", SHARED)
@@ -200,15 +219,22 @@ def test_models_on_different_set_ups_are_compared_without_latency(results):
     text, page = build(results), build_page(results)
     table, mac, api = text.split("**Hardware and software: ")
     assert table.startswith("**All models**")
-    assert f"| {RUNS[0][0]} | Mac <M4>; mlx | 0.900 | 0.800 | 0.100 | 0.750 | 4 | 5 | 1 |" in table
     assert (
-        f"| {RUNS[3][0]} | hosted API; Some API | 0.900 | 0.800 | 0.400 | 0.750 | 4 | 5 | 1 |"
-        in table
-    )
-    assert "4.2 / 9.9" not in table and "don't come from the model alone" in table
+        "| Model | Hardware and software | Right tools | Right arguments | Right answer "
+        "| Right refusal decision | Missed refusals | Wrong refusals | Bad final answer format "
+        "| Cut off | Failed runs |\n"
+    ) in table
+    scores = "0.900 | 0.800 | 0.100 | 0.750 | 4 | 5 | 1 | 2 | 1 |\n"
+    assert f"| {RUNS[0][0]} | Mac <M4>; mlx | {scores}" in table
+    scores = "0.900 | 0.800 | 0.400 | 0.750 | 4 | 5 | 1 | 2 | 4 |\n"
+    assert f"| {RUNS[3][0]} | hosted API; Some API | {scores}" in table
+    assert "4.2 / 9.9" not in table and COMPARISON_NOTE in table
+    assert html.escape(COMPARISON_NOTE) in page and "<td>Mac &lt;M4&gt;; mlx</td>" in page
+    for text_ in ("Whether the model was thinking wasn't recorded", "This is a hosted API"):
+        assert text_ in api and text_ not in mac and html.escape(text_) in page
     assert "thinking off; extra stop strings: `<|endoftext|>`." in mac
     assert "thinking left at the default; extra stop strings: none." in api
-    version = "(exact version unknown; run on 2026-11-29)"
+    version = "(exact version unknown; run finished on 2026-11-29)"
     assert f"{RUNS[3][0]}: `{RUNS[3][2]}` {version}" in api
     assert "<h2>All models</h2>" in page and "<td>hosted API; Some API</td>" in page
 
