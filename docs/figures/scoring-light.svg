@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 602" width="820" height="602" role="img" aria-label="How the answer to q834 was scored">
+<rect width="820" height="602" rx="12" fill="#fcfcfb"/>
+<text x="24" y="38" font-size="20" font-weight="650" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" text-anchor="start" fill="#0b0b0b">How one answer is scored (q834)</text>
+<text x="24" y="62" font-size="14" font-weight="400" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" text-anchor="start" fill="#52514e">Which conditions with onset on or after 2019-01-01 are recorded for Santa373 Towne435?</text>
+<text x="24" y="118" font-size="14" font-weight="650" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" text-anchor="start" fill="#0b0b0b">deepseek-v4.1-flash (via OpenCode Go API): 9 names</text>
+<text x="500" y="118" font-size="14" font-weight="650" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" text-anchor="start" fill="#0b0b0b">Right answer: 6 names</text>
+<path d="M372 153C430 153 442 221 498 221" fill="none" stroke="#2a78d6" stroke-width="2"/>
+<rect x="24" y="140" width="348" height="26" rx="6" fill="#e3effc" stroke="none"/>
+<text x="34" y="158" font-size="13" font-weight="400" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" text-anchor="start" fill="#0b0b0b">Injury of neck (disorder)</text>
+<path d="M372 187C430 187 442 323 498 323" fill="none" stroke="#2a78d6" stroke-width="2"/>
+<rect x="24" y="174" width="348" height="26" rx="6" fill="#e3effc" stroke="none"/>
+<text x="34" y="192" font-size="13" font-weight="400" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" text-anchor="start" fill="#0b0b0b">Whiplash injury to neck (disorder)</text>
+<path d="M372 221C430 221 442 255 498 255" fill="none" stroke="#2a78d6" stroke-width="2"/>
+<rect x="24" y="208" width="348" height="26" rx="6" fill="#e3effc" stroke="none"/>
+<text x="34" y="226" font-size="13" font-weight="400" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" text-anchor="start" fill="#0b0b0b">Medication review due (situation)</text>
+<path d="M372 255C430 255 442 255 498 255" fill="none" stroke="#c9c8c2" stroke-width="2"/>
+<rect x="24" y="242" width="348" height="26" rx="6" fill="#dddcd6" stroke="none"/>
+<text x="34" y="260" font-size="13" font-weight="400" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" text-anchor="start" fill="#0b0b0b">Medication review due (situation)</text>
+<text x="362" y="260" font-size="12" font-weight="400" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" text-anchor="end" fill="#52514e">repeated</text>
+<path d="M372 289C430 289 442 289 498 289" fill="none" stroke="#2a78d6" stroke-width="2"/>
+<rect x="24" y="276" width="348" height="26" rx="6" fill="#e3effc" stroke="none"/>
+<text x="34" y="294" font-size="13" font-weight="400" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" text-anchor="start" fill="#0b0b0b">Social isolation (finding)</text>
+<path d="M372 323C430 323 442 187 498 187" fill="none" stroke="#2a78d6" stroke-width="2"/>
+<rect x="24" y="310" width="348" height="26" rx="6" fill="#e3effc" stroke="none"/>
+<text x="34" y="328" font-size="13" font-weight="400" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" text-anchor="start" fill="#0b0b0b">Gingivitis (disorder)</text>
+<path d="M372 357C430 357 442 187 498 187" fill="none" stroke="#c9c8c2" stroke-width="2"/>
+<rect x="24" y="344" width="348" height="26" rx="6" fill="#dddcd6" stroke="none"/>
+<text x="34" y="362" font-size="13" font-weight="400" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" text-anchor="start" fill="#0b0b0b">Gingivitis (disorder)</text>
+<text x="362" y="362" font-size="12" font-weight="400" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" text-anchor="end" fill="#52514e">repeated</text>
+<path d="M372 391C430 391 442 153 498 153" fill="none" stroke="#2a78d6" stroke-width="2"/>
+<rect x="24" y="378" width="348" height="26" rx="6" fill="#e3effc" stroke="none"/>
+<text x="34" y="396" font-size="13" font-weight="400" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" text-anchor="start" fill="#0b0b0b">Essential hypertension (disorder)</text>
+<path d="M372 425C430 425 442 255 498 255" fill="none" stroke="#c9c8c2" stroke-width="2"/>
+<rect x="24" y="412" width="348" height="26" rx="6" fill="#dddcd6" stroke="none"/>
+<text x="34" y="430" font-size="13" font-weight="400" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" text-anchor="start" fill="#0b0b0b">Medication review due (situation)</text>
+<text x="362" y="430" font-size="12" font-weight="400" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" text-anchor="end" fill="#52514e">repeated</text>
+<rect x="500" y="140" width="296" height="26" rx="6" fill="#e3effc" stroke="none"/>
+<text x="510" y="158" font-size="13" font-weight="400" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" text-anchor="start" fill="#0b0b0b">Essential hypertension</text>
+<rect x="500" y="174" width="296" height="26" rx="6" fill="#e3effc" stroke="none"/>
+<text x="510" y="192" font-size="13" font-weight="400" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" text-anchor="start" fill="#0b0b0b">Gingivitis</text>
+<rect x="500" y="208" width="296" height="26" rx="6" fill="#e3effc" stroke="none"/>
+<text x="510" y="226" font-size="13" font-weight="400" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" text-anchor="start" fill="#0b0b0b">Injury of neck</text>
+<rect x="500" y="242" width="296" height="26" rx="6" fill="#e3effc" stroke="none"/>
+<text x="510" y="260" font-size="13" font-weight="400" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" text-anchor="start" fill="#0b0b0b">Medication review due</text>
+<rect x="500" y="276" width="296" height="26" rx="6" fill="#e3effc" stroke="none"/>
+<text x="510" y="294" font-size="13" font-weight="400" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" text-anchor="start" fill="#0b0b0b">Social isolation</text>
+<rect x="500" y="310" width="296" height="26" rx="6" fill="#e3effc" stroke="none"/>
+<text x="510" y="328" font-size="13" font-weight="400" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" text-anchor="start" fill="#0b0b0b">Whiplash injury to neck</text>
+<rect x="24" y="460" width="772" height="62" rx="8" fill="#ffffff" stroke="#c9c8c2"/>
+<circle cx="72" cy="491" r="10" fill="#0ca30c"/>
+<path d="M67 491l3.5 4l6.5 -8" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="90" y="496" font-size="13" font-weight="400" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" text-anchor="start" fill="#0b0b0b">Right tools</text>
+<circle cx="244" cy="491" r="10" fill="#0ca30c"/>
+<path d="M239 491l3.5 4l6.5 -8" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="262" y="496" font-size="13" font-weight="400" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" text-anchor="start" fill="#0b0b0b">Right arguments</text>
+<circle cx="416" cy="491" r="10" fill="#d03b3b"/>
+<path d="M412 487l8 8m0 -8l-8 8" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="434" y="496" font-size="13" font-weight="400" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" text-anchor="start" fill="#0b0b0b">Right answer</text>
+<circle cx="588" cy="491" r="10" fill="#0ca30c"/>
+<path d="M583 491l3.5 4l6.5 -8" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="606" y="496" font-size="13" font-weight="400" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" text-anchor="start" fill="#0b0b0b">Right refusal decision</text>
+<text x="24" y="548" font-size="13.5" font-weight="400" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" text-anchor="start" fill="#52514e">Every condition is right, but an answer may not repeat a name, so it counts as wrong. The prompt doesn&#x27;t tell</text>
+<text x="24" y="566.5" font-size="13.5" font-weight="400" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" text-anchor="start" fill="#52514e">the model this. The scoring hasn&#x27;t been changed because of it.</text>
+</svg>

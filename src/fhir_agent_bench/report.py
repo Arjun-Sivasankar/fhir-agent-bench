@@ -244,10 +244,10 @@ def build(results_dir: Path) -> str:
     return "\n\n".join(x for x in [*parts, missing_note(runs)] if x) + "\n"
 
 
-def splice(readme: str, text: str) -> str:
-    if START not in readme or END not in readme:
-        raise ValueError(f"the README has no {START} and {END} markers")
-    a, b = readme.index(START) + len(START), readme.index(END)
+def splice(readme: str, text: str, start: str = START, end: str = END) -> str:
+    if start not in readme or end not in readme:
+        raise ValueError(f"the README has no {start} and {end} markers")
+    a, b = readme.index(start) + len(start), readme.index(end)
     return readme[:a] + "\n" + text.rstrip("\n") + "\n" + readme[b:]
 
 

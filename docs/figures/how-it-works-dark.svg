@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 602" width="820" height="602" role="img" aria-label="How the parts of fhir-agent-bench fit together">
+<rect width="820" height="602" rx="12" fill="#1a1a19"/>
+<text x="24" y="38" font-size="20" font-weight="650" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" text-anchor="start" fill="#f0efec">How it fits together</text>
+<text x="24" y="62" font-size="14" font-weight="400" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" text-anchor="start" fill="#c3c2b7">Set up once, ask every question, then score the answers.</text>
+<rect x="16" y="82" width="788" height="146" rx="10" fill="#242423" stroke="none"/>
+<text x="36" y="107" font-size="14" font-weight="600" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" text-anchor="start" fill="#c3c2b7">1  Set up once</text>
+<rect x="16" y="246" width="788" height="146" rx="10" fill="#242423" stroke="none"/>
+<text x="36" y="271" font-size="14" font-weight="600" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" text-anchor="start" fill="#c3c2b7">2  Ask each question</text>
+<rect x="16" y="410" width="788" height="146" rx="10" fill="#242423" stroke="none"/>
+<text x="36" y="435" font-size="14" font-weight="600" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" text-anchor="start" fill="#c3c2b7">3  Score every answer</text>
+<rect x="36" y="122" width="170" height="92" rx="8" fill="#2e2e2c" stroke="#55554f"/>
+<text x="48" y="147" font-size="15" font-weight="650" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" text-anchor="start" fill="#f0efec">Synthea</text>
+<text x="48" y="168" font-size="12.5" font-weight="400" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" text-anchor="start" fill="#c3c2b7">makes up patients,</text>
+<text x="48" y="186" font-size="12.5" font-weight="400" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" text-anchor="start" fill="#c3c2b7">so no real people</text>
+<text x="48" y="204" font-size="12.5" font-weight="400" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" text-anchor="start" fill="#c3c2b7">are in the data</text>
+<rect x="228" y="122" width="170" height="92" rx="8" fill="#2e2e2c" stroke="#55554f"/>
+<text x="240" y="147" font-size="15" font-weight="650" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" text-anchor="start" fill="#f0efec">HAPI FHIR server</text>
+<text x="240" y="168" font-size="12.5" font-weight="400" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" text-anchor="start" fill="#c3c2b7">stores their records:</text>
+<text x="240" y="186" font-size="12.5" font-weight="400" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" text-anchor="start" fill="#c3c2b7">112 patients,</text>
+<text x="240" y="204" font-size="12.5" font-weight="400" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" text-anchor="start" fill="#c3c2b7">83,551 resources</text>
+<rect x="420" y="122" width="170" height="92" rx="8" fill="#2e2e2c" stroke="#55554f"/>
+<text x="432" y="147" font-size="15" font-weight="650" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" text-anchor="start" fill="#f0efec">Questions</text>
+<text x="432" y="168" font-size="12.5" font-weight="400" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" text-anchor="start" fill="#c3c2b7">50 questions, each</text>
+<text x="432" y="186" font-size="12.5" font-weight="400" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" text-anchor="start" fill="#c3c2b7">with the right tool</text>
+<text x="432" y="204" font-size="12.5" font-weight="400" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" text-anchor="start" fill="#c3c2b7">calls and answer</text>
+<rect x="36" y="286" width="170" height="92" rx="8" fill="#2e2e2c" stroke="#55554f"/>
+<text x="48" y="311" font-size="15" font-weight="650" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" text-anchor="start" fill="#f0efec">Audit log</text>
+<text x="48" y="332" font-size="12.5" font-weight="400" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" text-anchor="start" fill="#c3c2b7">saves every tool call</text>
+<text x="48" y="350" font-size="12.5" font-weight="400" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" text-anchor="start" fill="#c3c2b7">with its arguments</text>
+<rect x="228" y="286" width="170" height="92" rx="8" fill="#2e2e2c" stroke="#55554f"/>
+<text x="240" y="311" font-size="15" font-weight="650" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" text-anchor="start" fill="#f0efec">MCP server</text>
+<text x="240" y="332" font-size="12.5" font-weight="400" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" text-anchor="start" fill="#c3c2b7">6 read-only tools,</text>
+<text x="240" y="350" font-size="12.5" font-weight="400" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" text-anchor="start" fill="#c3c2b7">the agent&#x27;s only way</text>
+<text x="240" y="368" font-size="12.5" font-weight="400" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" text-anchor="start" fill="#c3c2b7">to the records</text>
+<rect x="420" y="286" width="170" height="92" rx="8" fill="#1d3350" stroke="#3987e5"/>
+<text x="432" y="311" font-size="15" font-weight="650" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" text-anchor="start" fill="#f0efec">Agent</text>
+<text x="432" y="332" font-size="12.5" font-weight="400" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" text-anchor="start" fill="#c3c2b7">a LangGraph loop:</text>
+<text x="432" y="350" font-size="12.5" font-weight="400" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" text-anchor="start" fill="#c3c2b7">ask the model, run its</text>
+<text x="432" y="368" font-size="12.5" font-weight="400" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" text-anchor="start" fill="#c3c2b7">tool calls, repeat</text>
+<rect x="612" y="286" width="170" height="92" rx="8" fill="#2e2e2c" stroke="#55554f"/>
+<text x="624" y="311" font-size="15" font-weight="650" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" text-anchor="start" fill="#f0efec">Language model</text>
+<text x="624" y="332" font-size="12.5" font-weight="400" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" text-anchor="start" fill="#c3c2b7">chooses the tools and</text>
+<text x="624" y="350" font-size="12.5" font-weight="400" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" text-anchor="start" fill="#c3c2b7">writes the answer</text>
+<text x="624" y="368" font-size="12.5" font-weight="400" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" text-anchor="start" fill="#c3c2b7">(local or an API)</text>
+<rect x="420" y="450" width="170" height="92" rx="8" fill="#1d3350" stroke="#3987e5"/>
+<text x="432" y="475" font-size="15" font-weight="650" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" text-anchor="start" fill="#f0efec">Scorer</text>
+<text x="432" y="496" font-size="12.5" font-weight="400" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" text-anchor="start" fill="#c3c2b7">compares the run with</text>
+<text x="432" y="514" font-size="12.5" font-weight="400" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" text-anchor="start" fill="#c3c2b7">the right tool calls</text>
+<text x="432" y="532" font-size="12.5" font-weight="400" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" text-anchor="start" fill="#c3c2b7">and answer</text>
+<rect x="612" y="450" width="170" height="92" rx="8" fill="#2e2e2c" stroke="#55554f"/>
+<text x="624" y="475" font-size="15" font-weight="650" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" text-anchor="start" fill="#f0efec">Results</text>
+<text x="624" y="496" font-size="12.5" font-weight="400" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" text-anchor="start" fill="#c3c2b7">saved rows, tables</text>
+<text x="624" y="514" font-size="12.5" font-weight="400" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" text-anchor="start" fill="#c3c2b7">and these graphs</text>
+<line x1="208" y1="168" x2="226" y2="168" stroke="#c3c2b7" stroke-width="2"/>
+<path d="M226 168L218 163L218 173z" fill="#c3c2b7"/>
+<line x1="400" y1="168" x2="418" y2="168" stroke="#c3c2b7" stroke-width="2"/>
+<path d="M418 168L410 163L410 173z" fill="#c3c2b7"/>
+<line x1="226" y1="332" x2="208" y2="332" stroke="#c3c2b7" stroke-width="2"/>
+<path d="M208 332L216 337L216 327z" fill="#c3c2b7"/>
+<line x1="400" y1="332" x2="418" y2="332" stroke="#c3c2b7" stroke-width="2"/>
+<path d="M418 332L410 327L410 337z" fill="#c3c2b7"/>
+<path d="M400 332L408 337L408 327z" fill="#c3c2b7"/>
+<line x1="592" y1="332" x2="610" y2="332" stroke="#c3c2b7" stroke-width="2"/>
+<path d="M610 332L602 327L602 337z" fill="#c3c2b7"/>
+<path d="M592 332L600 337L600 327z" fill="#c3c2b7"/>
+<line x1="592" y1="496" x2="610" y2="496" stroke="#c3c2b7" stroke-width="2"/>
+<path d="M610 496L602 491L602 501z" fill="#c3c2b7"/>
+<line x1="313" y1="216" x2="313" y2="284" stroke="#c3c2b7" stroke-width="2"/>
+<path d="M313 284L308 276L318 276z" fill="#c3c2b7"/>
+<path d="M313 216L318 224L308 224z" fill="#c3c2b7"/>
+<line x1="505" y1="216" x2="505" y2="284" stroke="#c3c2b7" stroke-width="2"/>
+<path d="M505 284L500 276L510 276z" fill="#c3c2b7"/>
+<line x1="505" y1="380" x2="505" y2="448" stroke="#c3c2b7" stroke-width="2"/>
+<path d="M505 448L500 440L510 440z" fill="#c3c2b7"/>
+<text x="616" y="152" font-size="12.5" font-weight="400" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" text-anchor="start" fill="#c3c2b7">Pinned: versions,</text>
+<text x="616" y="169.5" font-size="12.5" font-weight="400" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" text-anchor="start" fill="#c3c2b7">random seed and a</text>
+<text x="616" y="187" font-size="12.5" font-weight="400" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" text-anchor="start" fill="#c3c2b7">checksum of the data</text>
+<text x="36" y="480" font-size="13.5" font-weight="400" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" text-anchor="start" fill="#c3c2b7">The model never sees the right answer. Only</text>
+<text x="36" y="498.5" font-size="13.5" font-weight="400" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" text-anchor="start" fill="#c3c2b7">the scorer uses it, after the run.</text>
+<text x="24" y="582" font-size="12.5" font-weight="400" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" text-anchor="start" fill="#c3c2b7">The agent can read the records, but no tool can change them.</text>
+</svg>
