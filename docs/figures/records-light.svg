@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 310" width="820" height="310" role="img" aria-label="Synthetic records the tools can read">
+<rect width="820" height="310" rx="12" fill="#fcfcfb"/>
+<text x="24" y="38" font-size="20" font-weight="650" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" text-anchor="start" fill="#0b0b0b">The synthetic records the tools can read</text>
+<text x="24" y="62" font-size="14" font-weight="400" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" text-anchor="start" fill="#52514e">73,324 of the 83,551 resources on the server. The rest are visits, hospitals, staff and drug details.</text>
+<line x1="220" y1="92" x2="220" y2="266" stroke="#e4e3df" stroke-width="1"/>
+<text x="220" y="284" font-size="12" font-weight="400" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" text-anchor="middle" fill="#52514e">0</text>
+<line x1="377.26" y1="92" x2="377.26" y2="266" stroke="#e4e3df" stroke-width="1"/>
+<text x="377.26" y="284" font-size="12" font-weight="400" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" text-anchor="middle" fill="#52514e">20,000</text>
+<line x1="534.52" y1="92" x2="534.52" y2="266" stroke="#e4e3df" stroke-width="1"/>
+<text x="534.52" y="284" font-size="12" font-weight="400" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" text-anchor="middle" fill="#52514e">40,000</text>
+<line x1="691.78" y1="92" x2="691.78" y2="266" stroke="#e4e3df" stroke-width="1"/>
+<text x="691.78" y="284" font-size="12" font-weight="400" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" text-anchor="middle" fill="#52514e">60,000</text>
+<text x="208" y="116" font-size="13.5" font-weight="400" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" text-anchor="end" fill="#0b0b0b">Lab results and vital signs</text>
+<path d="M220 102h496.0q4 0 4 4v10q0 4 -4 4h-496.0z" fill="#2a78d6"/>
+<text x="728" y="116" font-size="13" font-weight="400" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" text-anchor="start" fill="#0b0b0b">63,589</text>
+<text x="208" y="148" font-size="13.5" font-weight="400" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" text-anchor="end" fill="#0b0b0b">Medication requests</text>
+<path d="M220 134h39.5q4 0 4 4v10q0 4 -4 4h-39.5z" fill="#2a78d6"/>
+<text x="271.49" y="148" font-size="13" font-weight="400" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" text-anchor="start" fill="#0b0b0b">5,531</text>
+<text x="208" y="180" font-size="13.5" font-weight="400" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" text-anchor="end" fill="#0b0b0b">Conditions</text>
+<path d="M220 166h27.1q4 0 4 4v10q0 4 -4 4h-27.1z" fill="#2a78d6"/>
+<text x="259.114" y="180" font-size="13" font-weight="400" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" text-anchor="start" fill="#0b0b0b">3,957</text>
+<text x="208" y="212" font-size="13.5" font-weight="400" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" text-anchor="end" fill="#0b0b0b">Allergies</text>
+<path d="M220 198h0.5q0.530752 0 0.530752 0.530752v16.9385q0 0.530752 -0.530752 0.530752h-0.5z" fill="#2a78d6"/>
+<text x="229.062" y="212" font-size="13" font-weight="400" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" text-anchor="start" fill="#0b0b0b">135</text>
+<text x="208" y="244" font-size="13.5" font-weight="400" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" text-anchor="end" fill="#0b0b0b">Patients</text>
+<path d="M220 230h0.5q0.5 0 0.5 0.5v17q0 0.5 -0.5 0.5h-0.5z" fill="#2a78d6"/>
+<text x="228.881" y="244" font-size="13" font-weight="400" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" text-anchor="start" fill="#0b0b0b">112</text>
+</svg>

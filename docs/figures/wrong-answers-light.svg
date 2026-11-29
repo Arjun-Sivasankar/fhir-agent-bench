@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 547" width="820" height="547" role="img" aria-label="Why answers were wrong">
+<rect width="820" height="547" rx="12" fill="#fcfcfb"/>
+<text x="24" y="38" font-size="20" font-weight="650" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" text-anchor="start" fill="#0b0b0b">Why answers were wrong</text>
+<text x="24" y="62" font-size="14" font-weight="400" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" text-anchor="start" fill="#52514e">Wrong answers out of 50 questions (Qwen3-1.7B, 4-bit: 46; deepseek-v4.1-flash (via OpenCode Go API): 7). Each</text>
+<text x="24" y="81" font-size="14" font-weight="400" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" text-anchor="start" fill="#52514e">one counts once, under the first reason that applies, from top to bottom.</text>
+<rect x="24" y="101" width="12" height="12" rx="3" fill="#2a78d6" stroke="none"/>
+<text x="42" y="112" font-size="13" font-weight="400" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" text-anchor="start" fill="#52514e">Qwen3-1.7B, 4-bit</text>
+<rect x="190.4" y="101" width="12" height="12" rx="3" fill="#eb6834" stroke="none"/>
+<text x="208.4" y="112" font-size="13" font-weight="400" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" text-anchor="start" fill="#52514e">deepseek-v4.1-flash (via OpenCode Go API)</text>
+<line x1="290" y1="130" x2="290" y2="440" stroke="#e4e3df" stroke-width="1"/>
+<text x="290" y="458" font-size="12" font-weight="400" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" text-anchor="middle" fill="#52514e">0</text>
+<line x1="433.75" y1="130" x2="433.75" y2="440" stroke="#e4e3df" stroke-width="1"/>
+<text x="433.75" y="458" font-size="12" font-weight="400" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" text-anchor="middle" fill="#52514e">10</text>
+<line x1="577.5" y1="130" x2="577.5" y2="440" stroke="#e4e3df" stroke-width="1"/>
+<text x="577.5" y="458" font-size="12" font-weight="400" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" text-anchor="middle" fill="#52514e">20</text>
+<line x1="721.25" y1="130" x2="721.25" y2="440" stroke="#e4e3df" stroke-width="1"/>
+<text x="721.25" y="458" font-size="12" font-weight="400" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" text-anchor="middle" fill="#52514e">30</text>
+<text x="278" y="164" font-size="13.5" font-weight="400" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" text-anchor="end" fill="#0b0b0b">Final reply cut off by the token limit</text>
+<text x="298" y="154" font-size="13" font-weight="400" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" text-anchor="start" fill="#0b0b0b">0</text>
+<path d="M290 161h24.8q4 0 4 4v12q0 4 -4 4h-24.8z" fill="#eb6834"/>
+<text x="326.75" y="176" font-size="13" font-weight="400" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" text-anchor="start" fill="#0b0b0b">2</text>
+<text x="278" y="226" font-size="13.5" font-weight="400" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" text-anchor="end" fill="#0b0b0b">Final reply in the wrong format</text>
+<path d="M290 201h456.0q4 0 4 4v12q0 4 -4 4h-456.0z" fill="#2a78d6"/>
+<text x="758" y="216" font-size="13" font-weight="400" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" text-anchor="start" fill="#0b0b0b">32</text>
+<text x="298" y="238" font-size="13" font-weight="400" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" text-anchor="start" fill="#0b0b0b">0</text>
+<text x="278" y="288" font-size="13.5" font-weight="400" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" text-anchor="end" fill="#0b0b0b">Wrong refusal decision</text>
+<path d="M290 263h96.6q4 0 4 4v12q0 4 -4 4h-96.6z" fill="#2a78d6"/>
+<text x="398.625" y="278" font-size="13" font-weight="400" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" text-anchor="start" fill="#0b0b0b">7</text>
+<text x="298" y="300" font-size="13" font-weight="400" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" text-anchor="start" fill="#0b0b0b">0</text>
+<text x="278" y="350" font-size="13.5" font-weight="400" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" text-anchor="end" fill="#0b0b0b">Right names, but some repeated</text>
+<path d="M290 325h10.4q4 0 4 4v12q0 4 -4 4h-10.4z" fill="#2a78d6"/>
+<text x="312.375" y="340" font-size="13" font-weight="400" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" text-anchor="start" fill="#0b0b0b">1</text>
+<path d="M290 347h53.5q4 0 4 4v12q0 4 -4 4h-53.5z" fill="#eb6834"/>
+<text x="355.5" y="362" font-size="13" font-weight="400" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" text-anchor="start" fill="#0b0b0b">4</text>
+<text x="278" y="412" font-size="13.5" font-weight="400" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" text-anchor="end" fill="#0b0b0b">Other wrong answer</text>
+<path d="M290 387h82.2q4 0 4 4v12q0 4 -4 4h-82.2z" fill="#2a78d6"/>
+<text x="384.25" y="402" font-size="13" font-weight="400" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" text-anchor="start" fill="#0b0b0b">6</text>
+<path d="M290 409h10.4q4 0 4 4v12q0 4 -4 4h-10.4z" fill="#eb6834"/>
+<text x="312.375" y="424" font-size="13" font-weight="400" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" text-anchor="start" fill="#0b0b0b">1</text>
+<text x="24" y="484" font-size="12" font-weight="400" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" text-anchor="start" fill="#52514e">Qwen3-1.7B, 4-bit: Mac mini M4 16 GB, MLX 4-bit; mlx-lm 0.32.2, mlx 0.32.5; thinking off.</text>
+<text x="24" y="501" font-size="12" font-weight="400" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" text-anchor="start" fill="#52514e">deepseek-v4.1-flash (via OpenCode Go API): hosted API (OpenCode Go); OpenCode Go API; thinking at its default. The API&#x27;s</text>
+<text x="24" y="518" font-size="12" font-weight="400" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" text-anchor="start" fill="#52514e">   hardware and precision are unknown.</text>
+</svg>
