@@ -1,0 +1,12 @@
+# HAPI FHIR R4 server for the benchmark. It has no login, so its port is on localhost only.
+# Data lives inside the container (H2) and is gone once the container is removed. Load it again
+# with `fab-load`.
+services:
+  hapi:
+    image: hapiproject/hapi:v8.12.0-2@sha256:0ff86aac4c7bd13a1ee226444a70263bb46ed1c28ef543c30a44f865b80ca04e
+    ports:
+      - "127.0.0.1:8080:8080"
+    environment:
+      hapi.fhir.fhir_version: R4
+      JAVA_TOOL_OPTIONS: -XX:MaxRAMPercentage=65
+    mem_limit: 2500m

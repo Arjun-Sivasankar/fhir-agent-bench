@@ -1,0 +1,30 @@
+#!/bin/sh
+# Generate synthetic patients with a pinned Synthea release, in a pinned Java container.
+# usage: scripts/generate_synthea.sh <synthea-with-dependencies.jar> <output folder>
+# Needs Docker. The container has no network access and can only write to the output folder.
+set -eu
+
+JAR_SHA256=ed43c20ad40ba5c3bc724503a5af032715fe3c491620b766148e7c2361e6ecc1 # Synthea v4.0.0
+JAVA_IMAGE=eclipse-temurin:17-jre@sha256:541b08fc7f494edf14e436ff6bfb55767e4a115c87bfc547b8c5de957b58737f
+POPULATION=100
+SEED=42
+# Synthea simulates up to this date. Without a fixed date, the records change from day to day.
+DATE=20261101
+
+[ $# -eq 2 ] || { sed -n '2,4p' "$0"; exit 2; }
+[ -f "$1" ] || { echo "no such file: $1" >&2; exit 2; }
+mkdir -p "$2"
+[ -z "$(ls "$2")" ] || { echo "$2 is not empty; choose a new folder" >&2; exit 2; }
+if command -v sha256sum >/dev/null 2>&1; then sum=$(sha256sum "$1"); else sum=$(shasum -a 256 "$1"); fi
+[ "${sum%% *}" = "$JAR_SHA256" ] || { echo "$1 is not Synthea v4.0.0" >&2; exit 1; }
+jar=$(cd "$(dirname "$1")" && pwd)/$(basename "$1")
+out=$(cd "$2" && pwd)
+
+docker run --rm --network none --memory 3g \
+	--mount "type=bind,source=$jar,target=/synthea.jar,readonly" \
+	--mount "type=bind,source=$out,target=/out" \
+	"$JAVA_IMAGE" java -Xmx2g -jar /synthea.jar \
+	-p "$POPULATION" -s "$SEED" -cs "$SEED" -r "$DATE" -e "$DATE" \
+	--exporter.baseDirectory=/out \
+	--exporter.fhir.export=true --exporter.fhir.transaction_bundle=true \
+	--exporter.hospital.fhir.export=true --exporter.practitioner.fhir.export=true

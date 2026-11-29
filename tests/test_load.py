@@ -1,0 +1,185 @@
+"""Loading Synthea bundles, against a fake FHIR server (no Docker, no network)."""
+
+import json
+import subprocess
+from pathlib import Path
+
+import httpx
+import pytest
+
+from fhir_agent_bench.load import LoadError, bundle_files, load, main
+
+ROOT = Path(__file__).resolve().parents[1]
+
+
+def bundle(*types: str, kind: str = "transaction") -> dict:
+    return {
+        "resourceType": "Bundle",
+        "type": kind,
+        "entry": [{"resource": {"resourceType": t}} for t in types],
+    }
+
+
+class FakeServer:
+    """Accepts transactions. `status(resource_type)` gives each entry's response status."""
+
+    def __init__(self, status=lambda t: "201 Created", patients=0, fhir="4.0.1", http_status=200):
+        self.status, self.patients, self.fhir = status, patients, fhir
+        self.http_status = http_status
+        self.posted: list[list[str]] = []
+
+    def __call__(self, request: httpx.Request) -> httpx.Response:
+        path = request.url.path.removeprefix("/fhir").strip("/")
+        if path == "metadata":
+            software = {"name": "Fake", "version": "1"}
+            return httpx.Response(200, json={"fhirVersion": self.fhir, "software": software})
+        if path == "Patient":
+            return httpx.Response(200, json={"total": self.patients})
+        assert request.method == "POST" and path == ""
+        types = [e["resource"]["resourceType"] for e in json.loads(request.content)["entry"]]
+        self.posted.append(types)
+        statuses = [self.status(t) for t in types]
+        created = [s.startswith("201") for s in statuses]
+        self.patients += sum(c and t == "Patient" for c, t in zip(created, types, strict=True))
+        entries = [{"response": {"status": s}} for s in statuses]
+        return httpx.Response(self.http_status, json={"entry": entries})
+
+    def client(self) -> httpx.Client:
+        return httpx.Client(base_url="http://test/fhir/", transport=httpx.MockTransport(self))
+
+
+@pytest.fixture
+def folder(tmp_path):
+    files = {
+        "Abe1_Ziemann2.json": bundle("Patient", "Observation", "Condition"),
+        "practitionerInformation1.json": bundle("Practitioner"),
+        "hospitalInformation1.json": bundle("Organization", "Location"),
+        "Zoe3_Abbott4.json": bundle("Patient", "Observation"),
+    }
+    for name, data in files.items():
+        (tmp_path / name).write_text(json.dumps(data))
+    (tmp_path / "._Abe1_Ziemann2.json").write_bytes(b"\x00\x05\x16\x07")  # macOS on exFAT
+    return tmp_path
+
+
+def test_hospitals_then_practitioners_then_patients(folder):
+    assert [p.name for p in bundle_files(folder)] == [
+        "hospitalInformation1.json",
+        "practitionerInformation1.json",
+        "Abe1_Ziemann2.json",
+        "Zoe3_Abbott4.json",
+    ]
+
+
+@pytest.mark.parametrize("prefix", ["hospitalInformation", "practitionerInformation"])
+def test_missing_hospital_or_practitioner_bundle(folder, prefix):
+    next(folder.glob(f"{prefix}*")).unlink()
+    with pytest.raises(LoadError, match=prefix):
+        bundle_files(folder)
+
+
+def test_load_counts_what_was_created(folder):
+    server = FakeServer()
+    out = load(server.client(), bundle_files(folder), log=lambda m: None)
+    assert server.posted[0] == ["Organization", "Location"]  # hospitals first
+    assert (out["bundles"], out["patients"]) == (4, 2)
+    assert out["created"] == {
+        "Condition": 1,
+        "Location": 1,
+        "Observation": 2,
+        "Organization": 1,
+        "Patient": 2,
+        "Practitioner": 1,
+    }
+    assert out["server_software"] == {"name": "Fake", "version": "1"}
+
+
+def test_resources_that_already_exist_are_not_counted(folder):
+    server = FakeServer(status=lambda t: "200 OK" if t == "Location" else "201 Created")
+    out = load(server.client(), bundle_files(folder), log=lambda m: None)
+    assert "Location" not in out["created"]
+
+
+def test_checksum_changes_with_the_data(folder):
+    def checksum():
+        files = bundle_files(folder)
+        return load(FakeServer().client(), files, log=lambda m: None)["bundles_sha256"]
+
+    before = checksum()
+    assert checksum() == before
+    (folder / "Zoe3_Abbott4.json").write_text(json.dumps(bundle("Patient")))
+    assert checksum() != before
+
+
+@pytest.mark.parametrize(
+    ("server", "message"),
+    [
+        (FakeServer(patients=3), "already has 3 patients"),
+        (FakeServer(fhir="5.0.0"), "FHIR 5.0.0, not R4"),
+        (FakeServer(http_status=400), "hospitalInformation1.json: HTTP 400"),
+        (
+            FakeServer(status=lambda t: "422 Bad" if t == "Condition" else "201 Created"),
+            "Abe1_Ziemann2.json: 3 of 3 entries answered, .*422 Bad",
+        ),
+    ],
+    ids=["not-empty", "wrong-fhir-version", "rejected", "failed-entry"],
+)
+def test_load_stops_on_problems(folder, server, message):
+    with pytest.raises(LoadError, match=message):
+        load(server.client(), bundle_files(folder), log=lambda m: None)
+
+
+def test_load_stops_if_the_server_has_another_patient_count(folder):
+    server = FakeServer()
+
+    def loses_a_patient(request):
+        response = server(request)
+        if request.method == "POST":
+            server.patients = min(server.patients, 1)
+        return response
+
+    http = httpx.Client(
+        base_url="http://test/fhir/", transport=httpx.MockTransport(loses_a_patient)
+    )
+    with pytest.raises(LoadError, match="loaded 2 patients, but the server has 1"):
+        load(http, bundle_files(folder), log=lambda m: None)
+
+
+def test_only_transactions_are_sent(folder):
+    (folder / "Zoe3_Abbott4.json").write_text(json.dumps(bundle("Patient", kind="collection")))
+    with pytest.raises(LoadError, match="collection bundle, not a transaction"):
+        load(FakeServer().client(), bundle_files(folder), log=lambda m: None)
+
+
+def test_existing_record_is_never_overwritten(folder):
+    out = folder / "record.txt"
+    out.write_text("keep")
+    args = ["--bundles", str(folder), "--out", str(out), "--synthea", "s", "--server", "h"]
+    with pytest.raises(SystemExit):
+        main([*args, "--java", "j"])
+    assert out.read_text() == "keep"
+
+
+def test_compose_publishes_on_localhost_only_and_pins_the_image():
+    text = (ROOT / "docker-compose.yml").read_text(encoding="utf-8")
+    ports = [ln.strip() for ln in text.splitlines() if ln.strip().startswith('- "')]
+    assert ports == ['- "127.0.0.1:8080:8080"']
+    (image,) = [ln.strip() for ln in text.splitlines() if ln.strip().startswith("image:")]
+    assert "@sha256:" in image
+    assert "network_mode" not in text
+
+
+def test_synthea_script_refuses_another_jar_and_a_used_folder(tmp_path):
+    script = str(ROOT / "scripts" / "generate_synthea.sh")
+    jar, out = tmp_path / "x.jar", tmp_path / "out"
+    jar.write_bytes(b"not synthea")
+
+    def run(*args):
+        return subprocess.run(["sh", script, *args], capture_output=True, text=True)
+
+    assert run().returncode == 2
+    wrong = run(str(jar), str(out))
+    assert wrong.returncode == 1 and "not Synthea v4.0.0" in wrong.stderr
+    (out / "old.json").write_text("{}")
+    used = run(str(jar), str(out))
+    assert used.returncode == 2 and "not empty" in used.stderr

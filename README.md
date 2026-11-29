@@ -11,6 +11,34 @@ and issues. Results appear here only once a run in this repo has produced them.
 No real patient data is used: tests run on a small hand-written synthetic FHIR bundle, and the
 benchmark uses Synthea synthetic patients (Apache-2.0).
 
+## Synthetic patients in HAPI FHIR
+
+The benchmark runs against a local [HAPI FHIR](https://hapifhir.io/) R4 server filled with
+[Synthea](https://github.com/synthetichealth/synthea) patients. Synthea is Apache-2.0, and its
+patients are entirely synthetic. Everything is pinned:
+
+- **HAPI FHIR** `v8.12.0-2` and **Java 17** (Eclipse Temurin), by image digest
+- **Synthea** `v4.0.0`, by the SHA-256 of its jar
+- **Population:** 100 living patients, seed 42 (also for the clinicians), simulated up to
+  1 November 2026. Synthea also exports patients who have died, so there can be more than 100
+  records.
+
+```bash
+gh release download v4.0.0 -R synthetichealth/synthea -p synthea-with-dependencies.jar
+scripts/generate_synthea.sh synthea-with-dependencies.jar synthea-output   # needs Docker
+docker compose up -d hapi       # http://127.0.0.1:8080/fhir, this machine only
+fab-load --bundles synthea-output/fhir --out results/synthea_load.json \
+  --synthea "v4.0.0, -p 100 -s 42 -cs 42 -r 20261101 -e 20261101" \
+  --java "eclipse-temurin:17-jre (sha256:541b08fc...)" --server "hapiproject/hapi:v8.12.0-2"
+fab-questions --fhir-url http://127.0.0.1:8080/fhir --out questions/synthea.jsonl
+docker compose down             # deletes the server's data; load it again with fab-load
+```
+
+Synthea runs in a container with no network access. HAPI has no login, so its port is on
+localhost only. `fab-load` sends the hospital and practitioner bundles first, checks every entry
+of every transaction, refuses a server that already has patients, and compares the final patient
+count. It saves the versions, the counts and a checksum of the bundles.
+
 ## Development
 
 ```bash
