@@ -11,6 +11,11 @@ POPULATION=100
 SEED=42
 # Synthea simulates up to this date. Without a fixed date, the records change from day to day.
 DATE=20261101
+# What the benchmark's tools read (patients, observations, conditions, medication requests and
+# allergies), what those refer to (encounters and medications), and the hospitals and
+# practitioners. Synthea's other types, such as claims and reports, are most of its output.
+RESOURCES=Patient,Observation,Condition,MedicationRequest,AllergyIntolerance
+RESOURCES=$RESOURCES,Encounter,Medication,Organization,Location,Practitioner
 
 [ $# -eq 2 ] || { sed -n '2,4p' "$0"; exit 2; }
 [ -f "$1" ] || { echo "no such file: $1" >&2; exit 2; }
@@ -30,4 +35,5 @@ docker run --rm --network none --memory 3g --read-only --tmpfs /tmp --workdir /t
 	-p "$POPULATION" -s "$SEED" -cs "$SEED" -r "$DATE" -e "$DATE" \
 	--exporter.baseDirectory=/out \
 	--exporter.fhir.export=true --exporter.fhir.transaction_bundle=true \
+	--exporter.fhir.included_resources="$RESOURCES" \
 	--exporter.hospital.fhir.export=true --exporter.practitioner.fhir.export=true

@@ -56,8 +56,9 @@ class FakeServer:
 def folder(tmp_path):
     files = {
         "Abe1_Ziemann2.json": bundle("Patient", "Observation", "Condition"),
-        "practitionerInformation1.json": bundle("Practitioner"),
-        "hospitalInformation1.json": bundle("Organization", "Location"),
+        # Synthea v4.0.0 writes these two as batches
+        "practitionerInformation1.json": bundle("Practitioner", kind="batch"),
+        "hospitalInformation1.json": bundle("Organization", "Location", kind="batch"),
         "Zoe3_Abbott4.json": bundle("Patient", "Observation"),
     }
     for name, data in files.items():
@@ -158,10 +159,26 @@ def test_load_stops_if_the_server_has_another_patient_count(folder):
         load(http, bundle_files(folder), log=lambda m: None)
 
 
-def test_only_transactions_are_sent(folder):
-    (folder / "Zoe3_Abbott4.json").write_text(json.dumps(bundle("Patient", kind="collection")))
-    with pytest.raises(LoadError, match="collection bundle, not a transaction"):
+@pytest.mark.parametrize(
+    ("name", "kind"),
+    [
+        ("Zoe3_Abbott4.json", "batch"),  # could be saved in part
+        ("Zoe3_Abbott4.json", "collection"),
+        ("hospitalInformation1.json", "collection"),
+    ],
+)
+def test_other_bundle_types_are_refused(folder, name, kind):
+    (folder / name).write_text(json.dumps(bundle("Patient", kind=kind)))
+    with pytest.raises(LoadError, match=f"{name} is a {kind} bundle, not a transaction"):
         load(FakeServer().client(), bundle_files(folder), log=lambda m: None)
+
+
+def test_partly_failed_batch_stops_the_load(folder):
+    """The server answers 200 to the batch, but one of its entries failed."""
+    server = FakeServer(status=lambda t: "422 Bad" if t == "Location" else "201 Created")
+    with pytest.raises(LoadError, match="hospitalInformation1.json: 2 of 2 .*422 Bad"):
+        load(server.client(), bundle_files(folder), log=lambda m: None)
+    assert len(server.posted) == 1  # nothing after the failed batch
 
 
 ARGS = ["--synthea", "s", "--server", "h", "--java", "j"]

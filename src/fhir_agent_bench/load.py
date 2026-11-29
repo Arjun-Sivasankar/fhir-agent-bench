@@ -1,9 +1,11 @@
-"""Load Synthea's FHIR R4 transaction bundles into a FHIR server: `fab-load`.
+"""Load Synthea's FHIR R4 bundles into a FHIR server: `fab-load`.
 
 Patient bundles refer to hospitals and practitioners by identifier, so their bundles are loaded
-first. Every entry of every transaction must succeed. A server that already has any of these
-resources is refused, because a second load would duplicate patients. After a failed load, start
-again with an empty server: part of the data, or a request that timed out, may have been saved.
+first. Synthea writes those two as batches and the patients as transactions. A batch can be
+saved in part, so every entry of every bundle is checked, and all must succeed. A server that
+already has any of these resources is refused, because a second load would duplicate patients.
+After a failed load, start again with an empty server: part of the data, or a request that
+timed out, may have been saved.
 
     fab-load --bundles <synthea output>/fhir --fhir-url http://127.0.0.1:8080/fhir \\
         --out results/synthea_load.json --synthea "v4.0.0, seed 42" \\
@@ -61,11 +63,13 @@ def count(http: httpx.Client, resource: str) -> int:
 
 
 def post_bundle(http: httpx.Client, path: Path) -> Counter:
-    """Send one transaction and return how many resources of each type it created."""
+    """Send one bundle and return how many resources of each type it created. A patient must
+    be a transaction, so that it's saved completely or not at all."""
     data = path.read_bytes()
     bundle = json.loads(data)
-    if bundle.get("type") != "transaction":
-        raise LoadError(f"{path.name} is a {bundle.get('type')} bundle, not a transaction")
+    kinds = ("transaction", "batch") if path.name.startswith(FIRST) else ("transaction",)
+    if bundle.get("type") not in kinds:
+        raise LoadError(f"{path.name} is a {bundle.get('type')} bundle, not a {kinds[0]}")
     r = http.post("", content=data, headers={"Content-Type": FHIR_JSON})
     if r.status_code != 200:
         raise LoadError(f"{path.name}: HTTP {r.status_code}: {r.text[:500]}")
