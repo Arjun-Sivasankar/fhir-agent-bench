@@ -11,6 +11,17 @@ and issues. Results appear here only once a run in this repo has produced them.
 No real patient data is used: tests run on a small hand-written synthetic FHIR bundle, and the
 benchmark uses Synthea synthetic patients (Apache-2.0).
 
+## Demo
+
+![One agent run: the question, both tool calls with their arguments, and the answer](docs/demo/demo.gif)
+
+A real run on the small test bundle, where the agent found the patient, looked up the values and
+gave the expected answer. It's only one question, the first in `questions/fixture.jsonl`, chosen
+before the run, so it isn't a benchmark result. The model was Qwen3-4B-4bit on MLX-LM, on a Mac
+mini M4 (16 GB). `scripts/demo_gif.py` draws the GIF from the saved run in `docs/demo/`. Each step
+is shown for a fixed time, not at the agent's real speed. MCP Inspector can call the server's tools
+by hand, but it can't run the agent, so the GIF shows the agent's own run.
+
 ## Synthetic patients in HAPI FHIR
 
 The benchmark runs against a local [HAPI FHIR](https://hapifhir.io/) R4 server filled with
