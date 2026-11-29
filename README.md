@@ -162,13 +162,14 @@ and data (by the checksum that `fab-load` saved). The thinking setting and stop 
 match within one hardware and software set-up. Each set-up has its own tables. With more than one,
 a table above them compares the scores.
 
-**Repeated conditions:** six of the 14 filtered questions ask for a patient's conditions since a
-date. In all six, some conditions are recorded more than once, but the right answer gives each name
-once. The agent's prompt doesn't say so, and an answer that lists every record counts as wrong.
-Without the repeats, 4 more of deepseek-v4.1-flash's answers would have been right, and 1 more of
-Qwen3-1.7B's. So the 0.500 on filtered questions doesn't mean that deepseek-v4.1-flash got the
-filters wrong: it used the right tools and arguments in all 14. The prompt and scoring haven't been
-changed because of these results.
+**Repeated conditions:** some filtered questions ask for a patient's conditions since a date. In
+all of these in the sample, some conditions are recorded more than once, but the right answer gives
+each name once. The agent's prompt doesn't say so, and an answer that lists every record counts as
+wrong. For both models, this is the only reason some answers are wrong, and it explains most of
+deepseek-v4.1-flash's wrong answers. So its score on filtered questions doesn't mean it got the
+filters wrong: it used the right tools and arguments in all of them. The prompt and scoring haven't
+been changed because of these results. The counts are in
+[#24](https://github.com/Arjun-Sivasankar/fhir-agent-bench/pull/24).
 
 ## Development
 
