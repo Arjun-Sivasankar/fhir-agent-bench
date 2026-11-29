@@ -1,0 +1,108 @@
+{"time": "2026-11-29T17:30:06.872+00:00", "tool": "search_patients", "args": {"name": "Demarcus108 Jones311"}, "count": 1, "error": null, "duration_ms": 12.36}
+{"time": "2026-11-29T17:30:08.511+00:00", "tool": "get_observations", "args": {"patient_id": "12676", "loinc_code": "8480-6", "since": "2026-01-01", "limit": 100}, "count": 2, "error": null, "duration_ms": 15.27}
+{"time": "2026-11-29T17:30:12.630+00:00", "tool": "search_patients", "args": {"name": "Dong972 Borer986"}, "count": 1, "error": null, "duration_ms": 18.15}
+{"time": "2026-11-29T17:30:14.376+00:00", "tool": "get_observations", "args": {"patient_id": "13036", "loinc_code": "4548-4", "since": "2025-01-01", "limit": 100}, "count": 2, "error": null, "duration_ms": 10.45}
+{"time": "2026-11-29T17:30:18.270+00:00", "tool": "search_patients", "args": {"name": "Dwana281 Zora492 Lemke654"}, "count": 1, "error": null, "duration_ms": 9.06}
+{"time": "2026-11-29T17:30:20.086+00:00", "tool": "get_conditions", "args": {"patient_id": "13660", "clinical_status": "active"}, "count": 11, "error": null, "duration_ms": 8.77}
+{"time": "2026-11-29T17:30:20.092+00:00", "tool": "get_medications", "args": {"patient_id": "13660", "status": "active"}, "count": 2, "error": null, "duration_ms": 5.48}
+{"time": "2026-11-29T17:30:25.244+00:00", "tool": "search_patients", "args": {"name": "Edmond919 Benito209 Ferry570"}, "count": 1, "error": null, "duration_ms": 9.74}
+{"time": "2026-11-29T17:30:27.028+00:00", "tool": "get_observations", "args": {"patient_id": "14512", "loinc_code": "8480-6", "limit": 5}, "count": 5, "error": null, "duration_ms": 8.38}
+{"time": "2026-11-29T17:30:30.031+00:00", "tool": "search_patients", "args": {"name": "Eliana466 Katharine125 Cronin387"}, "count": 1, "error": null, "duration_ms": 8.02}
+{"time": "2026-11-29T17:30:31.666+00:00", "tool": "get_observations", "args": {"patient_id": "14682", "loinc_code": "4548-4", "limit": 3}, "count": 3, "error": null, "duration_ms": 13.75}
+{"time": "2026-11-29T17:30:35.138+00:00", "tool": "search_patients", "args": {"name": "Eunice461 Diann220 Fay398"}, "count": 1, "error": null, "duration_ms": 9.84}
+{"time": "2026-11-29T17:30:36.682+00:00", "tool": "get_conditions", "args": {"patient_id": "15921", "clinical_status": "active"}, "count": 6, "error": null, "duration_ms": 9.42}
+{"time": "2026-11-29T17:30:36.689+00:00", "tool": "get_medications", "args": {"patient_id": "15921", "status": "active"}, "count": 1, "error": null, "duration_ms": 6.01}
+{"time": "2026-11-29T17:30:40.698+00:00", "tool": "search_patients", "args": {"name": "Garfield38 Daniel959"}, "count": 1, "error": null, "duration_ms": 21.35}
+{"time": "2026-11-29T17:30:42.279+00:00", "tool": "get_conditions", "args": {"patient_id": "17005", "clinical_status": "active"}, "count": 8, "error": null, "duration_ms": 11.77}
+{"time": "2026-11-29T17:30:42.288+00:00", "tool": "get_medications", "args": {"patient_id": "17005", "status": "active"}, "count": 1, "error": null, "duration_ms": 7.62}
+{"time": "2026-11-29T17:30:46.585+00:00", "tool": "search_patients", "args": {"name": "Genoveva361 Lilliam592 Torphy630"}, "count": 1, "error": null, "duration_ms": 11.6}
+{"time": "2026-11-29T17:30:47.898+00:00", "tool": "get_allergies", "args": {"patient_id": "17370"}, "count": 0, "error": null, "duration_ms": 8.18}
+{"time": "2026-11-29T17:30:50.562+00:00", "tool": "search_patients", "args": {"name": "Hiram237 Abraham100 Batz141"}, "count": 1, "error": null, "duration_ms": 10.9}
+{"time": "2026-11-29T17:30:51.878+00:00", "tool": "get_conditions", "args": {"patient_id": "18960", "since": "2019-01-01"}, "count": 13, "error": null, "duration_ms": 15.4}
+{"time": "2026-11-29T17:30:56.579+00:00", "tool": "search_patients", "args": {"name": "Hiram237 Abraham100 Batz141"}, "count": 1, "error": null, "duration_ms": 10.48}
+{"time": "2026-11-29T17:30:58.724+00:00", "tool": "get_conditions", "args": {"patient_id": "18960", "clinical_status": "active"}, "count": 4, "error": null, "duration_ms": 35.56}
+{"time": "2026-11-29T17:30:58.732+00:00", "tool": "get_medications", "args": {"patient_id": "18960", "status": "active"}, "count": 2, "error": null, "duration_ms": 7.63}
+{"time": "2026-11-29T17:31:03.149+00:00", "tool": "search_patients", "args": {"name": "Jonathan639 Vernon254 Carroll471"}, "count": 1, "error": null, "duration_ms": 19.75}
+{"time": "2026-11-29T17:31:05.085+00:00", "tool": "get_conditions", "args": {"patient_id": "23919", "clinical_status": "active"}, "count": 5, "error": null, "duration_ms": 18.91}
+{"time": "2026-11-29T17:31:05.095+00:00", "tool": "get_medications", "args": {"patient_id": "23919", "status": "active"}, "count": 2, "error": null, "duration_ms": 9.24}
+{"time": "2026-11-29T17:31:09.690+00:00", "tool": "search_patients", "args": {"name": "Katherine209 Lieselotte680 Johnson679"}, "count": 1, "error": null, "duration_ms": 17.43}
+{"time": "2026-11-29T17:31:11.318+00:00", "tool": "get_medications", "args": {"patient_id": "24213", "status": "active"}, "count": 0, "error": null, "duration_ms": 8.89}
+{"time": "2026-11-29T17:31:12.797+00:00", "tool": "get_medications", "args": {"patient_id": "24213"}, "count": 1, "error": null, "duration_ms": 8.74}
+{"time": "2026-11-29T17:31:16.051+00:00", "tool": "search_patients", "args": {"name": "Alejandrina481 Hoeger474"}, "count": 1, "error": null, "duration_ms": 10.94}
+{"time": "2026-11-29T17:31:17.712+00:00", "tool": "get_observations", "args": {"patient_id": "2555", "loinc_code": "8480-6", "limit": 5}, "count": 3, "error": null, "duration_ms": 26.2}
+{"time": "2026-11-29T17:31:21.334+00:00", "tool": "search_patients", "args": {"name": "Lavette209 Cathrine584 Kozey370"}, "count": 1, "error": null, "duration_ms": 6.93}
+{"time": "2026-11-29T17:31:23.141+00:00", "tool": "get_conditions", "args": {"patient_id": "26341", "clinical_status": "active"}, "count": 0, "error": null, "duration_ms": 14.82}
+{"time": "2026-11-29T17:31:23.153+00:00", "tool": "get_medications", "args": {"patient_id": "26341", "status": "active"}, "count": 3, "error": null, "duration_ms": 10.3}
+{"time": "2026-11-29T17:31:24.694+00:00", "tool": "get_conditions", "args": {"patient_id": "26341"}, "count": 28, "error": null, "duration_ms": 17.92}
+{"time": "2026-11-29T17:31:29.435+00:00", "tool": "search_patients", "args": {"name": "Lavina533 Christene303 Hartmann983"}, "count": 1, "error": null, "duration_ms": 8.24}
+{"time": "2026-11-29T17:31:32.216+00:00", "tool": "get_conditions", "args": {"patient_id": "26634", "clinical_status": "active"}, "count": 1, "error": null, "duration_ms": 20.47}
+{"time": "2026-11-29T17:31:32.223+00:00", "tool": "get_medications", "args": {"patient_id": "26634", "status": "active"}, "count": 0, "error": null, "duration_ms": 6.14}
+{"time": "2026-11-29T17:31:34.298+00:00", "tool": "get_medications", "args": {"patient_id": "26634"}, "count": 3, "error": null, "duration_ms": 10.95}
+{"time": "2026-11-29T17:31:39.118+00:00", "tool": "search_patients", "args": {"name": "Lena684 Charlott617 Williamson769"}, "count": 1, "error": null, "duration_ms": 11.54}
+{"time": "2026-11-29T17:31:40.599+00:00", "tool": "get_conditions", "args": {"patient_id": "26832", "since": "2019-01-01"}, "count": 23, "error": null, "duration_ms": 21.46}
+{"time": "2026-11-29T17:31:48.977+00:00", "tool": "search_patients", "args": {"name": "Aron520 Gary33 Hammes673"}, "count": 1, "error": null, "duration_ms": 7.64}
+{"time": "2026-11-29T17:31:50.450+00:00", "tool": "get_observations", "args": {"patient_id": "3338", "loinc_code": "8480-6", "since": "2022-01-01", "limit": 100}, "count": 2, "error": null, "duration_ms": 25.39}
+{"time": "2026-11-29T17:31:53.702+00:00", "tool": "search_patients", "args": {"name": "Blake449 See995 Konopelski743"}, "count": 1, "error": null, "duration_ms": 14.88}
+{"time": "2026-11-29T17:31:56.149+00:00", "tool": "get_conditions", "args": {"patient_id": "3505", "clinical_status": "active"}, "count": 0, "error": null, "duration_ms": 20.69}
+{"time": "2026-11-29T17:31:56.160+00:00", "tool": "get_medications", "args": {"patient_id": "3505", "status": "active"}, "count": 0, "error": null, "duration_ms": 9.34}
+{"time": "2026-11-29T17:31:58.181+00:00", "tool": "get_conditions", "args": {"patient_id": "3505"}, "count": 12, "error": null, "duration_ms": 23.83}
+{"time": "2026-11-29T17:31:58.188+00:00", "tool": "get_medications", "args": {"patient_id": "3505"}, "count": 1, "error": null, "duration_ms": 6.13}
+{"time": "2026-11-29T17:32:01.958+00:00", "tool": "search_patients", "args": {"name": "Marcell Augusta Hammes"}, "count": 0, "error": null, "duration_ms": 15.93}
+{"time": "2026-11-29T17:32:03.756+00:00", "tool": "search_patients", "args": {"name": "Marcell728 Augusta206 Hammes673"}, "count": 1, "error": null, "duration_ms": 14.47}
+{"time": "2026-11-29T17:32:05.277+00:00", "tool": "get_conditions", "args": {"patient_id": "46187", "clinical_status": "active"}, "count": 0, "error": null, "duration_ms": 18.35}
+{"time": "2026-11-29T17:32:05.286+00:00", "tool": "get_medications", "args": {"patient_id": "46187", "status": "active"}, "count": 0, "error": null, "duration_ms": 7.63}
+{"time": "2026-11-29T17:32:06.947+00:00", "tool": "get_conditions", "args": {"patient_id": "46187"}, "count": 17, "error": null, "duration_ms": 18.07}
+{"time": "2026-11-29T17:32:06.959+00:00", "tool": "get_medications", "args": {"patient_id": "46187"}, "count": 4, "error": null, "duration_ms": 11.39}
+{"time": "2026-11-29T17:32:10.491+00:00", "tool": "search_patients", "args": {"name": "Mart\u00edn25 Cerv\u00e1ntez278"}, "count": 1, "error": null, "duration_ms": 10.56}
+{"time": "2026-11-29T17:32:11.516+00:00", "tool": "get_allergies", "args": {"patient_id": "46619"}, "count": 0, "error": null, "duration_ms": 5.91}
+{"time": "2026-11-29T17:32:14.460+00:00", "tool": "search_patients", "args": {"name": "Mauro926 Isaias604 Braun514"}, "count": 1, "error": null, "duration_ms": 9.87}
+{"time": "2026-11-29T17:32:15.946+00:00", "tool": "get_conditions", "args": {"patient_id": "47468", "clinical_status": "active"}, "count": 0, "error": null, "duration_ms": 12.2}
+{"time": "2026-11-29T17:32:17.562+00:00", "tool": "get_conditions", "args": {"patient_id": "47468"}, "count": 8, "error": null, "duration_ms": 5.92}
+{"time": "2026-11-29T17:32:21.263+00:00", "tool": "search_patients", "args": {"name": "Mignon230 Gutmann970"}, "count": 1, "error": null, "duration_ms": 11.42}
+{"time": "2026-11-29T17:32:22.538+00:00", "tool": "get_observations", "args": {"patient_id": "47672", "loinc_code": "4548-4", "limit": 1}, "count": 1, "error": null, "duration_ms": 14.05}
+{"time": "2026-11-29T17:32:25.161+00:00", "tool": "search_patients", "args": {"name": "Pok428 Kerrie266 Beahan375"}, "count": 1, "error": null, "duration_ms": 16.53}
+{"time": "2026-11-29T17:32:26.743+00:00", "tool": "get_conditions", "args": {"patient_id": "49455", "clinical_status": "active"}, "count": 9, "error": null, "duration_ms": 15.91}
+{"time": "2026-11-29T17:32:26.753+00:00", "tool": "get_medications", "args": {"patient_id": "49455", "status": "active"}, "count": 3, "error": null, "duration_ms": 8.98}
+{"time": "2026-11-29T17:32:31.747+00:00", "tool": "search_patients", "args": {"name": "Randal152 Walton167 Gusikowski974"}, "count": 1, "error": null, "duration_ms": 11.66}
+{"time": "2026-11-29T17:32:33.937+00:00", "tool": "get_allergies", "args": {"patient_id": "49582"}, "count": 0, "error": null, "duration_ms": 7.05}
+{"time": "2026-11-29T17:32:37.381+00:00", "tool": "search_patients", "args": {"name": "Corie618 Sofia418 Mante251"}, "count": 1, "error": null, "duration_ms": 10.72}
+{"time": "2026-11-29T17:32:38.689+00:00", "tool": "get_observations", "args": {"patient_id": "4972", "loinc_code": "4548-4", "since": "1992-01-01", "limit": 100}, "count": 5, "error": null, "duration_ms": 25.94}
+{"time": "2026-11-29T17:32:41.990+00:00", "tool": "search_patients", "args": {"name": "Ressie457 Eneida722 Nader710"}, "count": 1, "error": null, "duration_ms": 12.22}
+{"time": "2026-11-29T17:32:43.559+00:00", "tool": "get_observations", "args": {"patient_id": "49942", "loinc_code": "8480-6", "limit": 1}, "count": 1, "error": null, "duration_ms": 23.72}
+{"time": "2026-11-29T17:32:47.067+00:00", "tool": "search_patients", "args": {"name": "Rolland302 Diego848 Williamson769"}, "count": 1, "error": null, "duration_ms": 10.89}
+{"time": "2026-11-29T17:32:48.659+00:00", "tool": "get_medications", "args": {"patient_id": "54500", "status": "active"}, "count": 3, "error": null, "duration_ms": 24.56}
+{"time": "2026-11-29T17:32:52.503+00:00", "tool": "search_patients", "args": {"name": "Roxann426 Kuhic920"}, "count": 1, "error": null, "duration_ms": 16.83}
+{"time": "2026-11-29T17:32:53.368+00:00", "tool": "get_allergies", "args": {"patient_id": "59876"}, "count": 8, "error": null, "duration_ms": 20.65}
+{"time": "2026-11-29T17:32:56.904+00:00", "tool": "search_patients", "args": {"name": "Santa373 Towne435"}, "count": 1, "error": null, "duration_ms": 14.94}
+{"time": "2026-11-29T17:32:58.353+00:00", "tool": "get_conditions", "args": {"patient_id": "60860", "since": "2019-01-01"}, "count": 9, "error": null, "duration_ms": 21.62}
+{"time": "2026-11-29T17:33:02.464+00:00", "tool": "search_patients", "args": {"name": "Sharyn437 VonRueden376"}, "count": 1, "error": null, "duration_ms": 45.75}
+{"time": "2026-11-29T17:33:04.147+00:00", "tool": "get_observations", "args": {"patient_id": "61610", "loinc_code": "8480-6", "since": "2025-01-01", "limit": 100}, "count": 3, "error": null, "duration_ms": 21.9}
+{"time": "2026-11-29T17:33:07.653+00:00", "tool": "search_patients", "args": {"name": "Sheldon401 Porter490 Rowe323"}, "count": 1, "error": null, "duration_ms": 11.93}
+{"time": "2026-11-29T17:33:09.280+00:00", "tool": "get_observations", "args": {"patient_id": "61786", "loinc_code": "8480-6", "since": "2020-01-01", "limit": 100}, "count": 2, "error": null, "duration_ms": 22.43}
+{"time": "2026-11-29T17:33:12.537+00:00", "tool": "search_patients", "args": {"name": "Tanner110 Amos720 Mitchell808"}, "count": 1, "error": null, "duration_ms": 11.42}
+{"time": "2026-11-29T17:33:14.445+00:00", "tool": "get_conditions", "args": {"patient_id": "63104", "clinical_status": "active"}, "count": 18, "error": null, "duration_ms": 19.46}
+{"time": "2026-11-29T17:33:14.454+00:00", "tool": "get_medications", "args": {"patient_id": "63104", "status": "active"}, "count": 6, "error": null, "duration_ms": 8.36}
+{"time": "2026-11-29T17:33:21.134+00:00", "tool": "search_patients", "args": {"name": "Cristobal567 Alfredo17 Montero62"}, "count": 1, "error": null, "duration_ms": 8.02}
+{"time": "2026-11-29T17:33:22.505+00:00", "tool": "get_observations", "args": {"patient_id": "6315", "loinc_code": "8480-6", "since": "2018-01-01", "limit": 100}, "count": 7, "error": null, "duration_ms": 36.54}
+{"time": "2026-11-29T17:33:25.723+00:00", "tool": "search_patients", "args": {"name": "Tennille443 Denna536 Huels583"}, "count": 1, "error": null, "duration_ms": 17.01}
+{"time": "2026-11-29T17:33:27.607+00:00", "tool": "get_conditions", "args": {"patient_id": "66388", "clinical_status": "active"}, "count": 14, "error": null, "duration_ms": 16.85}
+{"time": "2026-11-29T17:33:27.618+00:00", "tool": "get_medications", "args": {"patient_id": "66388", "status": "active"}, "count": 3, "error": null, "duration_ms": 8.84}
+{"time": "2026-11-29T17:33:32.915+00:00", "tool": "search_patients", "args": {"name": "Tristan353 Josh874 Reichel38"}, "count": 1, "error": null, "duration_ms": 4.99}
+{"time": "2026-11-29T17:33:34.540+00:00", "tool": "get_observations", "args": {"patient_id": "67311", "loinc_code": "4548-4", "since": "2025-01-01", "limit": 100}, "count": 2, "error": null, "duration_ms": 25.27}
+{"time": "2026-11-29T17:33:38.101+00:00", "tool": "search_patients", "args": {"name": "Tristan353 Josh874 Reichel38"}, "count": 1, "error": null, "duration_ms": 7.91}
+{"time": "2026-11-29T17:33:39.667+00:00", "tool": "get_observations", "args": {"patient_id": "67311", "loinc_code": "8480-6", "limit": 1}, "count": 1, "error": null, "duration_ms": 24.25}
+{"time": "2026-11-29T17:33:42.305+00:00", "tool": "search_patients", "args": {"name": "Wallace647 Raymond398 Effertz744"}, "count": 1, "error": null, "duration_ms": 11.8}
+{"time": "2026-11-29T17:33:43.602+00:00", "tool": "get_conditions", "args": {"patient_id": "67645", "since": "2019-01-01"}, "count": 11, "error": null, "duration_ms": 18.29}
+{"time": "2026-11-29T17:33:49.053+00:00", "tool": "search_patients", "args": {"name": "Wallace647 Raymond398 Effertz744"}, "count": 1, "error": null, "duration_ms": 15.18}
+{"time": "2026-11-29T17:33:50.644+00:00", "tool": "get_conditions", "args": {"patient_id": "67645", "clinical_status": "active"}, "count": 1, "error": null, "duration_ms": 14.84}
+{"time": "2026-11-29T17:33:50.654+00:00", "tool": "get_medications", "args": {"patient_id": "67645", "status": "active"}, "count": 0, "error": null, "duration_ms": 9.02}
+{"time": "2026-11-29T17:33:54.288+00:00", "tool": "search_patients", "args": {"name": "Yuk263 Agripina633 Homenick806"}, "count": 1, "error": null, "duration_ms": 15.27}
+{"time": "2026-11-29T17:33:55.755+00:00", "tool": "get_conditions", "args": {"patient_id": "77483", "since": "2019-01-01"}, "count": 17, "error": null, "duration_ms": 23.29}
+{"time": "2026-11-29T17:34:02.473+00:00", "tool": "search_patients", "args": {"name": "Yuk263 Agripina633 Homenick806"}, "count": 1, "error": null, "duration_ms": 9.26}
+{"time": "2026-11-29T17:34:04.255+00:00", "tool": "get_conditions", "args": {"patient_id": "77483", "clinical_status": "active"}, "count": 10, "error": null, "duration_ms": 24.89}
+{"time": "2026-11-29T17:34:04.262+00:00", "tool": "get_medications", "args": {"patient_id": "77483", "status": "active"}, "count": 0, "error": null, "duration_ms": 4.89}
+{"time": "2026-11-29T17:34:05.946+00:00", "tool": "get_medications", "args": {"patient_id": "77483"}, "count": 6, "error": null, "duration_ms": 16.18}
+{"time": "2026-11-29T17:34:11.356+00:00", "tool": "search_patients", "args": {"name": "Zina602 Joyce806 Stamm704"}, "count": 1, "error": null, "duration_ms": 22.89}
+{"time": "2026-11-29T17:34:12.687+00:00", "tool": "get_observations", "args": {"patient_id": "79316", "loinc_code": "4548-4", "limit": 5}, "count": 5, "error": null, "duration_ms": 26.66}
+{"time": "2026-11-29T17:34:15.631+00:00", "tool": "search_patients", "args": {"name": "Zina602 Joyce806 Stamm704"}, "count": 1, "error": null, "duration_ms": 6.88}
+{"time": "2026-11-29T17:34:16.921+00:00", "tool": "get_conditions", "args": {"patient_id": "79316", "since": "2019-01-01"}, "count": 56, "error": null, "duration_ms": 27.61}

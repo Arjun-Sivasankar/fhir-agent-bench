@@ -104,6 +104,15 @@ each other, not that the gold answers were checked independently.
 ## Results
 
 <!-- results:start -->
+**All models**
+
+| Model | Hardware and software | Right tools | Right arguments | Right answer | Right refusal decision | Missed refusals | Wrong refusals | Bad final answer format | Cut off | Failed runs |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Qwen3-1.7B, 4-bit | Mac mini M4 16 GB, MLX 4-bit; mlx-lm 0.32.2, mlx 0.32.5 | 0.240 | 0.290 | 0.080 | 0.740 | 8 | 5 | 32 | 1 | 0 |
+| deepseek-v4.1-flash (via OpenCode Go API) | hosted API (OpenCode Go); OpenCode Go API | 0.960 | 1.000 | 0.860 | 1.000 | 0 | 0 | 2 | 2 | 0 |
+
+The questions, data checksum, prompt, requested temperature and limits are the same for every model. The hardware and software aren't, and the thinking setting and stop strings can differ too (see the notes under each set-up's tables). So the score differences can't be put down to the models alone. Each model ran once, so small differences may not mean much. Latency isn't compared, because it depends on the hardware and, for an API, on the network and how busy the service is.
+
 **Hardware and software: Mac mini M4 16 GB, MLX 4-bit; mlx-lm 0.32.2, mlx 0.32.5**
 
 | Model | Right tools | Right arguments | Right answer | Right refusal decision | Missed refusals | Wrong refusals | Bad final answer format | Cut off | Failed runs | Model calls (mean) | Latency p50 / p95 (s) |
@@ -118,7 +127,29 @@ Right answers by question category:
 
 50 questions; the gold tool calls and answers come from the data. FHIR data: bundles with checksum `c911f5bf5944ca12`, loaded into `http://127.0.0.1:8080/fhir` with `fab-load`. One question at a time; latency covers the whole agent run, including all model and tool calls.
 
-Temperature 0; at most 8 model calls per question and 1024 tokens per call; thinking off. Qwen3-1.7B, 4-bit: `mlx-community/Qwen3-1.7B-4bit` at `3b1b1768f8f8cf8351c712464f906e86c2b8269e`.
+Requested temperature 0; at most 8 model calls per question and 1024 tokens per call; thinking off; extra stop strings: `<|endoftext|>`. Qwen3-1.7B, 4-bit: `mlx-community/Qwen3-1.7B-4bit` at `3b1b1768f8f8cf8351c712464f906e86c2b8269e`.
+
+For condition, drug and allergy names, the right answer gives each name once, even if it's recorded several times. The prompt doesn't say so, and an answer that repeats a name counts as wrong.
+
+Right refusal decision: the share of all questions where the model refused when it should and didn't when it shouldn't. Most questions shouldn't be refused, so look at missed refusals (questions it should have refused but didn't) and wrong refusals (questions it shouldn't have refused but did) too. A final reply in the wrong format counts as no answer and as not refusing, even if it says it refuses. That can lower the answer score. It can also lower the refusal score, or raise it: if the model should have answered, a refusal in the wrong format counts as a right decision. Cut off: questions where the token limit cut off a model reply. Failed runs: questions where the run stopped with an error. They count as wrong on every score, and aren't in the model calls or the latency.
+
+**Hardware and software: hosted API (OpenCode Go); OpenCode Go API**
+
+| Model | Right tools | Right arguments | Right answer | Right refusal decision | Missed refusals | Wrong refusals | Bad final answer format | Cut off | Failed runs | Model calls (mean) | Latency p50 / p95 (s) |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| deepseek-v4.1-flash (via OpenCode Go API) | 0.960 | 1.000 | 0.860 | 1.000 | 0 | 0 | 2 | 2 | 0 | 2.8 | 5.2 / 9.3 |
+
+Right answers by question category:
+
+| Model | filtered (n=14) | lookup (n=14) | multi step (n=14) | refusal (n=8) |
+| --- | --- | --- | --- | --- |
+| deepseek-v4.1-flash (via OpenCode Go API) | 0.500 | 1.000 | 1.000 | 1.000 |
+
+50 questions; the gold tool calls and answers come from the data. FHIR data: bundles with checksum `c911f5bf5944ca12`, loaded into `http://127.0.0.1:8080/fhir` with `fab-load`. One question at a time; latency covers the whole agent run, including all model and tool calls.
+
+Requested temperature 0; at most 8 model calls per question and 1024 tokens per call; thinking left at the default; extra stop strings: none. deepseek-v4.1-flash (via OpenCode Go API): `deepseek-v4.1-flash` (exact version unknown; run finished on 2026-11-29). Whether the model was thinking wasn't recorded. If it was, that may have counted toward the token limit. This is a hosted API: its hardware, precision and serving software weren't recorded.
+
+For condition, drug and allergy names, the right answer gives each name once, even if it's recorded several times. The prompt doesn't say so, and an answer that repeats a name counts as wrong.
 
 Right refusal decision: the share of all questions where the model refused when it should and didn't when it shouldn't. Most questions shouldn't be refused, so look at missed refusals (questions it should have refused but didn't) and wrong refusals (questions it shouldn't have refused but did) too. A final reply in the wrong format counts as no answer and as not refusing, even if it says it refuses. That can lower the answer score. It can also lower the refusal score, or raise it: if the model should have answered, a refusal in the wrong format counts as a right decision. Cut off: questions where the token limit cut off a model reply. Failed runs: questions where the run stopped with an error. They count as wrong on every score, and aren't in the model calls or the latency.
 
@@ -126,8 +157,19 @@ No finished result yet: Qwen3-4B, 4-bit; Qwen3-8B, 4-bit.
 <!-- results:end -->
 
 `fab-report --readme README.md --page site/index.html` builds these tables and the results page
-from `results/`. Runs with other questions, settings or data (by the checksum that `fab-load`
-saved) can't share a table. Each hardware and software set-up has its own.
+from `results/`. All runs must use the same questions, prompt, temperature, limits, package version
+and data (by the checksum that `fab-load` saved). The thinking setting and stop strings only have to
+match within one hardware and software set-up. Each set-up has its own tables. With more than one,
+a table above them compares the scores.
+
+**Repeated conditions:** some filtered questions ask for a patient's conditions since a date. In
+all of these in the sample, some conditions are recorded more than once, but the right answer gives
+each name once. The agent's prompt doesn't say so, and an answer that lists every record counts as
+wrong. For both models, this is the only reason some answers are wrong, and it explains most of
+deepseek-v4.1-flash's wrong answers. So its score on filtered questions doesn't mean it got the
+filters wrong: it used the right tools and arguments in all of them. The prompt and scoring haven't
+been changed because of these results. The counts are in
+[#24](https://github.com/Arjun-Sivasankar/fhir-agent-bench/pull/24).
 
 ## Development
 
