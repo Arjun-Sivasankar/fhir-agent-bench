@@ -133,7 +133,7 @@ date.
 
 - Qwen3-1.7B, 4-bit: 46 wrong (final reply in the wrong format: 32; wrong refusal decision: 7; right names, but some repeated: 1; other wrong answer: 6).
 - deepseek-v4.1-flash (via OpenCode Go API): 7 wrong (final reply cut off by the token limit: 2; right names, but some repeated: 4; other wrong answer: 1).
-- **Right names, but some repeated:** these answers would be right with each name listed only once. The prompt doesn't say to do that, so they don't show that the model read the wrong records. They still count as wrong in every score.
+- **Right names, but some repeated:** these answers would be right with each name listed only once. The prompt doesn't say to do that, so they don't show that the model read the wrong records. They still count as wrong answers.
 <!-- findings:end -->
 
 ### Full tables

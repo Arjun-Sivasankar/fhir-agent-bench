@@ -676,7 +676,7 @@ def findings(root: Path) -> str:
             "\n".join(f"- {text}." for text in wrong)
             + "\n- **Right names, but some repeated:** these answers would be right with each "
             "name listed only once. The prompt doesn't say to do that, so they don't show that "
-            "the model read the wrong records. They still count as wrong in every score.",
+            "the model read the wrong records. They still count as wrong answers.",
         ]
     )
 
