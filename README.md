@@ -104,7 +104,25 @@ each other, not that the gold answers were checked independently.
 ## Results
 
 <!-- results:start -->
-No model runs have finished yet.
+**Hardware and software: Mac mini M4 16 GB, MLX 4-bit; mlx-lm 0.32.2, mlx 0.32.5**
+
+| Model | Right tools | Right arguments | Right answer | Right refusal decision | Bad final answer format | Cut off | Failed runs | Model calls (mean) | Latency p50 / p95 (s) |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Qwen3-1.7B, 4-bit | 0.240 | 0.290 | 0.080 | 0.740 | 32 | 1 | 0 | 2.5 | 1.5 / 5.8 |
+
+Right answers by question category:
+
+| Model | filtered (n=14) | lookup (n=14) | multi step (n=14) | refusal (n=8) |
+| --- | --- | --- | --- | --- |
+| Qwen3-1.7B, 4-bit | 0.071 | 0.214 | 0.000 | 0.000 |
+
+50 questions; the gold tool calls and answers come from the data. FHIR data: bundles with checksum `c911f5bf5944ca12`, loaded into `http://127.0.0.1:8080/fhir` with `fab-load`. One question at a time; latency covers the whole agent run, including all model and tool calls.
+
+Temperature 0; at most 8 model calls per question and 1024 tokens per call; thinking off. Qwen3-1.7B, 4-bit: `mlx-community/Qwen3-1.7B-4bit` at `3b1b1768f8f8cf8351c712464f906e86c2b8269e`.
+
+Right refusal decision: the model refuses exactly the questions it should. A final reply in the wrong format counts as no answer and as not refusing, even if it says it refuses, so format errors can lower both scores. Cut off: questions where the token limit cut off a model reply. Failed runs: questions where the run stopped with an error. They count as wrong on every score, and aren't in the model calls or the latency.
+
+No finished result yet: Qwen3-4B, 4-bit; Qwen3-8B, 4-bit.
 <!-- results:end -->
 
 `fab-report --readme README.md --page site/index.html` builds these tables and the results page

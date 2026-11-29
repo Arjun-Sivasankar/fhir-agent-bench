@@ -113,6 +113,8 @@ async def test_gold_replay_scores_perfectly(server, q):
         ('{"note": 1} then {"answer": ["x"]}', (["x"], False, True)),  # refused defaults false
         ("no json here", (None, False, False)),
         ('{"answer": "6.7", "refused": false}', (None, False, False)),  # not a list
+        # says it refuses, but the answer isn't a list, so it doesn't count as a refusal
+        ('Refused\n{"answer": "", "refused": true}', (None, False, False)),
         ('{"answer": [], "refused": "yes"}', (None, False, False)),
     ],
 )

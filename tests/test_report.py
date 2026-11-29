@@ -83,6 +83,11 @@ def test_tables_use_each_runs_own_numbers(results):
     assert f"No finished result yet: {RUNS[2][0]}." in build_page(results)
 
 
+def test_how_wrong_formats_count_is_explained(results):
+    text = "counts as no answer and as not refusing, even if it says it refuses"
+    assert text in build(results) and text in build_page(results)
+
+
 def test_no_note_when_every_model_has_a_result(results):
     _write(results, NAMES[2], 3)
     assert "No finished result yet" not in build(results) + build_page(results)

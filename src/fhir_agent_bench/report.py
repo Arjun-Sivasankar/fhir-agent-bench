@@ -147,7 +147,9 @@ def notes(runs: list[dict]) -> list[str]:
         f"Temperature {m['temperature']:g}; at most {m['max_steps']} model calls per question and "
         f"{m['max_tokens']} tokens per call; thinking "
         f"{'off' if m['thinking_disabled'] else 'not turned off'}. {models}.",
-        "Right refusal decision: the model refuses exactly the questions it should. Cut off: "
+        "Right refusal decision: the model refuses exactly the questions it should. A final reply "
+        "in the wrong format counts as no answer and as not refusing, even if it says it refuses, "
+        "so format errors can lower both scores. Cut off: "
         "questions where the token limit cut off a model reply. Failed runs: questions where the "
         "run stopped with an error. They count as wrong on every score, and aren't in the model "
         "calls or the latency.",
