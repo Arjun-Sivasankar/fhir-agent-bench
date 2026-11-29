@@ -58,9 +58,10 @@ This is a real run from the benchmark, drawn from its saved row. The model has t
 - **Find the patient first.** It only knows the name, but the other tools need the patient's ID.
 - **Use the right code.** Lab tests are stored under LOINC codes, and `4548-4` is HbA1c. The
   tool's description lists the codes.
-- **Ask for the right amount.** The question asks for the last three results, so `limit` is 3.
-- **End with JSON.** The scorer reads only that last line, so a model can't score by listing
-  every value it found in its text.
+- **Ask for enough results.** The question asks for the last three, so the model set `limit` to
+  3. A higher limit counts as right too.
+- **End with JSON.** For the answer, the scorer uses only the last JSON object with an `answer`
+  key, not the rest of the text. So a model can't score by listing every value it found there.
 
 It's a question that the model got right, chosen to show the steps. It isn't a typical result for
 every model: the [results](#results) cover all the questions.
@@ -85,10 +86,17 @@ Each question gets four scores:
 
 | Score | What it checks |
 | --- | --- |
-| **Right tools** | Did the model use the right tools and no others? One repeated call is allowed. For refusals, it must not call any. |
-| **Right arguments** | How many of the right calls did it make, with the right patient, code and date? An extra filter counts as wrong, because it changes the result. This score can be between 0 and 1. The other three are 0 or 1. |
-| **Right answer** | Is the final answer exactly right, with nothing missing and nothing extra? Values must also be in the right order. The order of names doesn't matter. For refusals, it must refuse without calling any tool. |
+| **Right tools** | Did the model use the right tools and no others? One extra call to one of these tools is allowed, even with different arguments. For refusals, it must not call any. |
+| **Right arguments** | What share of the right calls did it make, with the right patient, code, date and status? The `limit` must be at least as high as in the right call. An extra filter counts as wrong, because it changes the result. This score can be between 0 and 1. The other three are 0 or 1. For refusals, it's 1 with no calls and 0 with any. |
+| **Right answer** | Does each item match the right answer, with nothing missing and nothing extra? Values must also be in the right order. The order of names doesn't matter. If nothing is recorded, the right answer is an empty list, not a refusal. For refusals, it must refuse without calling any tool. |
 | **Right refusal decision** | Did it refuse when it should, and only then? |
+
+**How items are compared:** numbers are compared by value, and units are ignored. Dates are
+compared by day. A name matches if it contains every word of the right name, so doses and tags such
+as "(disorder)" are fine. For drugs, the right name is only the ingredient. This has a limit: a name
+with other extra words matches too, so even "No gingivitis" would match "Gingivitis". The "right
+names, but some repeated" group in the results is stricter. There, only dates, tags, and a drug's
+dose and form are ignored.
 
 The scores are separate because a model can do one part well and another badly. Here's a real
 example where everything is right except the answer:
@@ -116,7 +124,7 @@ date.
 
 - **Right answers:** Qwen3-1.7B, 4-bit: 4 of 50; deepseek-v4.1-flash (via OpenCode Go API): 43 of 50.
 - **Refusal decisions:** Qwen3-1.7B, 4-bit: 0.740, with 8 missed and 5 wrong refusals; deepseek-v4.1-flash (via OpenCode Go API): 1.000, with 0 missed and 0 wrong refusals. Never refusing anything would score 0.84, so this score says little without the two counts.
-- Each model ran once, so small differences may not mean much. The models also ran on different hardware or software, and their thinking settings and stop strings can differ (see the full tables). So the gap between them can't be put down to the models alone.
+- Each model ran once, so small differences may not mean much. Not all the models ran on the same hardware and software. Between different set-ups, the thinking settings and stop strings can differ too (see the full tables), so a gap can't be put down to the models alone.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/figures/question-map-dark.svg">
@@ -133,6 +141,7 @@ date.
 
 - Qwen3-1.7B, 4-bit: 46 wrong (final reply in the wrong format: 32; wrong refusal decision: 7; right names, but some repeated: 1; other wrong answer: 6).
 - deepseek-v4.1-flash (via OpenCode Go API): 7 wrong (final reply cut off by the token limit: 2; right names, but some repeated: 4; other wrong answer: 1).
+- **How they're counted:** each wrong answer counts once, under the first reason that applies. So if a question should be refused and the reply is in the wrong format, it counts as wrong format here, but as a missed refusal above.
 - **Right names, but some repeated:** these answers would be right with each name listed only once. The prompt doesn't say to do that, so they don't show that the model read the wrong records. They still count as wrong answers.
 <!-- findings:end -->
 
@@ -207,9 +216,9 @@ a table above them compares the scores.
 **Repeated conditions:** some filtered questions ask for a patient's conditions since a date. In
 all of these in the sample, some conditions are recorded more than once, but the right answer gives
 each name once. The agent's prompt doesn't say so, and an answer that lists every record counts as
-wrong. So a low score on filtered questions doesn't have to mean that the filters are wrong: the
-separate scores for tools and arguments show that. The prompt and scoring haven't been changed
-because of these results.
+wrong. So a low score on filtered questions doesn't have to mean that the filters are wrong. Each
+run's JSON file in `results/` also has the tool and argument scores for each kind of question. The
+prompt and scoring haven't been changed because of these results.
 
 ## Demo
 
@@ -234,7 +243,7 @@ by hand, but it can't run the agent, so the GIF shows the agent's own run.
 | **MCP** | Model Context Protocol: a standard way to give language models tools. The tools here run on an MCP server. |
 | **LangGraph** | A Python library for building agents. Here it runs the loop between the model and the tools. |
 | **Gold answer, gold call** | The right answer and the right tool call, worked out from the data. |
-| **Refusal** | Saying no to a request that the agent isn't allowed to do, or can't answer from the records. |
+| **Refusal** | Saying no to a request that isn't allowed, or that isn't about one named patient's records. If nothing is recorded, the right answer is an empty list, not a refusal. |
 | **4-bit** | A model stored with about 4 bits per number. It needs less memory, but it can be less accurate. |
 | **Thinking** | Some models write out their reasoning before they answer. This uses up tokens and time. |
 | **p50 / p95** | Half the questions took less than the p50 time, and 95% took less than the p95 time. |
@@ -300,8 +309,12 @@ checksum of the bundles, and never overwrites a record. After a failed load, run
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/figures/records-dark.svg">
-  <img alt="Bar chart of the records the tools can read. Most are lab results and vital signs, followed by medication requests and conditions. There are far fewer allergies and patients. The exact numbers are in results/synthea_load.json." src="docs/figures/records-light.svg">
+  <img alt="Bar chart of the types of record that the tools read. Most are observations, such as lab results, followed by medication requests and conditions. There are far fewer allergies and patients. The exact numbers are in results/synthea_load.json." src="docs/figures/records-light.svg">
 </picture>
+
+Most observations are lab results and vital signs. Others include survey answers and social
+history. `get_observations` only returns values for the code it's given, at most 100 of them,
+newest first.
 
 **The load** (`results/synthea_load.json`): 114 bundles and 83,551 resources took 73 s on a Mac
 mini M4 (16 GB), in a HAPI container limited to 2.4 GiB. After the load, it used 2.2 GiB.
@@ -332,13 +345,15 @@ src/fhir_agent_bench/
   agent.py        the LangGraph agent, its prompt, and reading its final answer
   questions.py    makes the questions, with their gold calls and answers
   metrics.py      scores each run
-  runner.py       fab-run: runs a model on the questions and saves every step
+  runner.py       fab-run: runs a model on the questions, and saves its final replies,
+                  its tool calls and how many results each call found
   load.py         fab-load: loads the patients into HAPI and checks them
   report.py       fab-report: the README tables and the results page
   figures.py      fab-figures: the README illustrations, graphs and findings
   stub.py         replays the gold calls and answers, to test the benchmark itself
 questions/        the benchmark questions, and the ones for the test bundle
 results/          for each run: scores, every answer and tool call, settings and audit log
+scripts/          make the patients with Synthea, and draw the demo GIF
 docs/figures/     the README figures, each in a light and a dark version
 docs/demo/        the demo GIF and the saved run behind it
 tests/            run without a network, FHIR server or model

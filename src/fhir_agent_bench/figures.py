@@ -2,8 +2,9 @@
 
 Draws three illustrations and four graphs as SVG files, each in a light and a dark version, and
 writes the README's findings. Every result number and example answer comes from saved files:
-`results/`, `questions/` and the load record. Nothing is drawn if the questions have changed since
-a run, or if its rows don't add up to its saved scores.
+`results/`, `questions/` and the load record. Every row is scored again first. Nothing is drawn if
+the questions have changed since a run, if its rows or totals don't match the new scores, or if an
+example no longer shows what the README says.
 """
 
 from __future__ import annotations
@@ -11,15 +12,15 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import re
 import textwrap
 from collections import Counter
 from html import escape
 from math import isclose
 from pathlib import Path
-from statistics import fmean
 
-from .metrics import answer_correct, item_matches
-from .questions import Question, clinical_name, read_jsonl
+from .metrics import aggregate, answer_correct, score_run
+from .questions import Question, clinical_name, ingredient, read_jsonl
 from .report import METRICS, by_setup, load_runs, splice
 
 START, END = "<!-- findings:start -->", "<!-- findings:end -->"
@@ -76,6 +77,7 @@ CATEGORIES = {
 # Why an answer is wrong: (key, letter on the map, description). The first that applies counts.
 REASONS = (
     ("failed", "E", "The run stopped with an error"),
+    ("step_limit", "S", "No final reply: step limit reached"),
     ("cut_off", "C", "Final reply cut off by the token limit"),
     ("format", "F", "Final reply in the wrong format"),
     ("refusal", "R", "Wrong refusal decision"),
@@ -92,20 +94,38 @@ TOOLS = (
 )
 # The two real examples. Both are from the API model's run.
 EXAMPLE_RUN, STEPS_ID, SCORING_ID = "synthea_deepseek-v4.1-flash", "q085", "q834"
+_DATE_AT_END = re.compile(r"\s*(?:[-–—,:]\s*)?\(?\d{4}-\d{2}-\d{2}\)?\s*$")
 
 
 # ------------------------------------------------------------------ data
 
 
-def only_repeats(question: Question, items: list) -> bool:
-    """True if a wrong list of names becomes right when each name is kept only once, with the
-    benchmark's own name matching."""
-    kept = {}
+def exact_name(gold: list[str], item: str) -> str | None:
+    """The right name that `item` gives, or None. Only a date or a tag such as "(disorder)" at
+    the end is ignored, or a drug's dose and form. This is stricter than the scoring, where any
+    extra words are fine: "No gingivitis" isn't "Gingivitis" here."""
+    name = clinical_name(_DATE_AT_END.sub("", item))
+    for g in gold:
+        if name.casefold() == g.casefold():
+            return g
+    try:
+        drug = ingredient(name)
+    except ValueError:
+        return None
+    # Only drug names start with a lower-case letter in the right answers.
+    return drug if drug in gold else None
+
+
+def only_repeats(question: Question, items: list[str]) -> bool:
+    """True if a wrong list of names is wrong only because some names are repeated: every item
+    gives a right name exactly, and the answer is right with each name listed once."""
+    if question.answer_kind != "set":
+        return False
+    kept: dict[str | None, str] = {}
     for item in items:
-        names = tuple(g for g in question.answer if item_matches(g, item))
-        kept.setdefault(names or item, item)
+        kept.setdefault(exact_name(question.answer, item), item)
     return (
-        question.answer_kind == "set"
+        None not in kept
         and len(kept) < len(items)
         and answer_correct(question, list(kept.values()), False, [])
     )
@@ -118,11 +138,62 @@ def outcome(question: Question, row: dict) -> str:
     if row["answer"] == 1:
         return "right"
     run = row["run"]
+    if run["hit_step_limit"]:
+        return "step_limit"
     if not run["format_ok"]:
         return "cut_off" if run["finish_reasons"][-1:] == ["length"] else "format"
     if run["refused"] != (question.answer_kind == "refuse"):
         return "refusal"
     return "repeats" if only_repeats(question, run["answer_items"]) else "other"
+
+
+def _same(a, b) -> bool:
+    """Equal, apart from tiny rounding differences between computers."""
+    if isinstance(a, dict) and isinstance(b, dict):
+        return a.keys() == b.keys() and all(_same(a[k], b[k]) for k in a)
+    if isinstance(a, float) or isinstance(b, float):
+        if a is None or b is None:
+            return False
+        return isclose(a, b, abs_tol=1e-9) or (a != a and b != b)  # NaN: no finished question
+    return a == b
+
+
+def _check_scores(run: dict, questions: dict[str, Question], rows: list[dict]):
+    """Score the run again, and compare every row and total with what was saved."""
+    name = run["name"]
+    for row in rows:
+        saved = {k: v for k, v in row.items() if k != "run"}
+        if not _same(saved, score_run(questions[row["id"]], row["run"])):
+            raise ValueError(f"{name}: {row['id']} doesn't get its saved scores")
+    total = aggregate(rows)
+    total["run_errors"] = sum(r["failed"] for r in rows)
+    total["cut_off"] = sum("length" in r["run"].get("finish_reasons", []) for r in rows)
+    if not _same(total, run["summary"]):
+        raise ValueError(f"{name}'s rows don't add up to its saved totals")
+
+
+def example(questions: dict[str, Question], runs: list[dict]) -> dict:
+    """The run with both examples, after checking that they show what the README says."""
+    run = next((r for r in runs if r["name"] == EXAMPLE_RUN), None)
+    if run is None:
+        raise ValueError(f"the examples need a finished {EXAMPLE_RUN} run")
+    scores = {i: [run["rows"][i][m] for m, _ in METRICS] for i in (STEPS_ID, SCORING_ID)}
+    reply = run["rows"][STEPS_ID]["run"]
+    calls = [(c["tool"], sorted(c["args"])) for c in reply["calls"]]
+    expected = [
+        ("search_patients", ["name"]),
+        ("get_observations", ["limit", "loinc_code", "patient_id"]),
+    ]
+    args = reply["calls"][-1]["args"] if calls == expected else {}
+    if (
+        scores[STEPS_ID] != [1, 1, 1, 1]
+        or (args.get("loinc_code"), args.get("limit")) != ("4548-4", 3)
+        or len(questions[STEPS_ID].answer) != 3
+    ):
+        raise ValueError(f"{STEPS_ID} no longer shows the steps in the README")
+    if scores[SCORING_ID] != [1, 1, 0, 1] or run["outcomes"][SCORING_ID] != "repeats":
+        raise ValueError(f"{SCORING_ID} is no longer an example of only repeated names")
+    return run
 
 
 def load(root: Path) -> tuple[dict[str, Question], list[dict]]:
@@ -136,12 +207,11 @@ def load(root: Path) -> tuple[dict[str, Question], list[dict]]:
         if meta["questions_sha256"] != digest:
             raise ValueError(f"the questions have changed since {name}")
         text = (root / "results" / f"{name}.jsonl").read_text("utf-8")
-        rows = [json.loads(line) for line in text.splitlines()]
+        # not splitlines(), which also splits on characters that JSON allows in text
+        rows = [json.loads(line) for line in text.split("\n") if line]
         if [r["id"] for r in rows] != meta["question_ids"]:
             raise ValueError(f"{name}'s rows don't match its questions")
-        for metric, _ in METRICS:
-            if not isclose(fmean(r[metric] for r in rows), run["summary"][metric], abs_tol=1e-9):
-                raise ValueError(f"{name}'s rows don't add up to its {metric} score")
+        _check_scores(run, questions, rows)
         run["rows"] = {r["id"]: r for r in rows}
         run["outcomes"] = {i: outcome(questions[i], r) for i, r in run["rows"].items()}
     return questions, runs
@@ -222,16 +292,29 @@ class Svg:
             'stroke-linecap="round" stroke-linejoin="round"/>'
         )
 
-    def heading(self, title, subtitle):
+    def heading(self, title, subtitle) -> float:
         self.text(24, 38, title, 20, weight=650)
-        self.lines(24, 62, subtitle, 110, 14)
+        return self.lines(24, 62, subtitle, 110, 14)
 
-    def legend(self, y, runs):
+    def legend(self, y, runs) -> float:
+        """One entry per model, on as many lines as needed. Returns the y after them."""
         x = 24
         for run in runs:
+            width = 18 + 7.2 * len(run["label"])
+            if x > 24 and x + width > W - 24:
+                x, y = 24, y + 22
             self.rect(x, y - 11, 12, 12, self.model(run), r=3)
             self.text(x + 18, y, run["label"], 13, self.c["ink2"])
-            x += 44 + 7.2 * len(run["label"])
+            x += width + 26
+        return y + 20
+
+    def value(self, x, y, text):
+        """A value next to its bar, with an outline so that lines behind it don't cross it."""
+        self.parts.append(
+            f'<text x="{x:g}" y="{y:g}" font-size="13" font-family="{FONT}" '
+            f'fill="{self.c["ink"]}" stroke="{self.c["surface"]}" stroke-width="5" '
+            f'stroke-linejoin="round" paint-order="stroke">{escape(str(text))}</text>'
+        )
 
     def model(self, run) -> str:
         return self.c["models"][MODELS.index(run["name"])]
@@ -407,8 +490,6 @@ def scoring_example(theme: str, question: Question, run: dict) -> Svg:
     """A real answer with repeated names, next to the right one."""
     row = run["rows"][question.id]
     items = row["run"]["answer_items"]
-    if run["outcomes"][question.id] != "repeats":
-        raise ValueError(f"{question.id} isn't an example of repeated names")
     top, step = 140, 34
     bottom = top + step * len(items)
     svg = Svg(theme, bottom + 156, f"How the answer to {question.id} was scored")
@@ -419,8 +500,7 @@ def scoring_example(theme: str, question: Question, run: dict) -> Svg:
     rows = {g: top + step * i for i, g in enumerate(question.answer)}
     for i, item in enumerate(items):
         y = top + step * i
-        names = [g for g in question.answer if item_matches(g, item)]
-        gold = names[0] if len(names) == 1 else clinical_name(item)
+        gold = exact_name(question.answer, item)
         again = gold in seen
         seen.add(gold)
         svg.parts.append(
@@ -460,16 +540,16 @@ def _grid(svg: Svg, x0, width, top, bottom, ticks):
 def records(theme: str, record: dict) -> Svg:
     created = record["created"]
     names = {
-        "Observation": "Lab results and vital signs",
+        "Observation": "Observations (such as labs)",
         "MedicationRequest": "Medication requests",
         "Condition": "Conditions",
         "AllergyIntolerance": "Allergies",
         "Patient": "Patients",
     }
     counts = [(names[k], created[k]) for k in sorted(names, key=lambda k: -created[k])]
-    svg = Svg(theme, 310, "Synthetic records the tools can read")
+    svg = Svg(theme, 310, "Types of synthetic record that the tools read")
     svg.heading(
-        "The synthetic records the tools can read",
+        "The types of synthetic record that the tools read",
         f"{sum(n for _, n in counts):,} of the {sum(created.values()):,} resources on the server. "
         "The rest are visits, hospitals, staff and drug details.",
     )
@@ -486,15 +566,15 @@ def records(theme: str, record: dict) -> Svg:
 
 def scores(theme: str, questions: dict[str, Question], runs: list[dict]) -> Svg:
     group = 22 * len(runs) + 20
-    top = 112
-    bottom = top + group * len(METRICS)
-    svg = Svg(theme, round(bottom + 56 + 17 * len(_setups(runs))), "Scores of each model")
+    svg = Svg(theme, 0, "Scores of each model")
     n = len(questions)
-    svg.heading(
+    y = svg.heading(
         "How each model scored",
         f"Average over {n} questions, one run per model. 1 is the best score.",
     )
-    svg.legend(92, runs)
+    top = svg.legend(y + 11, runs)
+    bottom = top + group * len(METRICS)
+    svg.height = round(bottom + 56 + 17 * len(_setups(runs)))
     x0, width = 220, 530
     _grid(svg, x0, width, top, bottom, [("0", 0), ("0.5", 0.5), ("1", 1)])
     never = sum(q.answer_kind != "refuse" for q in questions.values()) / n
@@ -505,13 +585,15 @@ def scores(theme: str, questions: dict[str, Question], runs: list[dict]) -> Svg:
             value = run["summary"][metric]
             if value:
                 svg.bar(x0, y + 22 * j, width * value, 20, svg.model(run))
-            svg.text(x0 + width * value + 8, y + 22 * j + 15, f"{value:.3f}", 13)
         if metric == "refusal_correct":
             x = x0 + width * never
             svg.line(x, y - 6, x, y + 22 * len(runs) + 2, svg.c["ink"], 2)
             svg.text(
                 x - 4, y + 22 * len(runs) + 14, f"never refusing: {never:.2f}", 12, "", 400, "end"
             )
+        for j, run in enumerate(runs):  # after the line, so that it can't cross a value
+            value = run["summary"][metric]
+            svg.value(x0 + width * value + 8, y + 22 * j + 15, f"{value:.3f}")
     _footer(svg, bottom + 44, runs)
     return svg
 
@@ -536,11 +618,11 @@ def question_map(theme: str, questions: dict[str, Question], runs: list[dict]) -
         svg.text(24, y + 14, title, 14, weight=650)
         for j, run in enumerate(runs):
             yy = y + 26 + 34 * j
-            svg.text(24, yy + 19, run["label"], 13, c["ink2"])
+            svg.text(24, yy + 18, run["label"], 12.5, c["ink2"])
             for k, qid in enumerate(ids):
-                _square(svg, 306 + 30 * k, yy, run["outcomes"][qid], svg.model(run))
+                _square(svg, 316 + 30 * k, yy, run["outcomes"][qid], svg.model(run))
             right = sum(run["outcomes"][q] == "right" for q in ids)
-            svg.text(306 + 30 * len(ids) + 8, yy + 19, f"{right} of {len(ids)}", 13)
+            svg.text(316 + 30 * len(ids) + 6, yy + 19, f"{right} of {len(ids)}", 13)
     for i, (letter, text) in enumerate([("", "Right answer"), *key]):
         x, y = 24 + 390 * (i % 2), bottom + 4 + 28 * (i // 2)
         if letter:
@@ -570,17 +652,17 @@ def wrong_answers(theme: str, runs: list[dict]) -> Svg:
     counts = {r["name"]: Counter(r["outcomes"].values()) for r in runs}
     reasons = [(k, text) for k, _, text in REASONS if any(n[k] for n in counts.values())]
     group = 22 * len(runs) + 18
-    top = 130
-    bottom = top + group * len(reasons)
     most = max((counts[r["name"]][k] for r in runs for k, _ in reasons), default=1)
-    svg = Svg(theme, round(bottom + 56 + 17 * len(_setups(runs))), "Why answers were wrong")
+    svg = Svg(theme, 0, "Why answers were wrong")
     wrong = [f"{r['label']}: {len(r['outcomes']) - counts[r['name']]['right']}" for r in runs]
-    svg.heading(
+    y = svg.heading(
         "Why answers were wrong",
         f"Wrong answers out of {len(runs[0]['outcomes'])} questions ({'; '.join(wrong)}). Each "
         "one counts once, under the first reason that applies, from top to bottom.",
     )
-    svg.legend(112, runs)
+    top = svg.legend(y + 11, runs)
+    bottom = top + group * len(reasons)
+    svg.height = round(bottom + 56 + 17 * len(_setups(runs)))
     x0, width = 290, 460
     step = 10 if most > 12 else 2
     _grid(svg, x0, width, top, bottom, [(str(n), n / most) for n in range(0, most + 1, step)])
@@ -606,13 +688,13 @@ def build_figures(root: Path) -> dict[str, str]:
     for run in runs:
         if run["meta"]["bundles_sha256"] != record["bundles_sha256"]:
             raise ValueError(f"{run['name']} used other data than the load record")
-    example = next(r for r in runs if r["name"] == EXAMPLE_RUN)
+    shown = example(questions, runs)
     out = {}
     for theme in THEMES:
         for name, svg in {
             "how-it-works": how_it_works(theme, record, len(questions)),
-            "one-question": one_question(theme, questions[STEPS_ID], example),
-            "scoring": scoring_example(theme, questions[SCORING_ID], example),
+            "one-question": one_question(theme, questions[STEPS_ID], shown),
+            "scoring": scoring_example(theme, questions[SCORING_ID], shown),
             "records": records(theme, record),
             "scores": scores(theme, questions, runs),
             "question-map": question_map(theme, questions, runs),
@@ -657,9 +739,9 @@ def findings(root: Path) -> str:
     limits = "- Each model ran once, so small differences may not mean much."
     if len(by_setup(runs)) > 1:
         limits += (
-            " The models also ran on different hardware or software, and their thinking settings "
-            "and stop strings can differ (see the full tables). So the gap between them can't be "
-            "put down to the models alone."
+            " Not all the models ran on the same hardware and software. Between different "
+            "set-ups, the thinking settings and stop strings can differ too (see the full "
+            "tables), so a gap can't be put down to the models alone."
         )
     scores_alt = "Scores of each model. Right answers: " + "; ".join(right)
     return "\n\n".join(
@@ -674,7 +756,10 @@ def findings(root: Path) -> str:
             "\n".join(f"- {text}." for text in by_category),
             picture("wrong-answers", "Why answers were wrong. " + "; ".join(wrong)),
             "\n".join(f"- {text}." for text in wrong)
-            + "\n- **Right names, but some repeated:** these answers would be right with each "
+            + "\n- **How they're counted:** each wrong answer counts once, under the first reason "
+            "that applies. So if a question should be refused and the reply is in the wrong "
+            "format, it counts as wrong format here, but as a missed refusal above.\n"
+            "- **Right names, but some repeated:** these answers would be right with each "
             "name listed only once. The prompt doesn't say to do that, so they don't show that "
             "the model read the wrong records. They still count as wrong answers.",
         ]

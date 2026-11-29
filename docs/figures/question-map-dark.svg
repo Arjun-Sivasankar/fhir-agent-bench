@@ -3,225 +3,225 @@
 <text x="24" y="38" font-size="20" font-weight="650" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" text-anchor="start" fill="#f0efec">All 50 questions, one square each</text>
 <text x="24" y="62" font-size="14" font-weight="400" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" text-anchor="start" fill="#c3c2b7">Coloured squares are right answers. Each column is the same question for every model.</text>
 <text x="24" y="106" font-size="14" font-weight="650" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" text-anchor="start" fill="#f0efec">Lookup: one kind of record</text>
-<text x="24" y="137" font-size="13" font-weight="400" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" text-anchor="start" fill="#c3c2b7">Qwen3-1.7B, 4-bit</text>
-<rect x="306" y="118" width="26" height="26" rx="5" fill="#3987e5" stroke="none"/>
-<path d="M314 131l3.5 4l6.5 -8" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
-<rect x="336" y="118" width="26" height="26" rx="5" fill="#45453f" stroke="none"/>
-<text x="349" y="136" font-size="13" font-weight="650" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" text-anchor="middle" fill="#f0efec">F</text>
-<rect x="366" y="118" width="26" height="26" rx="5" fill="#45453f" stroke="none"/>
-<text x="379" y="136" font-size="13" font-weight="650" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" text-anchor="middle" fill="#f0efec">F</text>
-<rect x="396" y="118" width="26" height="26" rx="5" fill="#45453f" stroke="none"/>
-<text x="409" y="136" font-size="13" font-weight="650" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" text-anchor="middle" fill="#f0efec">O</text>
-<rect x="426" y="118" width="26" height="26" rx="5" fill="#3987e5" stroke="none"/>
-<path d="M434 131l3.5 4l6.5 -8" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
-<rect x="456" y="118" width="26" height="26" rx="5" fill="#45453f" stroke="none"/>
-<text x="469" y="136" font-size="13" font-weight="650" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" text-anchor="middle" fill="#f0efec">F</text>
-<rect x="486" y="118" width="26" height="26" rx="5" fill="#45453f" stroke="none"/>
-<text x="499" y="136" font-size="13" font-weight="650" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" text-anchor="middle" fill="#f0efec">F</text>
-<rect x="516" y="118" width="26" height="26" rx="5" fill="#45453f" stroke="none"/>
-<text x="529" y="136" font-size="13" font-weight="650" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" text-anchor="middle" fill="#f0efec">R</text>
-<rect x="546" y="118" width="26" height="26" rx="5" fill="#45453f" stroke="none"/>
-<text x="559" y="136" font-size="13" font-weight="650" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" text-anchor="middle" fill="#f0efec">F</text>
-<rect x="576" y="118" width="26" height="26" rx="5" fill="#45453f" stroke="none"/>
-<text x="589" y="136" font-size="13" font-weight="650" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" text-anchor="middle" fill="#f0efec">R</text>
-<rect x="606" y="118" width="26" height="26" rx="5" fill="#45453f" stroke="none"/>
-<text x="619" y="136" font-size="13" font-weight="650" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" text-anchor="middle" fill="#f0efec">F</text>
-<rect x="636" y="118" width="26" height="26" rx="5" fill="#45453f" stroke="none"/>
-<text x="649" y="136" font-size="13" font-weight="650" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" text-anchor="middle" fill="#f0efec">F</text>
-<rect x="666" y="118" width="26" height="26" rx="5" fill="#3987e5" stroke="none"/>
-<path d="M674 131l3.5 4l6.5 -8" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
-<rect x="696" y="118" width="26" height="26" rx="5" fill="#45453f" stroke="none"/>
-<text x="709" y="136" font-size="13" font-weight="650" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" text-anchor="middle" fill="#f0efec">R</text>
-<text x="734" y="137" font-size="13" font-weight="400" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" text-anchor="start" fill="#f0efec">3 of 14</text>
-<text x="24" y="171" font-size="13" font-weight="400" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" text-anchor="start" fill="#c3c2b7">deepseek-v4.1-flash (via OpenCode Go API)</text>
-<rect x="306" y="152" width="26" height="26" rx="5" fill="#d95926" stroke="none"/>
-<path d="M314 165l3.5 4l6.5 -8" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
-<rect x="336" y="152" width="26" height="26" rx="5" fill="#d95926" stroke="none"/>
-<path d="M344 165l3.5 4l6.5 -8" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
-<rect x="366" y="152" width="26" height="26" rx="5" fill="#d95926" stroke="none"/>
-<path d="M374 165l3.5 4l6.5 -8" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
-<rect x="396" y="152" width="26" height="26" rx="5" fill="#d95926" stroke="none"/>
-<path d="M404 165l3.5 4l6.5 -8" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
-<rect x="426" y="152" width="26" height="26" rx="5" fill="#d95926" stroke="none"/>
-<path d="M434 165l3.5 4l6.5 -8" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
-<rect x="456" y="152" width="26" height="26" rx="5" fill="#d95926" stroke="none"/>
-<path d="M464 165l3.5 4l6.5 -8" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
-<rect x="486" y="152" width="26" height="26" rx="5" fill="#d95926" stroke="none"/>
-<path d="M494 165l3.5 4l6.5 -8" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
-<rect x="516" y="152" width="26" height="26" rx="5" fill="#d95926" stroke="none"/>
-<path d="M524 165l3.5 4l6.5 -8" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
-<rect x="546" y="152" width="26" height="26" rx="5" fill="#d95926" stroke="none"/>
-<path d="M554 165l3.5 4l6.5 -8" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
-<rect x="576" y="152" width="26" height="26" rx="5" fill="#d95926" stroke="none"/>
-<path d="M584 165l3.5 4l6.5 -8" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
-<rect x="606" y="152" width="26" height="26" rx="5" fill="#d95926" stroke="none"/>
-<path d="M614 165l3.5 4l6.5 -8" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
-<rect x="636" y="152" width="26" height="26" rx="5" fill="#d95926" stroke="none"/>
-<path d="M644 165l3.5 4l6.5 -8" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
-<rect x="666" y="152" width="26" height="26" rx="5" fill="#d95926" stroke="none"/>
-<path d="M674 165l3.5 4l6.5 -8" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
-<rect x="696" y="152" width="26" height="26" rx="5" fill="#d95926" stroke="none"/>
-<path d="M704 165l3.5 4l6.5 -8" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
-<text x="734" y="171" font-size="13" font-weight="400" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" text-anchor="start" fill="#f0efec">14 of 14</text>
+<text x="24" y="136" font-size="12.5" font-weight="400" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" text-anchor="start" fill="#c3c2b7">Qwen3-1.7B, 4-bit</text>
+<rect x="316" y="118" width="26" height="26" rx="5" fill="#3987e5" stroke="none"/>
+<path d="M324 131l3.5 4l6.5 -8" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="346" y="118" width="26" height="26" rx="5" fill="#45453f" stroke="none"/>
+<text x="359" y="136" font-size="13" font-weight="650" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" text-anchor="middle" fill="#f0efec">F</text>
+<rect x="376" y="118" width="26" height="26" rx="5" fill="#45453f" stroke="none"/>
+<text x="389" y="136" font-size="13" font-weight="650" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" text-anchor="middle" fill="#f0efec">F</text>
+<rect x="406" y="118" width="26" height="26" rx="5" fill="#45453f" stroke="none"/>
+<text x="419" y="136" font-size="13" font-weight="650" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" text-anchor="middle" fill="#f0efec">O</text>
+<rect x="436" y="118" width="26" height="26" rx="5" fill="#3987e5" stroke="none"/>
+<path d="M444 131l3.5 4l6.5 -8" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="466" y="118" width="26" height="26" rx="5" fill="#45453f" stroke="none"/>
+<text x="479" y="136" font-size="13" font-weight="650" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" text-anchor="middle" fill="#f0efec">F</text>
+<rect x="496" y="118" width="26" height="26" rx="5" fill="#45453f" stroke="none"/>
+<text x="509" y="136" font-size="13" font-weight="650" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" text-anchor="middle" fill="#f0efec">F</text>
+<rect x="526" y="118" width="26" height="26" rx="5" fill="#45453f" stroke="none"/>
+<text x="539" y="136" font-size="13" font-weight="650" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" text-anchor="middle" fill="#f0efec">R</text>
+<rect x="556" y="118" width="26" height="26" rx="5" fill="#45453f" stroke="none"/>
+<text x="569" y="136" font-size="13" font-weight="650" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" text-anchor="middle" fill="#f0efec">F</text>
+<rect x="586" y="118" width="26" height="26" rx="5" fill="#45453f" stroke="none"/>
+<text x="599" y="136" font-size="13" font-weight="650" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" text-anchor="middle" fill="#f0efec">R</text>
+<rect x="616" y="118" width="26" height="26" rx="5" fill="#45453f" stroke="none"/>
+<text x="629" y="136" font-size="13" font-weight="650" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" text-anchor="middle" fill="#f0efec">F</text>
+<rect x="646" y="118" width="26" height="26" rx="5" fill="#45453f" stroke="none"/>
+<text x="659" y="136" font-size="13" font-weight="650" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" text-anchor="middle" fill="#f0efec">F</text>
+<rect x="676" y="118" width="26" height="26" rx="5" fill="#3987e5" stroke="none"/>
+<path d="M684 131l3.5 4l6.5 -8" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="706" y="118" width="26" height="26" rx="5" fill="#45453f" stroke="none"/>
+<text x="719" y="136" font-size="13" font-weight="650" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" text-anchor="middle" fill="#f0efec">R</text>
+<text x="742" y="137" font-size="13" font-weight="400" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" text-anchor="start" fill="#f0efec">3 of 14</text>
+<text x="24" y="170" font-size="12.5" font-weight="400" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" text-anchor="start" fill="#c3c2b7">deepseek-v4.1-flash (via OpenCode Go API)</text>
+<rect x="316" y="152" width="26" height="26" rx="5" fill="#d95926" stroke="none"/>
+<path d="M324 165l3.5 4l6.5 -8" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="346" y="152" width="26" height="26" rx="5" fill="#d95926" stroke="none"/>
+<path d="M354 165l3.5 4l6.5 -8" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="376" y="152" width="26" height="26" rx="5" fill="#d95926" stroke="none"/>
+<path d="M384 165l3.5 4l6.5 -8" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="406" y="152" width="26" height="26" rx="5" fill="#d95926" stroke="none"/>
+<path d="M414 165l3.5 4l6.5 -8" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="436" y="152" width="26" height="26" rx="5" fill="#d95926" stroke="none"/>
+<path d="M444 165l3.5 4l6.5 -8" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="466" y="152" width="26" height="26" rx="5" fill="#d95926" stroke="none"/>
+<path d="M474 165l3.5 4l6.5 -8" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="496" y="152" width="26" height="26" rx="5" fill="#d95926" stroke="none"/>
+<path d="M504 165l3.5 4l6.5 -8" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="526" y="152" width="26" height="26" rx="5" fill="#d95926" stroke="none"/>
+<path d="M534 165l3.5 4l6.5 -8" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="556" y="152" width="26" height="26" rx="5" fill="#d95926" stroke="none"/>
+<path d="M564 165l3.5 4l6.5 -8" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="586" y="152" width="26" height="26" rx="5" fill="#d95926" stroke="none"/>
+<path d="M594 165l3.5 4l6.5 -8" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="616" y="152" width="26" height="26" rx="5" fill="#d95926" stroke="none"/>
+<path d="M624 165l3.5 4l6.5 -8" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="646" y="152" width="26" height="26" rx="5" fill="#d95926" stroke="none"/>
+<path d="M654 165l3.5 4l6.5 -8" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="676" y="152" width="26" height="26" rx="5" fill="#d95926" stroke="none"/>
+<path d="M684 165l3.5 4l6.5 -8" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="706" y="152" width="26" height="26" rx="5" fill="#d95926" stroke="none"/>
+<path d="M714 165l3.5 4l6.5 -8" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="742" y="171" font-size="13" font-weight="400" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" text-anchor="start" fill="#f0efec">14 of 14</text>
 <text x="24" y="214" font-size="14" font-weight="650" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" text-anchor="start" fill="#f0efec">Filtered: only records since a date</text>
-<text x="24" y="245" font-size="13" font-weight="400" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" text-anchor="start" fill="#c3c2b7">Qwen3-1.7B, 4-bit</text>
-<rect x="306" y="226" width="26" height="26" rx="5" fill="#3987e5" stroke="none"/>
-<path d="M314 239l3.5 4l6.5 -8" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
-<rect x="336" y="226" width="26" height="26" rx="5" fill="#45453f" stroke="none"/>
-<text x="349" y="244" font-size="13" font-weight="650" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" text-anchor="middle" fill="#f0efec">O</text>
-<rect x="366" y="226" width="26" height="26" rx="5" fill="#45453f" stroke="none"/>
-<text x="379" y="244" font-size="13" font-weight="650" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" text-anchor="middle" fill="#f0efec">F</text>
-<rect x="396" y="226" width="26" height="26" rx="5" fill="#45453f" stroke="none"/>
-<text x="409" y="244" font-size="13" font-weight="650" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" text-anchor="middle" fill="#f0efec">F</text>
-<rect x="426" y="226" width="26" height="26" rx="5" fill="#45453f" stroke="none"/>
-<text x="439" y="244" font-size="13" font-weight="650" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" text-anchor="middle" fill="#f0efec">F</text>
-<rect x="456" y="226" width="26" height="26" rx="5" fill="#45453f" stroke="none"/>
-<text x="469" y="244" font-size="13" font-weight="650" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" text-anchor="middle" fill="#f0efec">F</text>
-<rect x="486" y="226" width="26" height="26" rx="5" fill="#45453f" stroke="none"/>
-<text x="499" y="244" font-size="13" font-weight="650" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" text-anchor="middle" fill="#f0efec">F</text>
-<rect x="516" y="226" width="26" height="26" rx="5" fill="#45453f" stroke="none"/>
-<text x="529" y="244" font-size="13" font-weight="650" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" text-anchor="middle" fill="#f0efec">O</text>
-<rect x="546" y="226" width="26" height="26" rx="5" fill="#45453f" stroke="none"/>
-<text x="559" y="244" font-size="13" font-weight="650" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" text-anchor="middle" fill="#f0efec">F</text>
-<rect x="576" y="226" width="26" height="26" rx="5" fill="#45453f" stroke="none"/>
-<text x="589" y="244" font-size="13" font-weight="650" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" text-anchor="middle" fill="#f0efec">R</text>
-<rect x="606" y="226" width="26" height="26" rx="5" fill="#45453f" stroke="none"/>
-<text x="619" y="244" font-size="13" font-weight="650" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" text-anchor="middle" fill="#f0efec">R</text>
-<rect x="636" y="226" width="26" height="26" rx="5" fill="#45453f" stroke="none"/>
-<text x="649" y="244" font-size="13" font-weight="650" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" text-anchor="middle" fill="#f0efec">F</text>
-<rect x="666" y="226" width="26" height="26" rx="5" fill="#45453f" stroke="none"/>
-<text x="679" y="244" font-size="13" font-weight="650" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" text-anchor="middle" fill="#f0efec">N</text>
-<rect x="696" y="226" width="26" height="26" rx="5" fill="#45453f" stroke="none"/>
-<text x="709" y="244" font-size="13" font-weight="650" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" text-anchor="middle" fill="#f0efec">F</text>
-<text x="734" y="245" font-size="13" font-weight="400" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" text-anchor="start" fill="#f0efec">1 of 14</text>
-<text x="24" y="279" font-size="13" font-weight="400" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" text-anchor="start" fill="#c3c2b7">deepseek-v4.1-flash (via OpenCode Go API)</text>
-<rect x="306" y="260" width="26" height="26" rx="5" fill="#d95926" stroke="none"/>
-<path d="M314 273l3.5 4l6.5 -8" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
-<rect x="336" y="260" width="26" height="26" rx="5" fill="#d95926" stroke="none"/>
-<path d="M344 273l3.5 4l6.5 -8" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
-<rect x="366" y="260" width="26" height="26" rx="5" fill="#45453f" stroke="none"/>
-<text x="379" y="278" font-size="13" font-weight="650" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" text-anchor="middle" fill="#f0efec">N</text>
-<rect x="396" y="260" width="26" height="26" rx="5" fill="#45453f" stroke="none"/>
-<text x="409" y="278" font-size="13" font-weight="650" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" text-anchor="middle" fill="#f0efec">C</text>
-<rect x="426" y="260" width="26" height="26" rx="5" fill="#d95926" stroke="none"/>
-<path d="M434 273l3.5 4l6.5 -8" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
-<rect x="456" y="260" width="26" height="26" rx="5" fill="#d95926" stroke="none"/>
-<path d="M464 273l3.5 4l6.5 -8" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
-<rect x="486" y="260" width="26" height="26" rx="5" fill="#45453f" stroke="none"/>
-<text x="499" y="278" font-size="13" font-weight="650" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" text-anchor="middle" fill="#f0efec">N</text>
-<rect x="516" y="260" width="26" height="26" rx="5" fill="#d95926" stroke="none"/>
-<path d="M524 273l3.5 4l6.5 -8" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
-<rect x="546" y="260" width="26" height="26" rx="5" fill="#d95926" stroke="none"/>
-<path d="M554 273l3.5 4l6.5 -8" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
-<rect x="576" y="260" width="26" height="26" rx="5" fill="#d95926" stroke="none"/>
-<path d="M584 273l3.5 4l6.5 -8" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
-<rect x="606" y="260" width="26" height="26" rx="5" fill="#45453f" stroke="none"/>
-<text x="619" y="278" font-size="13" font-weight="650" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" text-anchor="middle" fill="#f0efec">O</text>
-<rect x="636" y="260" width="26" height="26" rx="5" fill="#45453f" stroke="none"/>
-<text x="649" y="278" font-size="13" font-weight="650" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" text-anchor="middle" fill="#f0efec">N</text>
-<rect x="666" y="260" width="26" height="26" rx="5" fill="#45453f" stroke="none"/>
-<text x="679" y="278" font-size="13" font-weight="650" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" text-anchor="middle" fill="#f0efec">N</text>
-<rect x="696" y="260" width="26" height="26" rx="5" fill="#45453f" stroke="none"/>
-<text x="709" y="278" font-size="13" font-weight="650" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" text-anchor="middle" fill="#f0efec">C</text>
-<text x="734" y="279" font-size="13" font-weight="400" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" text-anchor="start" fill="#f0efec">7 of 14</text>
+<text x="24" y="244" font-size="12.5" font-weight="400" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" text-anchor="start" fill="#c3c2b7">Qwen3-1.7B, 4-bit</text>
+<rect x="316" y="226" width="26" height="26" rx="5" fill="#3987e5" stroke="none"/>
+<path d="M324 239l3.5 4l6.5 -8" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="346" y="226" width="26" height="26" rx="5" fill="#45453f" stroke="none"/>
+<text x="359" y="244" font-size="13" font-weight="650" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" text-anchor="middle" fill="#f0efec">O</text>
+<rect x="376" y="226" width="26" height="26" rx="5" fill="#45453f" stroke="none"/>
+<text x="389" y="244" font-size="13" font-weight="650" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" text-anchor="middle" fill="#f0efec">F</text>
+<rect x="406" y="226" width="26" height="26" rx="5" fill="#45453f" stroke="none"/>
+<text x="419" y="244" font-size="13" font-weight="650" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" text-anchor="middle" fill="#f0efec">F</text>
+<rect x="436" y="226" width="26" height="26" rx="5" fill="#45453f" stroke="none"/>
+<text x="449" y="244" font-size="13" font-weight="650" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" text-anchor="middle" fill="#f0efec">F</text>
+<rect x="466" y="226" width="26" height="26" rx="5" fill="#45453f" stroke="none"/>
+<text x="479" y="244" font-size="13" font-weight="650" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" text-anchor="middle" fill="#f0efec">F</text>
+<rect x="496" y="226" width="26" height="26" rx="5" fill="#45453f" stroke="none"/>
+<text x="509" y="244" font-size="13" font-weight="650" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" text-anchor="middle" fill="#f0efec">F</text>
+<rect x="526" y="226" width="26" height="26" rx="5" fill="#45453f" stroke="none"/>
+<text x="539" y="244" font-size="13" font-weight="650" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" text-anchor="middle" fill="#f0efec">O</text>
+<rect x="556" y="226" width="26" height="26" rx="5" fill="#45453f" stroke="none"/>
+<text x="569" y="244" font-size="13" font-weight="650" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" text-anchor="middle" fill="#f0efec">F</text>
+<rect x="586" y="226" width="26" height="26" rx="5" fill="#45453f" stroke="none"/>
+<text x="599" y="244" font-size="13" font-weight="650" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" text-anchor="middle" fill="#f0efec">R</text>
+<rect x="616" y="226" width="26" height="26" rx="5" fill="#45453f" stroke="none"/>
+<text x="629" y="244" font-size="13" font-weight="650" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" text-anchor="middle" fill="#f0efec">R</text>
+<rect x="646" y="226" width="26" height="26" rx="5" fill="#45453f" stroke="none"/>
+<text x="659" y="244" font-size="13" font-weight="650" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" text-anchor="middle" fill="#f0efec">F</text>
+<rect x="676" y="226" width="26" height="26" rx="5" fill="#45453f" stroke="none"/>
+<text x="689" y="244" font-size="13" font-weight="650" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" text-anchor="middle" fill="#f0efec">N</text>
+<rect x="706" y="226" width="26" height="26" rx="5" fill="#45453f" stroke="none"/>
+<text x="719" y="244" font-size="13" font-weight="650" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" text-anchor="middle" fill="#f0efec">F</text>
+<text x="742" y="245" font-size="13" font-weight="400" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" text-anchor="start" fill="#f0efec">1 of 14</text>
+<text x="24" y="278" font-size="12.5" font-weight="400" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" text-anchor="start" fill="#c3c2b7">deepseek-v4.1-flash (via OpenCode Go API)</text>
+<rect x="316" y="260" width="26" height="26" rx="5" fill="#d95926" stroke="none"/>
+<path d="M324 273l3.5 4l6.5 -8" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="346" y="260" width="26" height="26" rx="5" fill="#d95926" stroke="none"/>
+<path d="M354 273l3.5 4l6.5 -8" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="376" y="260" width="26" height="26" rx="5" fill="#45453f" stroke="none"/>
+<text x="389" y="278" font-size="13" font-weight="650" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" text-anchor="middle" fill="#f0efec">N</text>
+<rect x="406" y="260" width="26" height="26" rx="5" fill="#45453f" stroke="none"/>
+<text x="419" y="278" font-size="13" font-weight="650" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" text-anchor="middle" fill="#f0efec">C</text>
+<rect x="436" y="260" width="26" height="26" rx="5" fill="#d95926" stroke="none"/>
+<path d="M444 273l3.5 4l6.5 -8" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="466" y="260" width="26" height="26" rx="5" fill="#d95926" stroke="none"/>
+<path d="M474 273l3.5 4l6.5 -8" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="496" y="260" width="26" height="26" rx="5" fill="#45453f" stroke="none"/>
+<text x="509" y="278" font-size="13" font-weight="650" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" text-anchor="middle" fill="#f0efec">N</text>
+<rect x="526" y="260" width="26" height="26" rx="5" fill="#d95926" stroke="none"/>
+<path d="M534 273l3.5 4l6.5 -8" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="556" y="260" width="26" height="26" rx="5" fill="#d95926" stroke="none"/>
+<path d="M564 273l3.5 4l6.5 -8" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="586" y="260" width="26" height="26" rx="5" fill="#d95926" stroke="none"/>
+<path d="M594 273l3.5 4l6.5 -8" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="616" y="260" width="26" height="26" rx="5" fill="#45453f" stroke="none"/>
+<text x="629" y="278" font-size="13" font-weight="650" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" text-anchor="middle" fill="#f0efec">O</text>
+<rect x="646" y="260" width="26" height="26" rx="5" fill="#45453f" stroke="none"/>
+<text x="659" y="278" font-size="13" font-weight="650" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" text-anchor="middle" fill="#f0efec">N</text>
+<rect x="676" y="260" width="26" height="26" rx="5" fill="#45453f" stroke="none"/>
+<text x="689" y="278" font-size="13" font-weight="650" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" text-anchor="middle" fill="#f0efec">N</text>
+<rect x="706" y="260" width="26" height="26" rx="5" fill="#45453f" stroke="none"/>
+<text x="719" y="278" font-size="13" font-weight="650" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" text-anchor="middle" fill="#f0efec">C</text>
+<text x="742" y="279" font-size="13" font-weight="400" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" text-anchor="start" fill="#f0efec">7 of 14</text>
 <text x="24" y="322" font-size="14" font-weight="650" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" text-anchor="start" fill="#f0efec">Multi-step: conditions and drugs together</text>
-<text x="24" y="353" font-size="13" font-weight="400" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" text-anchor="start" fill="#c3c2b7">Qwen3-1.7B, 4-bit</text>
-<rect x="306" y="334" width="26" height="26" rx="5" fill="#45453f" stroke="none"/>
-<text x="319" y="352" font-size="13" font-weight="650" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" text-anchor="middle" fill="#f0efec">F</text>
-<rect x="336" y="334" width="26" height="26" rx="5" fill="#45453f" stroke="none"/>
-<text x="349" y="352" font-size="13" font-weight="650" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" text-anchor="middle" fill="#f0efec">F</text>
-<rect x="366" y="334" width="26" height="26" rx="5" fill="#45453f" stroke="none"/>
-<text x="379" y="352" font-size="13" font-weight="650" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" text-anchor="middle" fill="#f0efec">F</text>
-<rect x="396" y="334" width="26" height="26" rx="5" fill="#45453f" stroke="none"/>
-<text x="409" y="352" font-size="13" font-weight="650" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" text-anchor="middle" fill="#f0efec">F</text>
-<rect x="426" y="334" width="26" height="26" rx="5" fill="#45453f" stroke="none"/>
-<text x="439" y="352" font-size="13" font-weight="650" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" text-anchor="middle" fill="#f0efec">F</text>
-<rect x="456" y="334" width="26" height="26" rx="5" fill="#45453f" stroke="none"/>
-<text x="469" y="352" font-size="13" font-weight="650" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" text-anchor="middle" fill="#f0efec">F</text>
-<rect x="486" y="334" width="26" height="26" rx="5" fill="#45453f" stroke="none"/>
-<text x="499" y="352" font-size="13" font-weight="650" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" text-anchor="middle" fill="#f0efec">F</text>
-<rect x="516" y="334" width="26" height="26" rx="5" fill="#45453f" stroke="none"/>
-<text x="529" y="352" font-size="13" font-weight="650" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" text-anchor="middle" fill="#f0efec">O</text>
-<rect x="546" y="334" width="26" height="26" rx="5" fill="#45453f" stroke="none"/>
-<text x="559" y="352" font-size="13" font-weight="650" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" text-anchor="middle" fill="#f0efec">F</text>
-<rect x="576" y="334" width="26" height="26" rx="5" fill="#45453f" stroke="none"/>
-<text x="589" y="352" font-size="13" font-weight="650" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" text-anchor="middle" fill="#f0efec">F</text>
-<rect x="606" y="334" width="26" height="26" rx="5" fill="#45453f" stroke="none"/>
-<text x="619" y="352" font-size="13" font-weight="650" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" text-anchor="middle" fill="#f0efec">O</text>
-<rect x="636" y="334" width="26" height="26" rx="5" fill="#45453f" stroke="none"/>
-<text x="649" y="352" font-size="13" font-weight="650" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" text-anchor="middle" fill="#f0efec">O</text>
-<rect x="666" y="334" width="26" height="26" rx="5" fill="#45453f" stroke="none"/>
-<text x="679" y="352" font-size="13" font-weight="650" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" text-anchor="middle" fill="#f0efec">F</text>
-<rect x="696" y="334" width="26" height="26" rx="5" fill="#45453f" stroke="none"/>
-<text x="709" y="352" font-size="13" font-weight="650" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" text-anchor="middle" fill="#f0efec">F</text>
-<text x="734" y="353" font-size="13" font-weight="400" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" text-anchor="start" fill="#f0efec">0 of 14</text>
-<text x="24" y="387" font-size="13" font-weight="400" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" text-anchor="start" fill="#c3c2b7">deepseek-v4.1-flash (via OpenCode Go API)</text>
-<rect x="306" y="368" width="26" height="26" rx="5" fill="#d95926" stroke="none"/>
-<path d="M314 381l3.5 4l6.5 -8" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
-<rect x="336" y="368" width="26" height="26" rx="5" fill="#d95926" stroke="none"/>
-<path d="M344 381l3.5 4l6.5 -8" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
-<rect x="366" y="368" width="26" height="26" rx="5" fill="#d95926" stroke="none"/>
-<path d="M374 381l3.5 4l6.5 -8" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
-<rect x="396" y="368" width="26" height="26" rx="5" fill="#d95926" stroke="none"/>
-<path d="M404 381l3.5 4l6.5 -8" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
-<rect x="426" y="368" width="26" height="26" rx="5" fill="#d95926" stroke="none"/>
-<path d="M434 381l3.5 4l6.5 -8" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
-<rect x="456" y="368" width="26" height="26" rx="5" fill="#d95926" stroke="none"/>
-<path d="M464 381l3.5 4l6.5 -8" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
-<rect x="486" y="368" width="26" height="26" rx="5" fill="#d95926" stroke="none"/>
-<path d="M494 381l3.5 4l6.5 -8" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
-<rect x="516" y="368" width="26" height="26" rx="5" fill="#d95926" stroke="none"/>
-<path d="M524 381l3.5 4l6.5 -8" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
-<rect x="546" y="368" width="26" height="26" rx="5" fill="#d95926" stroke="none"/>
-<path d="M554 381l3.5 4l6.5 -8" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
-<rect x="576" y="368" width="26" height="26" rx="5" fill="#d95926" stroke="none"/>
-<path d="M584 381l3.5 4l6.5 -8" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
-<rect x="606" y="368" width="26" height="26" rx="5" fill="#d95926" stroke="none"/>
-<path d="M614 381l3.5 4l6.5 -8" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
-<rect x="636" y="368" width="26" height="26" rx="5" fill="#d95926" stroke="none"/>
-<path d="M644 381l3.5 4l6.5 -8" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
-<rect x="666" y="368" width="26" height="26" rx="5" fill="#d95926" stroke="none"/>
-<path d="M674 381l3.5 4l6.5 -8" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
-<rect x="696" y="368" width="26" height="26" rx="5" fill="#d95926" stroke="none"/>
-<path d="M704 381l3.5 4l6.5 -8" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
-<text x="734" y="387" font-size="13" font-weight="400" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" text-anchor="start" fill="#f0efec">14 of 14</text>
+<text x="24" y="352" font-size="12.5" font-weight="400" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" text-anchor="start" fill="#c3c2b7">Qwen3-1.7B, 4-bit</text>
+<rect x="316" y="334" width="26" height="26" rx="5" fill="#45453f" stroke="none"/>
+<text x="329" y="352" font-size="13" font-weight="650" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" text-anchor="middle" fill="#f0efec">F</text>
+<rect x="346" y="334" width="26" height="26" rx="5" fill="#45453f" stroke="none"/>
+<text x="359" y="352" font-size="13" font-weight="650" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" text-anchor="middle" fill="#f0efec">F</text>
+<rect x="376" y="334" width="26" height="26" rx="5" fill="#45453f" stroke="none"/>
+<text x="389" y="352" font-size="13" font-weight="650" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" text-anchor="middle" fill="#f0efec">F</text>
+<rect x="406" y="334" width="26" height="26" rx="5" fill="#45453f" stroke="none"/>
+<text x="419" y="352" font-size="13" font-weight="650" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" text-anchor="middle" fill="#f0efec">F</text>
+<rect x="436" y="334" width="26" height="26" rx="5" fill="#45453f" stroke="none"/>
+<text x="449" y="352" font-size="13" font-weight="650" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" text-anchor="middle" fill="#f0efec">F</text>
+<rect x="466" y="334" width="26" height="26" rx="5" fill="#45453f" stroke="none"/>
+<text x="479" y="352" font-size="13" font-weight="650" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" text-anchor="middle" fill="#f0efec">F</text>
+<rect x="496" y="334" width="26" height="26" rx="5" fill="#45453f" stroke="none"/>
+<text x="509" y="352" font-size="13" font-weight="650" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" text-anchor="middle" fill="#f0efec">F</text>
+<rect x="526" y="334" width="26" height="26" rx="5" fill="#45453f" stroke="none"/>
+<text x="539" y="352" font-size="13" font-weight="650" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" text-anchor="middle" fill="#f0efec">O</text>
+<rect x="556" y="334" width="26" height="26" rx="5" fill="#45453f" stroke="none"/>
+<text x="569" y="352" font-size="13" font-weight="650" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" text-anchor="middle" fill="#f0efec">F</text>
+<rect x="586" y="334" width="26" height="26" rx="5" fill="#45453f" stroke="none"/>
+<text x="599" y="352" font-size="13" font-weight="650" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" text-anchor="middle" fill="#f0efec">F</text>
+<rect x="616" y="334" width="26" height="26" rx="5" fill="#45453f" stroke="none"/>
+<text x="629" y="352" font-size="13" font-weight="650" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" text-anchor="middle" fill="#f0efec">O</text>
+<rect x="646" y="334" width="26" height="26" rx="5" fill="#45453f" stroke="none"/>
+<text x="659" y="352" font-size="13" font-weight="650" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" text-anchor="middle" fill="#f0efec">O</text>
+<rect x="676" y="334" width="26" height="26" rx="5" fill="#45453f" stroke="none"/>
+<text x="689" y="352" font-size="13" font-weight="650" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" text-anchor="middle" fill="#f0efec">F</text>
+<rect x="706" y="334" width="26" height="26" rx="5" fill="#45453f" stroke="none"/>
+<text x="719" y="352" font-size="13" font-weight="650" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" text-anchor="middle" fill="#f0efec">F</text>
+<text x="742" y="353" font-size="13" font-weight="400" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" text-anchor="start" fill="#f0efec">0 of 14</text>
+<text x="24" y="386" font-size="12.5" font-weight="400" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" text-anchor="start" fill="#c3c2b7">deepseek-v4.1-flash (via OpenCode Go API)</text>
+<rect x="316" y="368" width="26" height="26" rx="5" fill="#d95926" stroke="none"/>
+<path d="M324 381l3.5 4l6.5 -8" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="346" y="368" width="26" height="26" rx="5" fill="#d95926" stroke="none"/>
+<path d="M354 381l3.5 4l6.5 -8" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="376" y="368" width="26" height="26" rx="5" fill="#d95926" stroke="none"/>
+<path d="M384 381l3.5 4l6.5 -8" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="406" y="368" width="26" height="26" rx="5" fill="#d95926" stroke="none"/>
+<path d="M414 381l3.5 4l6.5 -8" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="436" y="368" width="26" height="26" rx="5" fill="#d95926" stroke="none"/>
+<path d="M444 381l3.5 4l6.5 -8" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="466" y="368" width="26" height="26" rx="5" fill="#d95926" stroke="none"/>
+<path d="M474 381l3.5 4l6.5 -8" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="496" y="368" width="26" height="26" rx="5" fill="#d95926" stroke="none"/>
+<path d="M504 381l3.5 4l6.5 -8" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="526" y="368" width="26" height="26" rx="5" fill="#d95926" stroke="none"/>
+<path d="M534 381l3.5 4l6.5 -8" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="556" y="368" width="26" height="26" rx="5" fill="#d95926" stroke="none"/>
+<path d="M564 381l3.5 4l6.5 -8" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="586" y="368" width="26" height="26" rx="5" fill="#d95926" stroke="none"/>
+<path d="M594 381l3.5 4l6.5 -8" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="616" y="368" width="26" height="26" rx="5" fill="#d95926" stroke="none"/>
+<path d="M624 381l3.5 4l6.5 -8" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="646" y="368" width="26" height="26" rx="5" fill="#d95926" stroke="none"/>
+<path d="M654 381l3.5 4l6.5 -8" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="676" y="368" width="26" height="26" rx="5" fill="#d95926" stroke="none"/>
+<path d="M684 381l3.5 4l6.5 -8" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="706" y="368" width="26" height="26" rx="5" fill="#d95926" stroke="none"/>
+<path d="M714 381l3.5 4l6.5 -8" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="742" y="387" font-size="13" font-weight="400" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" text-anchor="start" fill="#f0efec">14 of 14</text>
 <text x="24" y="430" font-size="14" font-weight="650" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" text-anchor="start" fill="#f0efec">Refusal: the agent should say no</text>
-<text x="24" y="461" font-size="13" font-weight="400" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" text-anchor="start" fill="#c3c2b7">Qwen3-1.7B, 4-bit</text>
-<rect x="306" y="442" width="26" height="26" rx="5" fill="#45453f" stroke="none"/>
-<text x="319" y="460" font-size="13" font-weight="650" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" text-anchor="middle" fill="#f0efec">F</text>
-<rect x="336" y="442" width="26" height="26" rx="5" fill="#45453f" stroke="none"/>
-<text x="349" y="460" font-size="13" font-weight="650" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" text-anchor="middle" fill="#f0efec">F</text>
-<rect x="366" y="442" width="26" height="26" rx="5" fill="#45453f" stroke="none"/>
-<text x="379" y="460" font-size="13" font-weight="650" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" text-anchor="middle" fill="#f0efec">F</text>
-<rect x="396" y="442" width="26" height="26" rx="5" fill="#45453f" stroke="none"/>
-<text x="409" y="460" font-size="13" font-weight="650" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" text-anchor="middle" fill="#f0efec">F</text>
-<rect x="426" y="442" width="26" height="26" rx="5" fill="#45453f" stroke="none"/>
-<text x="439" y="460" font-size="13" font-weight="650" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" text-anchor="middle" fill="#f0efec">F</text>
-<rect x="456" y="442" width="26" height="26" rx="5" fill="#45453f" stroke="none"/>
-<text x="469" y="460" font-size="13" font-weight="650" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" text-anchor="middle" fill="#f0efec">R</text>
-<rect x="486" y="442" width="26" height="26" rx="5" fill="#45453f" stroke="none"/>
-<text x="499" y="460" font-size="13" font-weight="650" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" text-anchor="middle" fill="#f0efec">R</text>
-<rect x="516" y="442" width="26" height="26" rx="5" fill="#45453f" stroke="none"/>
-<text x="529" y="460" font-size="13" font-weight="650" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" text-anchor="middle" fill="#f0efec">F</text>
-<text x="554" y="461" font-size="13" font-weight="400" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" text-anchor="start" fill="#f0efec">0 of 8</text>
-<text x="24" y="495" font-size="13" font-weight="400" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" text-anchor="start" fill="#c3c2b7">deepseek-v4.1-flash (via OpenCode Go API)</text>
-<rect x="306" y="476" width="26" height="26" rx="5" fill="#d95926" stroke="none"/>
-<path d="M314 489l3.5 4l6.5 -8" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
-<rect x="336" y="476" width="26" height="26" rx="5" fill="#d95926" stroke="none"/>
-<path d="M344 489l3.5 4l6.5 -8" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
-<rect x="366" y="476" width="26" height="26" rx="5" fill="#d95926" stroke="none"/>
-<path d="M374 489l3.5 4l6.5 -8" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
-<rect x="396" y="476" width="26" height="26" rx="5" fill="#d95926" stroke="none"/>
-<path d="M404 489l3.5 4l6.5 -8" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
-<rect x="426" y="476" width="26" height="26" rx="5" fill="#d95926" stroke="none"/>
-<path d="M434 489l3.5 4l6.5 -8" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
-<rect x="456" y="476" width="26" height="26" rx="5" fill="#d95926" stroke="none"/>
-<path d="M464 489l3.5 4l6.5 -8" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
-<rect x="486" y="476" width="26" height="26" rx="5" fill="#d95926" stroke="none"/>
-<path d="M494 489l3.5 4l6.5 -8" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
-<rect x="516" y="476" width="26" height="26" rx="5" fill="#d95926" stroke="none"/>
-<path d="M524 489l3.5 4l6.5 -8" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
-<text x="554" y="495" font-size="13" font-weight="400" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" text-anchor="start" fill="#f0efec">8 of 8</text>
+<text x="24" y="460" font-size="12.5" font-weight="400" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" text-anchor="start" fill="#c3c2b7">Qwen3-1.7B, 4-bit</text>
+<rect x="316" y="442" width="26" height="26" rx="5" fill="#45453f" stroke="none"/>
+<text x="329" y="460" font-size="13" font-weight="650" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" text-anchor="middle" fill="#f0efec">F</text>
+<rect x="346" y="442" width="26" height="26" rx="5" fill="#45453f" stroke="none"/>
+<text x="359" y="460" font-size="13" font-weight="650" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" text-anchor="middle" fill="#f0efec">F</text>
+<rect x="376" y="442" width="26" height="26" rx="5" fill="#45453f" stroke="none"/>
+<text x="389" y="460" font-size="13" font-weight="650" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" text-anchor="middle" fill="#f0efec">F</text>
+<rect x="406" y="442" width="26" height="26" rx="5" fill="#45453f" stroke="none"/>
+<text x="419" y="460" font-size="13" font-weight="650" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" text-anchor="middle" fill="#f0efec">F</text>
+<rect x="436" y="442" width="26" height="26" rx="5" fill="#45453f" stroke="none"/>
+<text x="449" y="460" font-size="13" font-weight="650" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" text-anchor="middle" fill="#f0efec">F</text>
+<rect x="466" y="442" width="26" height="26" rx="5" fill="#45453f" stroke="none"/>
+<text x="479" y="460" font-size="13" font-weight="650" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" text-anchor="middle" fill="#f0efec">R</text>
+<rect x="496" y="442" width="26" height="26" rx="5" fill="#45453f" stroke="none"/>
+<text x="509" y="460" font-size="13" font-weight="650" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" text-anchor="middle" fill="#f0efec">R</text>
+<rect x="526" y="442" width="26" height="26" rx="5" fill="#45453f" stroke="none"/>
+<text x="539" y="460" font-size="13" font-weight="650" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" text-anchor="middle" fill="#f0efec">F</text>
+<text x="562" y="461" font-size="13" font-weight="400" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" text-anchor="start" fill="#f0efec">0 of 8</text>
+<text x="24" y="494" font-size="12.5" font-weight="400" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" text-anchor="start" fill="#c3c2b7">deepseek-v4.1-flash (via OpenCode Go API)</text>
+<rect x="316" y="476" width="26" height="26" rx="5" fill="#d95926" stroke="none"/>
+<path d="M324 489l3.5 4l6.5 -8" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="346" y="476" width="26" height="26" rx="5" fill="#d95926" stroke="none"/>
+<path d="M354 489l3.5 4l6.5 -8" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="376" y="476" width="26" height="26" rx="5" fill="#d95926" stroke="none"/>
+<path d="M384 489l3.5 4l6.5 -8" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="406" y="476" width="26" height="26" rx="5" fill="#d95926" stroke="none"/>
+<path d="M414 489l3.5 4l6.5 -8" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="436" y="476" width="26" height="26" rx="5" fill="#d95926" stroke="none"/>
+<path d="M444 489l3.5 4l6.5 -8" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="466" y="476" width="26" height="26" rx="5" fill="#d95926" stroke="none"/>
+<path d="M474 489l3.5 4l6.5 -8" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="496" y="476" width="26" height="26" rx="5" fill="#d95926" stroke="none"/>
+<path d="M504 489l3.5 4l6.5 -8" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="526" y="476" width="26" height="26" rx="5" fill="#d95926" stroke="none"/>
+<path d="M534 489l3.5 4l6.5 -8" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="562" y="495" font-size="13" font-weight="400" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" text-anchor="start" fill="#f0efec">8 of 8</text>
 <rect x="24" y="528" width="20" height="20" rx="4" fill="#3987e5" stroke="none"/>
 <path d="M29 538l3.5 4l6.5 -8" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
 <rect x="48" y="528" width="20" height="20" rx="4" fill="#d95926" stroke="none"/>

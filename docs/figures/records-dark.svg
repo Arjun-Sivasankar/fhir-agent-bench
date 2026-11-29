@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 310" width="820" height="310" role="img" aria-label="Synthetic records the tools can read">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 310" width="820" height="310" role="img" aria-label="Types of synthetic record that the tools read">
 <rect width="820" height="310" rx="12" fill="#1a1a19"/>
-<text x="24" y="38" font-size="20" font-weight="650" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" text-anchor="start" fill="#f0efec">The synthetic records the tools can read</text>
+<text x="24" y="38" font-size="20" font-weight="650" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" text-anchor="start" fill="#f0efec">The types of synthetic record that the tools read</text>
 <text x="24" y="62" font-size="14" font-weight="400" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" text-anchor="start" fill="#c3c2b7">73,324 of the 83,551 resources on the server. The rest are visits, hospitals, staff and drug details.</text>
 <line x1="220" y1="92" x2="220" y2="266" stroke="#383835" stroke-width="1"/>
 <text x="220" y="284" font-size="12" font-weight="400" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" text-anchor="middle" fill="#c3c2b7">0</text>
@@ -10,7 +10,7 @@
 <text x="534.52" y="284" font-size="12" font-weight="400" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" text-anchor="middle" fill="#c3c2b7">40,000</text>
 <line x1="691.78" y1="92" x2="691.78" y2="266" stroke="#383835" stroke-width="1"/>
 <text x="691.78" y="284" font-size="12" font-weight="400" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" text-anchor="middle" fill="#c3c2b7">60,000</text>
-<text x="208" y="116" font-size="13.5" font-weight="400" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" text-anchor="end" fill="#f0efec">Lab results and vital signs</text>
+<text x="208" y="116" font-size="13.5" font-weight="400" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" text-anchor="end" fill="#f0efec">Observations (such as labs)</text>
 <path d="M220 102h496.0q4 0 4 4v10q0 4 -4 4h-496.0z" fill="#3987e5"/>
 <text x="728" y="116" font-size="13" font-weight="400" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" text-anchor="start" fill="#f0efec">63,589</text>
 <text x="208" y="148" font-size="13.5" font-weight="400" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" text-anchor="end" fill="#f0efec">Medication requests</text>
