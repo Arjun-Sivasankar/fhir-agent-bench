@@ -83,6 +83,38 @@ def test_missing_hospital_or_practitioner_bundle(folder, prefix):
         bundle_files(folder)
 
 
+def test_a_folder_without_patients_is_refused(folder):
+    for path in [*folder.glob("Abe1*"), *folder.glob("Zoe3*")]:
+        path.unlink()
+    with pytest.raises(LoadError, match="no patient bundles"):
+        bundle_files(folder)
+
+
+@pytest.mark.parametrize(
+    ("types", "status", "created"),
+    [
+        (["Observation"], "201 Created", 0),
+        (["Patient", "Patient"], "201 Created", 2),
+        (["Patient", "Observation"], "200 OK", 0),  # matched a patient that was already there
+    ],
+    ids=["no-patient", "two-patients", "existing-patient"],
+)
+def test_each_patient_bundle_must_create_one_patient(folder, types, status, created):
+    (folder / "Abe1_Ziemann2.json").write_text(json.dumps(bundle(*types)))
+    server = FakeServer(status=lambda t: status if t == "Patient" else "201 Created")
+    with pytest.raises(LoadError, match=f"Abe1_Ziemann2.json created {created} patients, not 1"):
+        load(server.client(), bundle_files(folder), log=lambda m: None)
+
+
+def test_another_number_of_patient_bundles_is_refused_before_loading(folder):
+    server = FakeServer()
+    with pytest.raises(LoadError, match="expected 3 patient bundles, but found 2"):
+        load(server.client(), bundle_files(folder), log=lambda m: None, expect_patients=3)
+    assert server.posted == []
+    out = load(server.client(), bundle_files(folder), log=lambda m: None, expect_patients=2)
+    assert out["patients"] == 2
+
+
 def test_load_counts_what_was_created(folder):
     server = FakeServer()
     out = load(server.client(), bundle_files(folder), log=lambda m: None)
@@ -211,8 +243,9 @@ def test_unexpected_reply_is_a_short_error(folder, monkeypatch):
 
 def test_compose_publishes_on_localhost_only_and_pins_the_image():
     text = (ROOT / "docker-compose.yml").read_text(encoding="utf-8")
-    ports = [ln.strip() for ln in text.splitlines() if ln.strip().startswith('- "')]
-    assert ports == ['- "127.0.0.1:8080:8080"']
+    # everything between these two keys, so another way of writing a port fails too
+    (ports,) = text.split("ports:")[1:]
+    assert ports.split("environment:")[0].split() == ["-", '"127.0.0.1:8080:8080"']
     (image,) = [ln.strip() for ln in text.splitlines() if ln.strip().startswith("image:")]
     assert "@sha256:" in image
     assert "network_mode" not in text

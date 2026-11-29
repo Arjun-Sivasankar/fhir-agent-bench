@@ -11,6 +11,8 @@ POPULATION=100
 SEED=42
 # Synthea simulates up to this date. Without a fixed date, the records change from day to day.
 DATE=20261101
+# By default, Synthea uses one thread per processor. One thread doesn't depend on the machine.
+THREADS=1
 # What the benchmark's tools read (patients, observations, conditions, medication requests and
 # allergies), what those refer to (encounters and medications), and the hospitals and
 # practitioners. Synthea's other types, such as claims and reports, are most of its output.
@@ -33,6 +35,7 @@ docker run --rm --network none --memory 3g --read-only --tmpfs /tmp --workdir /t
 	--mount "type=bind,source=$out,target=/out" \
 	"$JAVA_IMAGE" java -Xmx2g -jar /synthea.jar \
 	-p "$POPULATION" -s "$SEED" -cs "$SEED" -r "$DATE" -e "$DATE" \
+	--generate.thread_pool_size="$THREADS" \
 	--exporter.baseDirectory=/out \
 	--exporter.fhir.export=true --exporter.fhir.transaction_bundle=true \
 	--exporter.fhir.included_resources="$RESOURCES" \

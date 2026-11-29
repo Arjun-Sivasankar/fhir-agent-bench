@@ -2,13 +2,14 @@
 
 Patient bundles refer to hospitals and practitioners by identifier, so their bundles are loaded
 first. Synthea writes those two as batches and the patients as transactions. A batch can be
-saved in part, so every entry of every bundle is checked, and all must succeed. A server that
-already has any of these resources is refused, because a second load would duplicate patients.
+saved in part, so every entry of every bundle is checked, and all must succeed. Each patient
+bundle must create exactly one patient. A server that already has any of these resources is
+refused, because a second load would duplicate patients.
 After a failed load, start again with an empty server: part of the data, or a request that
 timed out, may have been saved.
 
     fab-load --bundles <synthea output>/fhir --fhir-url http://127.0.0.1:8080/fhir \\
-        --out results/synthea_load.json --synthea "v4.0.0, seed 42" \\
+        --out synthea-output/load.json --synthea "v4.0.0, seed 42" \\
         --java "eclipse-temurin:17-jre@sha256:..." --server "hapiproject/hapi:v8.12.0-2@sha256:..."
 """
 
@@ -47,6 +48,8 @@ def bundle_files(folder: Path) -> list[Path]:
     for prefix in FIRST:
         if not any(p.name.startswith(prefix) for p in files):
             raise LoadError(f"{folder} has no {prefix}*.json bundle")
+    if all(p.name.startswith(FIRST) for p in files):
+        raise LoadError(f"{folder} has no patient bundles")
     return files
 
 
@@ -86,8 +89,14 @@ def post_bundle(http: httpx.Client, path: Path) -> Counter:
     )
 
 
-def load(http: httpx.Client, files: Sequence[Path], log=print) -> dict:
-    """Load all bundles and check the server's patient count. Returns what was loaded."""
+def load(
+    http: httpx.Client, files: Sequence[Path], log=print, expect_patients: int | None = None
+) -> dict:
+    """Load all bundles and check the server's patient count. Returns what was loaded.
+    `expect_patients` also catches missing patient files, before anything is sent."""
+    found = sum(not p.name.startswith(FIRST) for p in files)
+    if expect_patients is not None and found != expect_patients:
+        raise LoadError(f"expected {expect_patients} patient bundles, but found {found}")
     r = http.get("metadata")
     r.raise_for_status()
     capability = r.json()
@@ -103,7 +112,10 @@ def load(http: httpx.Client, files: Sequence[Path], log=print) -> dict:
     checksum = hashlib.sha256()
     start = time.perf_counter()
     for i, path in enumerate(files, 1):
-        created += post_bundle(http, path)
+        new = post_bundle(http, path)
+        if not path.name.startswith(FIRST) and new["Patient"] != 1:
+            raise LoadError(f"{path.name} created {new['Patient']} patients, not 1")
+        created += new
         checksum.update(path.name.encode() + b"\0" + path.read_bytes())
         if i % 20 == 0 or i == len(files):
             log(f"{i}/{len(files)} bundles loaded")
@@ -128,6 +140,7 @@ def main(argv: list[str] | None = None) -> None:
     ap.add_argument("--bundles", type=Path, required=True, help="Synthea's output/fhir folder")
     ap.add_argument("--fhir-url", default="http://127.0.0.1:8080/fhir")
     ap.add_argument("--out", type=Path, required=True, help="JSON record of the load")
+    ap.add_argument("--expect-patients", type=int, help="stop unless there are this many")
     ap.add_argument("--synthea", required=True, help="Synthea release and settings, saved as is")
     ap.add_argument("--server", required=True, help="FHIR server image and version, saved as is")
     ap.add_argument("--java", required=True, help="Java image that ran Synthea, saved as is")
@@ -141,7 +154,7 @@ def main(argv: list[str] | None = None) -> None:
             timeout=300.0,
             headers={"Accept": FHIR_JSON},
         ) as http:
-            loaded = load(http, files)
+            loaded = load(http, files, expect_patients=args.expect_patients)
     except (LoadError, httpx.HTTPError, ValueError, KeyError) as e:  # also unexpected replies
         raise SystemExit(f"fab-load: {type(e).__name__}: {e}") from e
     record = {
