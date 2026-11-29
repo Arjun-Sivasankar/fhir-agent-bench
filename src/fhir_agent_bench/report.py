@@ -1,7 +1,8 @@
 """Results tables for the README and the results page: `fab-report`.
 
 Every number comes from `results/*.json` (standard library only). Runs that used other questions,
-data, prompts or settings can't share a table, and each hardware set-up gets its own table.
+data, prompts or limits can't be in the same report. Each hardware and software set-up gets its own
+tables. With more than one set-up, a table before them compares the scores and names each set-up.
 """
 
 from __future__ import annotations
@@ -17,6 +18,11 @@ RUNS = [
     ("Qwen3-1.7B, 4-bit", "synthea_qwen3-1.7b-4bit", "mlx-community/Qwen3-1.7B-4bit"),
     ("Qwen3-4B, 4-bit", "synthea_qwen3-4b-4bit", "mlx-community/Qwen3-4B-4bit"),
     ("Qwen3-8B, 4-bit", "synthea_qwen3-8b-4bit", "mlx-community/Qwen3-8B-4bit"),
+    (
+        "deepseek-v4.1-flash (via OpenCode Go API)",
+        "synthea_deepseek-v4.1-flash",
+        "deepseek-v4.1-flash",
+    ),
 ]
 METRICS = (
     ("tool_selection", "Right tools"),
@@ -24,7 +30,7 @@ METRICS = (
     ("answer", "Right answer"),
     ("refusal_correct", "Right refusal decision"),
 )
-# Must be the same in every run that shares a table.
+# Must be the same in every run.
 SHARED = (
     "questions_sha256",
     "question_ids",
@@ -33,11 +39,12 @@ SHARED = (
     "temperature",
     "max_steps",
     "max_tokens",
-    "stop",
-    "thinking_disabled",
     "system_prompt_sha256",
     "fhir_agent_bench",
 )
+# These depend on how a model is served, so they only have to match within one set-up. The notes
+# under each set-up's tables give them.
+SETUP = ("stop", "thinking_disabled")
 START, END = "<!-- results:start -->", "<!-- results:end -->"
 NO_RESULTS = "No model runs have finished yet."
 
@@ -79,6 +86,11 @@ def load_runs(results_dir: Path) -> list[dict]:
             raise ValueError(f"{run['name']} covers only some of the questions (--limit)")
         if not meta.get("finished_utc") or run["summary"]["n"] != len(meta["question_ids"]):
             raise ValueError(f"{run['name']} hasn't finished")
+    for group in by_setup(runs).values():
+        for run in group:
+            for key in SETUP:
+                if key not in run["meta"] or run["meta"][key] != group[0]["meta"].get(key):
+                    raise ValueError(f"{run['name']} and {group[0]['name']} differ in {key}")
     return runs
 
 
@@ -125,6 +137,26 @@ def main_rows(runs: list[dict]) -> list[list[str]]:
     return rows
 
 
+def comparison_rows(runs: list[dict]) -> list[list[str]]:
+    """The scores of all models, each with its set-up. Latency stays in the set-up's own table."""
+    head = ["Model", "Hardware and software", *(title for _, title in METRICS)]
+    rows = [[*head, "Missed refusals", "Wrong refusals", "Bad final answer format"]]
+    for setup, group in by_setup(runs).items():
+        for run in group:
+            label, *rest = main_rows([run])[1]
+            rows.append([label, setup, *rest[: len(METRICS) + 3]])
+    return rows
+
+
+COMPARISON_NOTE = (
+    "The questions, data, prompt, temperature and limits are the same for every model. The "
+    "hardware and software aren't, and the thinking setting and stop strings can differ too (see "
+    "the notes under each set-up's tables). So differences in the scores don't come from the "
+    "model alone. Latency isn't compared, because it depends on the hardware and, for an API, on "
+    "the network and how busy the service is."
+)
+
+
 def category_rows(runs: list[dict]) -> list[list[str]]:
     """Share of right answers per question category."""
     categories = runs[0]["summary"]["by_category"]
@@ -139,9 +171,15 @@ def notes(runs: list[dict]) -> list[str]:
     """What the numbers cover and how they were measured."""
     m = runs[0]["meta"]
     models = "; ".join(
-        f"{r['label']}: `{r['meta']['model']}` at `{r['meta']['model_revision'] or 'unknown'}`"
+        f"{r['label']}: `{r['meta']['model']}`"
+        + (
+            f" at `{rev}`"
+            if (rev := r["meta"]["model_revision"])
+            else f" (exact version unknown; run on {r['meta']['finished_utc'][:10]})"
+        )
         for r in runs
     )
+    stop = ", ".join(f"`{s}`" for s in m["stop"]) or "none"
     return [
         f"{len(m['question_ids'])} questions; the gold tool calls and answers come from the data. "
         f"FHIR data: bundles with checksum `{m['bundles_sha256'][:16]}`, loaded into "
@@ -149,7 +187,8 @@ def notes(runs: list[dict]) -> list[str]:
         "run, including all model and tool calls.",
         f"Temperature {m['temperature']:g}; at most {m['max_steps']} model calls per question and "
         f"{m['max_tokens']} tokens per call; thinking "
-        f"{'off' if m['thinking_disabled'] else 'not turned off'}. {models}.",
+        f"{'off' if m['thinking_disabled'] else 'left at the default'}; extra stop strings: "
+        f"{stop}. {models}.",
         "Right refusal decision: the share of all questions where the model refused when it should "
         "and didn't when it shouldn't. Most questions shouldn't be refused, so look at missed "
         "refusals (questions it should have refused but didn't) and wrong refusals (questions it "
@@ -172,7 +211,10 @@ def _markdown(rows: list[list[str]]) -> str:
 def build(results_dir: Path) -> str:
     runs = load_runs(results_dir)
     parts = []
-    for setup, group in by_setup(runs).items():
+    setups = by_setup(runs)
+    if len(setups) > 1:
+        parts += ["**All models**", _markdown(comparison_rows(runs)), COMPARISON_NOTE]
+    for setup, group in setups.items():
         parts += [
             f"**Hardware and software: {setup}**",
             _markdown(main_rows(group)),
@@ -229,7 +271,11 @@ def _html_table(rows: list[list[str]]) -> str:
 def build_page(results_dir: Path) -> str:
     sections = []
     all_runs = load_runs(results_dir)
-    for setup, runs in by_setup(all_runs).items():
+    setups = by_setup(all_runs)
+    if len(setups) > 1:
+        sections.append("<h2>All models</h2>" + _html_table(comparison_rows(all_runs)))
+        sections.append(f'<p class="muted">{html.escape(COMPARISON_NOTE)}</p>')
+    for setup, runs in setups.items():
         overall = [(r["label"], r["summary"]["answer"]) for r in runs]
         sections.append(f"<h2>Results: {html.escape(setup)}</h2>")
         sections.append("<h3>Right answers</h3>" + bars(overall, "Right answers by model"))

@@ -9,6 +9,7 @@ from fhir_agent_bench.report import (
     END,
     NO_RESULTS,
     RUNS,
+    SETUP,
     SHARED,
     START,
     build,
@@ -82,8 +83,8 @@ def test_tables_use_each_runs_own_numbers(results):
     assert "| Model | lookup (n=2) | multi step (n=1) |" in text
     assert f"| {second} | 0.500 | 0.800 |" in text
     assert f"{second}: `{RUNS[1][2]}` at `rev2`" in text and "`0123456789abcdef`" in text
-    assert f"No finished result yet: {RUNS[2][0]}." in text
-    assert f"No finished result yet: {RUNS[2][0]}." in build_page(results)
+    note = f"No finished result yet: {RUNS[2][0]}; {RUNS[3][0]}."
+    assert note in text and note in build_page(results)
 
 
 def test_how_wrong_formats_count_is_explained(results):
@@ -102,6 +103,7 @@ def test_missed_and_wrong_refusals_have_their_own_columns(results):
 
 def test_no_note_when_every_model_has_a_result(results):
     _write(results, NAMES[2], 3)
+    _write(results, NAMES[3], 4)
     assert "No finished result yet" not in build(results) + build_page(results)
 
 
@@ -136,7 +138,7 @@ def test_runs_must_say_which_data_they_used(results):
         load_runs(results)
 
 
-@pytest.mark.parametrize("key", SHARED)
+@pytest.mark.parametrize("key", SHARED + SETUP)
 def test_runs_with_other_settings_are_refused(results, key):
     other = ["x", "y", "z"] if key == "question_ids" else "other"
     _write(results, NAMES[1], 2, **{key: other})
@@ -169,6 +171,50 @@ def test_each_machine_and_server_gets_its_own_tables(results, other):
     assert RUNS[0][2] in mac and RUNS[1][2] in mac and RUNS[2][2] not in mac
     assert RUNS[2][2] in second and RUNS[0][2] not in second
     assert build_page(results).count("<h2>Results: ") == 2
+
+
+API = {"hardware": "hosted API", "backend": "Some API", "model_revision": ""}
+
+
+@pytest.mark.parametrize("key", SHARED)
+def test_another_set_up_still_needs_the_same_questions_data_and_limits(results, key):
+    other = ["x", "y", "z"] if key == "question_ids" else "other"
+    _write(results, NAMES[3], 4, **{**API, key: other})
+    with pytest.raises(ValueError, match=f"differ in {key}"):
+        load_runs(results)
+
+
+@pytest.mark.parametrize("key", SETUP)
+def test_every_set_up_must_give_its_own_settings(results, key):
+    _write(results, NAMES[3], 4, **API)
+    path = results / f"{NAMES[3]}.json"
+    data = json.loads(path.read_text())
+    del data["meta"][key]
+    path.write_text(json.dumps(data))
+    with pytest.raises(ValueError, match=f"differ in {key}"):
+        load_runs(results)
+
+
+def test_models_on_different_set_ups_are_compared_without_latency(results):
+    _write(results, NAMES[3], 4, **API, stop=[], thinking_disabled=False)
+    text, page = build(results), build_page(results)
+    table, mac, api = text.split("**Hardware and software: ")
+    assert table.startswith("**All models**")
+    assert f"| {RUNS[0][0]} | Mac <M4>; mlx | 0.900 | 0.800 | 0.100 | 0.750 | 4 | 5 | 1 |" in table
+    assert (
+        f"| {RUNS[3][0]} | hosted API; Some API | 0.900 | 0.800 | 0.400 | 0.750 | 4 | 5 | 1 |"
+        in table
+    )
+    assert "4.2 / 9.9" not in table and "don't come from the model alone" in table
+    assert "thinking off; extra stop strings: `<|endoftext|>`." in mac
+    assert "thinking left at the default; extra stop strings: none." in api
+    version = "(exact version unknown; run on 2026-11-29)"
+    assert f"{RUNS[3][0]}: `{RUNS[3][2]}` {version}" in api
+    assert "<h2>All models</h2>" in page and "<td>hosted API; Some API</td>" in page
+
+
+def test_one_set_up_needs_no_comparison(results):
+    assert "All models" not in build(results) + build_page(results)
 
 
 def test_page_has_the_same_numbers_and_escapes_text(results):
