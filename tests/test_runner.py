@@ -94,7 +94,9 @@ async def test_a_failing_question_is_recorded_and_the_run_goes_on(tmp_path):
         return gold_replay_model(q)
 
     s = await run_benchmark(qs, BundleStore.fixture(), model_for, tmp_path / "e.jsonl", {})
-    assert s["n"] == 3 and s["run_errors"] == 1 and s["format_failures"] == 1
+    # a failed run is its own category, not a badly formatted answer
+    assert s["n"] == 3 and s["n_completed"] == 2
+    assert s["run_errors"] == 1 and s["format_failures"] == 0
     assert s["answer"] == pytest.approx(2 / 3)
 
 
@@ -348,3 +350,22 @@ def test_cut_off_replies_are_counted(tmp_path, monkeypatch):
     assert json.loads((tmp_path / "c.json").read_text(encoding="utf-8"))["summary"]["cut_off"] == 1
     row = json.loads((tmp_path / "c.jsonl").read_text(encoding="utf-8"))
     assert row["run"]["finish_reasons"] == ["length"]
+
+
+def test_load_record_checksum_is_saved(tmp_path, monkeypatch):
+    import fhir_agent_bench.runner as runner
+
+    def fake_make_chat_model(*args, **kwargs):
+        return ScriptedModel(script=[final_message([])])
+
+    monkeypatch.setattr(runner, "make_chat_model", fake_make_chat_model)
+    record = tmp_path / "load.json"
+    record.write_text('{"bundles_sha256": "abc"}')
+    args = ["--name", "d", "--model-kind", "openai", "--base-url", "http://127.0.0.1:9/v1"]
+    args += ["--model", "m", "--hardware", "h", "--questions", str(QUESTIONS_PATH)]
+    args += ["--limit", "1", "--results-dir", str(tmp_path), "--load-record", str(record)]
+    with pytest.raises(SystemExit):  # the fixture has no load record
+        main(args)
+    main([*args, "--fhir-url", "http://127.0.0.1:9/fhir"])
+    meta = json.loads((tmp_path / "d.json").read_text(encoding="utf-8"))["meta"]
+    assert meta["bundles_sha256"] == "abc"

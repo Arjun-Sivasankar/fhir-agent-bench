@@ -11,6 +11,16 @@ and issues. Results appear here only once a run in this repo has produced them.
 No real patient data is used: tests run on a small hand-written synthetic FHIR bundle, and the
 benchmark uses Synthea synthetic patients (Apache-2.0).
 
+## Results
+
+<!-- results:start -->
+No model runs have finished yet.
+<!-- results:end -->
+
+`fab-report --readme README.md --page site/index.html` builds these tables and the results page
+from `results/`. Runs with other questions, settings or data (by the checksum that `fab-load`
+saved) can't share a table. Each hardware and software set-up has its own.
+
 ## Development
 
 ```bash
