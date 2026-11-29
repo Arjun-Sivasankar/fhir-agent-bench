@@ -7,6 +7,9 @@ smoke test: it must score perfectly). For a real model:
         --model Qwen/Qwen3-4B --backend "vllm 0.x" --hardware "RTX 5060 Laptop 8 GB" \\
         [--fhir-url http://<host>:8080/fhir] [--questions questions/synthea.jsonl]
 
+For Qwen3 on MLX-LM, add `--disable-thinking --stop "<|endoftext|>"`. The MLX conversions lack the
+file that lists Qwen3's second stop token, so without it some replies run on.
+
 Each question runs in a fresh MCP session against the server in-process; its tool calls go to
 an audit log next to the results. Rows are appended to results/<name>.jsonl as they finish and
 skipped on a re-run (resume); resuming with different settings is refused. results/<name>.json
@@ -142,19 +145,23 @@ def _public_url(url: str) -> str:
     return urlunsplit((p.scheme, netloc, p.path, "", ""))
 
 
-def chat_model_factory(base_url: str, model: str, api_key: str, preset: dict | None = None):
+def chat_model_factory(
+    base_url: str, model: str, api_key: str, preset: dict | None = None, **options
+):
     """model_for(question) for an OpenAI-compatible endpoint. Every request carries our user
     agent; with a session header in the preset, each question (one conversation) gets its own
-    fresh session id, otherwise one stateless client is shared across questions."""
+    fresh session id, otherwise one stateless client is shared across questions. `options` go to
+    `make_chat_model`."""
     preset = preset or {}
     session_header = preset.get("session_header")
     if not session_header:
-        chat = make_chat_model(base_url, model, api_key, headers={"User-Agent": USER_AGENT})
+        headers = {"User-Agent": USER_AGENT}
+        chat = make_chat_model(base_url, model, api_key, headers=headers, **options)
         return lambda q: chat
 
     def model_for(q):
         headers = {"User-Agent": USER_AGENT, session_header: str(uuid4())}
-        return make_chat_model(base_url, model, api_key, headers=headers)
+        return make_chat_model(base_url, model, api_key, headers=headers, **options)
 
     return model_for
 
@@ -182,6 +189,14 @@ def main(argv: list[str] | None = None) -> None:
     )
     ap.add_argument("--backend", default="", help="serving stack, e.g. 'vllm 0.x' or 'mlx-lm'")
     ap.add_argument("--hardware", default="", help="where the model runs")
+    ap.add_argument("--model-revision", default="", help="model commit the server loaded")
+    ap.add_argument("--max-tokens", type=int, default=1024, help="limit per model call")
+    ap.add_argument(
+        "--stop", action="append", default=[], help="extra stop string (repeat for several)"
+    )
+    ap.add_argument(
+        "--disable-thinking", action="store_true", help="turn Qwen3's thinking off (vLLM, MLX-LM)"
+    )
     ap.add_argument("--max-steps", type=int, default=8)
     ap.add_argument("--limit", type=int, default=0, help="first N questions only")
     ap.add_argument("--results-dir", type=Path, default=Path("results"))
@@ -214,7 +229,15 @@ def main(argv: list[str] | None = None) -> None:
         def model_for(q):
             return gold_replay_model(q)
     else:
-        model_for = chat_model_factory(args.base_url, args.model, api_key, preset)
+        model_for = chat_model_factory(
+            args.base_url,
+            args.model,
+            api_key,
+            preset,
+            max_tokens=args.max_tokens,
+            stop=args.stop,
+            disable_thinking=args.disable_thinking,
+        )
 
     config = {
         "questions": str(args.questions),
@@ -227,7 +250,11 @@ def main(argv: list[str] | None = None) -> None:
         "provider": args.provider,
         "base_url": _public_url(args.base_url),
         "api_key_env": args.api_key_env,  # the variable's name only, never its value
+        "model_revision": args.model_revision,
         "temperature": 0.0,
+        "max_tokens": args.max_tokens,
+        "stop": args.stop,
+        "thinking_disabled": args.disable_thinking,
         "backend": args.backend,
         "hardware": args.hardware,
         "max_steps": args.max_steps,
