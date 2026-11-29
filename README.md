@@ -43,6 +43,16 @@ of every transaction, refuses a server that already has patients, hospitals or p
 compares the final patient count. It saves the image digests, the counts and a checksum of the
 bundles, and never overwrites a record. After a failed load, run `docker compose down` first.
 
+## Results
+
+<!-- results:start -->
+No model runs have finished yet.
+<!-- results:end -->
+
+`fab-report --readme README.md --page site/index.html` builds these tables and the results page
+from `results/`. Runs with other questions, settings or data (by the checksum that `fab-load`
+saved) can't share a table. Each hardware and software set-up has its own.
+
 ## Development
 
 ```bash

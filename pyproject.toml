@@ -22,6 +22,7 @@ fhir-mcp = "fhir_agent_bench.server:main"
 fab-questions = "fhir_agent_bench.questions:main"
 fab-run = "fhir_agent_bench.runner:main"
 fab-load = "fhir_agent_bench.load:main"
+fab-report = "fhir_agent_bench.report:main"
 
 [build-system]
 requires = ["hatchling"]

@@ -17,6 +17,7 @@ from __future__ import annotations
 import json
 import re
 import time
+from collections.abc import Sequence
 from typing import Any
 from uuid import uuid4
 
@@ -107,10 +108,20 @@ def make_chat_model(
     api_key: str = "EMPTY",
     temperature: float = 0.0,
     headers: dict[str, str] | None = None,
+    max_tokens: int = 1024,
+    stop: Sequence[str] = (),
+    disable_thinking: bool = False,
 ):
     """Chat model behind an OpenAI-compatible endpoint (needs the `models` extra).
-    `headers` are sent with every request (e.g. a user agent or a session id)."""
+
+    - `headers` are sent with every request (e.g. a user agent or a session id).
+    - `max_tokens` is per model call. Without it, each server uses its own limit (MLX-LM: 512).
+    - `stop` adds stop strings, for models whose files lack one of their stop tokens.
+    - `disable_thinking` turns Qwen3's thinking off. vLLM and MLX-LM support it.
+    """
     from langchain_openai import ChatOpenAI
+
+    extra = {"chat_template_kwargs": {"enable_thinking": False}} if disable_thinking else None
 
     return ChatOpenAI(
         base_url=base_url,
@@ -118,6 +129,9 @@ def make_chat_model(
         api_key=api_key,
         temperature=temperature,
         default_headers=headers or None,
+        # sent as max_tokens, not max_completion_tokens, which some local servers don't know
+        extra_body={"max_tokens": max_tokens, **(extra or {})},
+        stop_sequences=list(stop) or None,
     )
 
 
@@ -134,6 +148,7 @@ class Agent:
         `setup_ms` (session + tool listing) is reported apart from `latency_ms` (the agent)."""
         calls: list[dict] = []
         trace: list[dict] = []
+        finish_reasons: list[str | None] = []  # one per model call; "length" = cut off
         steps = 0
         t_setup = time.perf_counter()
         async with Client(self.server) as client:
@@ -145,6 +160,7 @@ class Agent:
                 nonlocal steps
                 steps += 1
                 msg = await bound.ainvoke(state["messages"])
+                finish_reasons.append(msg.response_metadata.get("finish_reason"))
                 if isinstance(msg, AIMessage) and msg.tool_calls:
                     # some servers omit ids or repeat "0" every turn: make them unique, so each
                     # tool result pairs with its call
@@ -221,6 +237,7 @@ class Agent:
             "calls": calls,
             "trace": trace,
             "steps": steps,
+            "finish_reasons": finish_reasons,
             "hit_step_limit": steps >= self.max_steps and not answer,
             "latency_ms": round(latency_ms, 2),
             "setup_ms": round(setup_ms, 2),

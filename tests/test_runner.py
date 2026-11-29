@@ -94,7 +94,9 @@ async def test_a_failing_question_is_recorded_and_the_run_goes_on(tmp_path):
         return gold_replay_model(q)
 
     s = await run_benchmark(qs, BundleStore.fixture(), model_for, tmp_path / "e.jsonl", {})
-    assert s["n"] == 3 and s["run_errors"] == 1 and s["format_failures"] == 1
+    # a failed run is its own category, not a badly formatted answer
+    assert s["n"] == 3 and s["n_completed"] == 2
+    assert s["run_errors"] == 1 and s["format_failures"] == 0
     assert s["answer"] == pytest.approx(2 / 3)
 
 
@@ -147,7 +149,7 @@ def test_provider_run_reads_key_from_env_and_never_stores_it(tmp_path, monkeypat
     monkeypatch.setenv("OPENCODE_API_KEY", secret)
     seen = {}
 
-    def fake_make_chat_model(base_url, model, api_key="EMPTY", temperature=0.0, headers=None):
+    def fake_make_chat_model(base_url, model, api_key="EMPTY", headers=None, **options):
         seen.update(base_url=base_url, model=model, api_key=api_key, headers=headers)
         return ScriptedModel(script=[final_message([])])
 
@@ -217,3 +219,153 @@ def test_provider_with_stub_kind_is_refused(tmp_path):
                 str(tmp_path),
             ]
         )
+
+
+def _request_bodies(model, reply="{}"):
+    """Run one tool-bound call of a real ChatOpenAI client against a local test server."""
+    import threading
+    from http.server import BaseHTTPRequestHandler, HTTPServer
+
+    seen: list = []
+
+    class Handler(BaseHTTPRequestHandler):
+        def do_POST(self):
+            seen.append(json.loads(self.rfile.read(int(self.headers["Content-Length"]))))
+            message = {"role": "assistant", "content": reply}
+            body = {
+                "id": "x",
+                "object": "chat.completion",
+                "created": 0,
+                "model": "m",
+                "choices": [{"index": 0, "finish_reason": "stop", "message": message}],
+                "usage": {"prompt_tokens": 1, "completion_tokens": 1, "total_tokens": 2},
+            }
+            data = json.dumps(body).encode()
+            self.send_response(200)
+            self.send_header("Content-Type", "application/json")
+            self.send_header("Content-Length", str(len(data)))
+            self.end_headers()
+            self.wfile.write(data)
+
+        def log_message(self, *args):
+            pass
+
+    server = HTTPServer(("127.0.0.1", 0), Handler)
+    threading.Thread(target=server.serve_forever, daemon=True).start()
+    try:
+        tool = {"name": "t", "description": "", "parameters": {"type": "object", "properties": {}}}
+        url = f"http://127.0.0.1:{server.server_port}/v1"
+        model(url).bind_tools([{"type": "function", "function": tool}]).invoke("hi")
+    finally:
+        server.shutdown()
+        server.server_close()
+    return seen
+
+
+def test_local_model_options_reach_the_server():
+    from fhir_agent_bench.agent import make_chat_model
+
+    (body,) = _request_bodies(
+        lambda url: make_chat_model(
+            url, "m", max_tokens=77, stop=["<|endoftext|>"], disable_thinking=True
+        )
+    )
+    assert body["max_tokens"] == 77 and "max_completion_tokens" not in body
+    assert body["stop"] == ["<|endoftext|>"]
+    assert body["chat_template_kwargs"] == {"enable_thinking": False}
+    assert body["temperature"] == 0.0 and body["tools"]
+
+
+def test_only_the_token_limit_is_sent_by_default():
+    from fhir_agent_bench.agent import make_chat_model
+
+    (body,) = _request_bodies(lambda url: make_chat_model(url, "m"))
+    assert body["max_tokens"] == 1024
+    assert "chat_template_kwargs" not in body and not body.get("stop")
+
+
+def test_model_options_are_saved_and_checked_on_resume(tmp_path, monkeypatch):
+    import fhir_agent_bench.runner as runner
+
+    seen = {}
+
+    def fake_make_chat_model(base_url, model, api_key="EMPTY", headers=None, **options):
+        seen.update(options)
+        return ScriptedModel(script=[final_message([])])
+
+    monkeypatch.setattr(runner, "make_chat_model", fake_make_chat_model)
+    args = ["--name", "q", "--model-kind", "openai", "--base-url", "http://127.0.0.1:9/v1"]
+    args += ["--model", "m", "--hardware", "h", "--questions", str(QUESTIONS_PATH)]
+    args += ["--limit", "1", "--results-dir", str(tmp_path), "--model-revision", "abc"]
+    options = ["--stop", "<|endoftext|>", "--disable-thinking", "--max-tokens", "99"]
+    main([*args, *options])
+    assert seen == {"max_tokens": 99, "stop": ["<|endoftext|>"], "disable_thinking": True}
+    meta = json.loads((tmp_path / "q.json").read_text(encoding="utf-8"))["meta"]
+    assert (meta["max_tokens"], meta["stop"]) == (99, ["<|endoftext|>"])
+    assert meta["thinking_disabled"] and meta["model_revision"] == "abc"
+    changes = {
+        "max_tokens": ["--stop", "<|endoftext|>", "--disable-thinking", "--max-tokens", "98"],
+        "stop": ["--stop", "other", "--disable-thinking", "--max-tokens", "99"],
+        "thinking_disabled": ["--stop", "<|endoftext|>", "--max-tokens", "99"],
+        "model_revision": [*options, "--model-revision", "def"],
+    }
+    for setting, changed in changes.items():
+        with pytest.raises(SystemExit, match=setting):
+            main([*args, *changed])
+
+
+@pytest.mark.parametrize(
+    ("options", "message"),
+    [
+        (["--provider", "opencode-go", "--disable-thinking"], "local vLLM or MLX-LM"),
+        (["--model-kind", "stub-gold", "--max-tokens", "0"], "at least 1"),
+        (["--model-kind", "stub-gold", "--stop", ""], "must not be empty"),
+    ],
+)
+def test_bad_options_are_refused_before_a_client_is_made(
+    tmp_path, monkeypatch, capsys, options, message
+):
+    import fhir_agent_bench.runner as runner
+
+    monkeypatch.setattr(runner, "make_chat_model", lambda *a, **k: pytest.fail("made a client"))
+    monkeypatch.setenv("OPENCODE_API_KEY", "x")
+    with pytest.raises(SystemExit):
+        main(["--name", "x", "--model", "m", "--results-dir", str(tmp_path), *options])
+    assert message in capsys.readouterr().err
+    assert not list(tmp_path.iterdir())
+
+
+def test_cut_off_replies_are_counted(tmp_path, monkeypatch):
+    import fhir_agent_bench.runner as runner
+
+    def fake_make_chat_model(*args, **kwargs):
+        reply = final_message([])
+        reply.response_metadata["finish_reason"] = "length"
+        return ScriptedModel(script=[reply])
+
+    monkeypatch.setattr(runner, "make_chat_model", fake_make_chat_model)
+    args = ["--name", "c", "--model-kind", "openai", "--base-url", "http://127.0.0.1:9/v1"]
+    args += ["--model", "m", "--hardware", "h", "--questions", str(QUESTIONS_PATH)]
+    main([*args, "--limit", "1", "--results-dir", str(tmp_path)])
+    assert json.loads((tmp_path / "c.json").read_text(encoding="utf-8"))["summary"]["cut_off"] == 1
+    row = json.loads((tmp_path / "c.jsonl").read_text(encoding="utf-8"))
+    assert row["run"]["finish_reasons"] == ["length"]
+
+
+def test_load_record_checksum_is_saved(tmp_path, monkeypatch):
+    import fhir_agent_bench.runner as runner
+
+    def fake_make_chat_model(*args, **kwargs):
+        return ScriptedModel(script=[final_message([])])
+
+    monkeypatch.setattr(runner, "make_chat_model", fake_make_chat_model)
+    record = tmp_path / "load.json"
+    record.write_text('{"bundles_sha256": "abc"}')
+    args = ["--name", "d", "--model-kind", "openai", "--base-url", "http://127.0.0.1:9/v1"]
+    args += ["--model", "m", "--hardware", "h", "--questions", str(QUESTIONS_PATH)]
+    args += ["--limit", "1", "--results-dir", str(tmp_path), "--load-record", str(record)]
+    with pytest.raises(SystemExit):  # the fixture has no load record
+        main(args)
+    main([*args, "--fhir-url", "http://127.0.0.1:9/fhir"])
+    meta = json.loads((tmp_path / "d.json").read_text(encoding="utf-8"))["meta"]
+    assert meta["bundles_sha256"] == "abc"
