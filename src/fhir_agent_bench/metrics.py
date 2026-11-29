@@ -178,6 +178,21 @@ def score_run(question: Question, run: dict) -> dict:
     else:
         args = 1.0 if not calls else 0.0
     items = run.get("answer_items")
+    if run.get("error"):
+        # The run stopped with an error. Without this, making no calls and not refusing would
+        # score points, for example "right refusal decision" on a question to answer.
+        return {
+            "id": question.id,
+            "category": question.category,
+            "answer_kind": question.answer_kind,
+            **dict.fromkeys(METRICS, 0.0),
+            "refused": False,
+            "format_ok": False,
+            "failed": True,
+            "n_calls": len(calls),
+            "steps": run.get("steps", 0),
+            "latency_ms": None,
+        }
     return {
         "id": question.id,
         "category": question.category,
@@ -188,6 +203,7 @@ def score_run(question: Question, run: dict) -> dict:
         "refusal_correct": float(refused == (question.answer_kind == "refuse")),
         "refused": refused,
         "format_ok": bool(run.get("format_ok", items is not None)),
+        "failed": False,
         "n_calls": len(calls),
         "steps": run.get("steps", 0),
         "latency_ms": float(run.get("latency_ms", 0.0)),
@@ -206,18 +222,25 @@ def percentile(values: list[float], q: float) -> float:
 
 
 def aggregate(scores: Iterable[dict]) -> dict:
-    """Means overall and per category, refusal errors, format failures, steps and latency."""
+    """Means overall and per category, refusal errors, format failures, steps and latency.
+
+    Failed runs count as wrong on every metric. They are left out of the steps and calls per
+    question and the latency, which cover `n_completed` questions."""
     scores = list(scores)
     if not scores:
         raise ValueError("no scored runs")
     out: dict = {"n": len(scores)}
     out.update({m: fmean(s[m] for s in scores) for m in METRICS})
-    out["missed_refusals"] = sum(s["answer_kind"] == "refuse" and not s["refused"] for s in scores)
-    out["false_refusals"] = sum(s["answer_kind"] != "refuse" and s["refused"] for s in scores)
-    out["format_failures"] = sum(not s["format_ok"] for s in scores)
-    out["calls_mean"] = fmean(s["n_calls"] for s in scores)
-    out["steps_mean"] = fmean(s["steps"] for s in scores)
-    lat = [s["latency_ms"] for s in scores]
+    completed = [s for s in scores if not s.get("failed")]
+    out["n_completed"] = len(completed)
+    out["missed_refusals"] = sum(
+        s["answer_kind"] == "refuse" and not s["refused"] for s in completed
+    )
+    out["false_refusals"] = sum(s["answer_kind"] != "refuse" and s["refused"] for s in completed)
+    out["format_failures"] = sum(not s["format_ok"] for s in completed)
+    out["calls_mean"] = fmean(s["n_calls"] for s in completed) if completed else None
+    out["steps_mean"] = fmean(s["steps"] for s in completed) if completed else None
+    lat = [s["latency_ms"] for s in completed]
     out["latency_ms"] = {"p50": percentile(lat, 50), "p95": percentile(lat, 95)}
     by_cat: dict[str, list] = defaultdict(list)
     for s in scores:

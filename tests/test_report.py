@@ -17,7 +17,8 @@ from fhir_agent_bench.report import (
     main,
 )
 
-NAMES = [name for _, name in RUNS]
+NAMES = [name for _, name, _ in RUNS]
+MODELS = dict((name, model) for _, name, model in RUNS)
 BOTH_MARKERS = f"a\n{START}\nPREVIOUS\n{END}\nb\n"
 
 
@@ -25,6 +26,7 @@ def _write(folder, name, i, **meta):
     scores = {"tool_selection": 0.9, "args": 0.8, "answer": i / 10, "refusal_correct": 0.75}
     summary = {
         "n": 3,
+        "n_completed": 3 - i % 2,
         **scores,
         "format_failures": 1,
         "cut_off": 2,
@@ -37,13 +39,16 @@ def _write(folder, name, i, **meta):
         },
     }
     base = {
-        "model": f"model-{i}",
+        "model": MODELS[name],
         "model_revision": f"rev{i}",
         "backend": "mlx",
         "hardware": "Mac <M4>",
         "questions_sha256": "q",
         "question_ids": ["a", "b", "c"],
+        "limit": 0,
+        "finished_utc": "2026-11-29T12:00:00+00:00",
         "data": "http://127.0.0.1:8080/fhir",
+        "bundles_sha256": "0123456789abcdef0123",
         "temperature": 0.0,
         "max_steps": 8,
         "max_tokens": 1024,
@@ -67,14 +72,51 @@ def results(tmp_path):
 
 def test_tables_use_each_runs_own_numbers(results):
     text = build(results)
-    assert "**Hardware: Mac <M4>**" in text
+    assert "**Hardware and software: Mac <M4>; mlx**" in text
     first, second = RUNS[0][0], RUNS[1][0]
     assert f"| {first} | 0.900 | 0.800 | 0.100 | 0.750 | 1 | 2 | 1 | 2.5 | 4.2 / 9.9 |" in text
     assert f"| {second} | 0.900 | 0.800 | 0.200 | 0.750 | 1 | 2 | 2 | 2.5 | 4.2 / 9.9 |" in text
     assert "| Model | lookup (n=2) | multi step (n=1) |" in text
     assert f"| {second} | 0.500 | 0.800 |" in text
-    assert f"{second}: `model-2` at `rev2` (mlx)" in text
-    assert RUNS[2][0] not in text  # its run doesn't exist
+    assert f"{second}: `{RUNS[1][2]}` at `rev2`" in text and "`0123456789abcdef`" in text
+    assert f"No finished result yet: {RUNS[2][0]}." in text
+    assert f"No finished result yet: {RUNS[2][0]}." in build_page(results)
+
+
+def test_no_note_when_every_model_has_a_result(results):
+    _write(results, NAMES[2], 3)
+    assert "No finished result yet" not in build(results) + build_page(results)
+
+
+def test_a_run_where_everything_failed_has_no_latency(results):
+    path = results / f"{NAMES[0]}.json"
+    data = json.loads(path.read_text())
+    data["summary"] |= {"n_completed": 0, "steps_mean": None}
+    data["summary"]["latency_ms"] = {"p50": float("nan"), "p95": float("nan")}
+    path.write_text(json.dumps(data))
+    assert "| - | - |" in build(results) and "nan" not in build(results)
+    build_page(results)
+
+
+@pytest.mark.parametrize(
+    ("changes", "message"),
+    [
+        ({"model": "mlx-community/Qwen3-1.7B-4bit"}, "ran mlx-community/Qwen3-1.7B-4bit, not"),
+        ({"limit": 3}, "only some of the questions"),
+        ({"finished_utc": None}, "hasn't finished"),
+    ],
+)
+def test_wrong_model_and_partial_runs_are_refused(results, changes, message):
+    _write(results, NAMES[1], 2, **changes)
+    with pytest.raises(ValueError, match=message):
+        load_runs(results)
+
+
+def test_runs_must_say_which_data_they_used(results):
+    for i, name in enumerate(NAMES[:2], 1):
+        _write(results, name, i, bundles_sha256="")
+    with pytest.raises(ValueError, match="which data it used"):
+        load_runs(results)
 
 
 @pytest.mark.parametrize("key", SHARED)
@@ -103,11 +145,12 @@ def test_unfinished_run_is_refused(results):
         load_runs(results)
 
 
-def test_each_machine_gets_its_own_tables(results):
-    _write(results, NAMES[2], 3, hardware="RTX 5060")
-    _, mac, laptop = build(results).split("**Hardware: ")
-    assert "model-1" in mac and "model-2" in mac and "model-3" not in mac
-    assert laptop.startswith("RTX 5060**") and "model-3" in laptop and "model-1" not in laptop
+@pytest.mark.parametrize("other", [{"hardware": "RTX 5060"}, {"backend": "vllm 0.9"}])
+def test_each_machine_and_server_gets_its_own_tables(results, other):
+    _write(results, NAMES[2], 3, **other)
+    _, mac, second = build(results).split("**Hardware and software: ")
+    assert RUNS[0][2] in mac and RUNS[1][2] in mac and RUNS[2][2] not in mac
+    assert RUNS[2][2] in second and RUNS[0][2] not in second
     assert build_page(results).count("<h2>Results: ") == 2
 
 

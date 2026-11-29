@@ -18,8 +18,8 @@ No model runs have finished yet.
 <!-- results:end -->
 
 `fab-report --readme README.md --page site/index.html` builds these tables and the results page
-from `results/`. Runs with other questions, data or settings can't share a table, and each
-hardware set-up has its own.
+from `results/`. Runs with other questions, settings or data (by the checksum that `fab-load`
+saved) can't share a table. Each hardware and software set-up has its own.
 
 ## Development
 

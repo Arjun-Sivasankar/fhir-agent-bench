@@ -175,6 +175,11 @@ def main(argv: list[str] | None = None) -> None:
     ap.add_argument("--name", required=True, help="results/<name>.jsonl and .json")
     ap.add_argument("--questions", type=Path, default=Path("questions/fixture.jsonl"))
     ap.add_argument("--fhir-url", default="", help="HAPI FHIR R4 base URL (default: fixture)")
+    ap.add_argument(
+        "--load-record",
+        type=Path,
+        help="record written by `fab-load` for the data on the FHIR server; its checksum is saved",
+    )
     ap.add_argument("--model-kind", choices=["stub-gold", "openai"], default="")
     ap.add_argument(
         "--provider",
@@ -230,6 +235,11 @@ def main(argv: list[str] | None = None) -> None:
         api_key = os.environ.get(args.api_key_env, "")
         if not api_key:
             ap.error(f"environment variable {args.api_key_env} is not set")
+    bundles_sha256 = ""
+    if args.load_record:
+        if not args.fhir_url:
+            ap.error("--load-record needs --fhir-url")
+        bundles_sha256 = json.loads(args.load_record.read_text("utf-8"))["bundles_sha256"]
     questions = read_jsonl(args.questions)
     if args.limit:
         questions = questions[: args.limit]
@@ -255,6 +265,8 @@ def main(argv: list[str] | None = None) -> None:
         "limit": args.limit,
         "question_ids": [q.id for q in questions],
         "data": args.fhir_url or "fixture",
+        # what `fab-load` loaded, as given: the server isn't checked again
+        "bundles_sha256": bundles_sha256,
         "model_kind": args.model_kind,
         "model": args.model or "gold-replay stub",
         "provider": args.provider,

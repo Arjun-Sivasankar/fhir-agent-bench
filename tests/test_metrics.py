@@ -305,3 +305,33 @@ def test_helpers():
     assert percentile([1, 2, 3, 4], 50) == 2.5 and percentile([5.0], 95) == 5.0
     with pytest.raises(ValueError):
         aggregate([])
+
+
+def _failed(question):
+    """A run as the runner saves it when an error stops a question."""
+    run = {"answer_items": None, "refused": False, "format_ok": False, "calls": []}
+    return score_run(question, {**run, "latency_ms": 0.0, "steps": 0, "error": "Boom: x"})
+
+
+def test_failed_run_is_wrong_on_every_metric():
+    from fhir_agent_bench.metrics import METRICS
+    from fhir_agent_bench.questions import Question
+
+    to_answer = Question("a", "lookup", "q", [], "none")  # no calls, not refused: would score
+    to_refuse = Question("b", "refusal", "q", [], "refuse")
+    for question in (to_answer, to_refuse):
+        score = _failed(question)
+        assert score["failed"] and [score[m] for m in METRICS] == [0.0] * len(METRICS)
+
+
+def test_failed_runs_dont_count_towards_latency_or_steps():
+    from fhir_agent_bench.questions import Question
+
+    question = Question("a", "lookup", "q", [], "none")
+    ok = {"answer_items": [], "refused": False, "calls": [], "steps": 4, "latency_ms": 1000.0}
+    out = aggregate([score_run(question, ok), _failed(question), _failed(question)])
+    assert (out["n"], out["n_completed"]) == (3, 1)
+    assert out["latency_ms"] == {"p50": 1000.0, "p95": 1000.0}
+    assert out["steps_mean"] == 4 and out["refusal_correct"] == pytest.approx(1 / 3)
+    nothing = aggregate([_failed(question)])
+    assert nothing["n_completed"] == 0 and nothing["steps_mean"] is None
