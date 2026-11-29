@@ -3,6 +3,7 @@
 # usage: scripts/generate_synthea.sh <synthea-with-dependencies.jar> <output folder>
 # Needs Docker. The container has no network access and can only write to the output folder.
 set -eu
+unset CDPATH # with it set, `cd` can print a path or change to another folder
 
 JAR_SHA256=ed43c20ad40ba5c3bc724503a5af032715fe3c491620b766148e7c2361e6ecc1 # Synthea v4.0.0
 JAVA_IMAGE=eclipse-temurin:17-jre@sha256:541b08fc7f494edf14e436ff6bfb55767e4a115c87bfc547b8c5de957b58737f
@@ -19,8 +20,10 @@ if command -v sha256sum >/dev/null 2>&1; then sum=$(sha256sum "$1"); else sum=$(
 [ "${sum%% *}" = "$JAR_SHA256" ] || { echo "$1 is not Synthea v4.0.0" >&2; exit 1; }
 jar=$(cd "$(dirname "$1")" && pwd)/$(basename "$1")
 out=$(cd "$2" && pwd)
+case "$jar$out" in *,*) echo "paths with commas don't work with docker --mount" >&2; exit 2 ;; esac
 
-docker run --rm --network none --memory 3g \
+docker run --rm --network none --memory 3g --read-only --tmpfs /tmp --workdir /tmp \
+	--user "$(id -u):$(id -g)" \
 	--mount "type=bind,source=$jar,target=/synthea.jar,readonly" \
 	--mount "type=bind,source=$out,target=/out" \
 	"$JAVA_IMAGE" java -Xmx2g -jar /synthea.jar \

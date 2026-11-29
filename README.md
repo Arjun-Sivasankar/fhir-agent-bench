@@ -27,17 +27,21 @@ patients are entirely synthetic. Everything is pinned:
 gh release download v4.0.0 -R synthetichealth/synthea -p synthea-with-dependencies.jar
 scripts/generate_synthea.sh synthea-with-dependencies.jar synthea-output   # needs Docker
 docker compose up -d hapi       # http://127.0.0.1:8080/fhir, this machine only
+curl -sf --retry 60 --retry-delay 3 --retry-all-errors -o /dev/null \
+  http://127.0.0.1:8080/fhir/metadata                      # wait until it's ready
 fab-load --bundles synthea-output/fhir --out results/synthea_load.json \
   --synthea "v4.0.0, -p 100 -s 42 -cs 42 -r 20261101 -e 20261101" \
-  --java "eclipse-temurin:17-jre (sha256:541b08fc...)" --server "hapiproject/hapi:v8.12.0-2"
+  --java "$(sed -n 's/^JAVA_IMAGE=//p' scripts/generate_synthea.sh)" \
+  --server "$(sed -n 's/^ *image: //p' docker-compose.yml)"
 fab-questions --fhir-url http://127.0.0.1:8080/fhir --out questions/synthea.jsonl
-docker compose down             # deletes the server's data; load it again with fab-load
+docker compose down             # deletes the server's data; load it again into a new --out file
 ```
 
 Synthea runs in a container with no network access. HAPI has no login, so its port is on
 localhost only. `fab-load` sends the hospital and practitioner bundles first, checks every entry
-of every transaction, refuses a server that already has patients, and compares the final patient
-count. It saves the versions, the counts and a checksum of the bundles.
+of every transaction, refuses a server that already has patients, hospitals or practitioners, and
+compares the final patient count. It saves the image digests, the counts and a checksum of the
+bundles, and never overwrites a record. After a failed load, run `docker compose down` first.
 
 ## Development
 

@@ -1,11 +1,13 @@
 """Load Synthea's FHIR R4 transaction bundles into a FHIR server: `fab-load`.
 
 Patient bundles refer to hospitals and practitioners by identifier, so their bundles are loaded
-first. Every entry of every transaction must succeed. A server that already has patients is
-refused, because a second load would duplicate them.
+first. Every entry of every transaction must succeed. A server that already has any of these
+resources is refused, because a second load would duplicate patients. After a failed load, start
+again with an empty server: part of the data, or a request that timed out, may have been saved.
 
     fab-load --bundles <synthea output>/fhir --fhir-url http://127.0.0.1:8080/fhir \\
-        --out results/synthea_load.json --synthea "v4.0.0, seed 42" --server "HAPI FHIR v8.12.0-2"
+        --out results/synthea_load.json --synthea "v4.0.0, seed 42" \\
+        --java "eclipse-temurin:17-jre@sha256:..." --server "hapiproject/hapi:v8.12.0-2@sha256:..."
 """
 
 from __future__ import annotations
@@ -22,6 +24,7 @@ from pathlib import Path
 import httpx
 
 FIRST = ("hospitalInformation", "practitionerInformation")
+MUST_BE_EMPTY = ("Patient", "Organization", "Location", "Practitioner")
 FHIR_JSON = "application/fhir+json"
 
 
@@ -46,7 +49,13 @@ def bundle_files(folder: Path) -> list[Path]:
 
 
 def count(http: httpx.Client, resource: str) -> int:
-    r = http.get(resource, params={"_summary": "count", "_total": "accurate"})
+    # HAPI reuses the result of an identical recent search unless told not to, so without this
+    # header a count could be out of date.
+    r = http.get(
+        resource,
+        params={"_summary": "count", "_total": "accurate"},
+        headers={"Cache-Control": "no-cache"},
+    )
     r.raise_for_status()
     return int(r.json()["total"])
 
@@ -81,8 +90,11 @@ def load(http: httpx.Client, files: Sequence[Path], log=print) -> dict:
     fhir_version = capability.get("fhirVersion", "")
     if not fhir_version.startswith("4.0"):
         raise LoadError(f"the server speaks FHIR {fhir_version or 'unknown'}, not R4")
-    if existing := count(http, "Patient"):
-        raise LoadError(f"the server already has {existing} patients; start an empty one")
+    for resource in MUST_BE_EMPTY:
+        if existing := count(http, resource):
+            raise LoadError(
+                f"the server already has {existing} {resource} resources; start an empty one"
+            )
     created: Counter = Counter()
     checksum = hashlib.sha256()
     start = time.perf_counter()
@@ -126,8 +138,8 @@ def main(argv: list[str] | None = None) -> None:
             headers={"Accept": FHIR_JSON},
         ) as http:
             loaded = load(http, files)
-    except (LoadError, httpx.HTTPError) as e:
-        raise SystemExit(f"fab-load: {e}") from e
+    except (LoadError, httpx.HTTPError, ValueError, KeyError) as e:  # also unexpected replies
+        raise SystemExit(f"fab-load: {type(e).__name__}: {e}") from e
     record = {
         "synthea": args.synthea,
         "java": args.java,

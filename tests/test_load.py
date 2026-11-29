@@ -1,6 +1,7 @@
 """Loading Synthea bundles, against a fake FHIR server (no Docker, no network)."""
 
 import json
+import os
 import subprocess
 from pathlib import Path
 
@@ -26,6 +27,7 @@ class FakeServer:
     def __init__(self, status=lambda t: "201 Created", patients=0, fhir="4.0.1", http_status=200):
         self.status, self.patients, self.fhir = status, patients, fhir
         self.http_status = http_status
+        self.existing: dict[str, int] = {}
         self.posted: list[list[str]] = []
 
     def __call__(self, request: httpx.Request) -> httpx.Response:
@@ -33,8 +35,10 @@ class FakeServer:
         if path == "metadata":
             software = {"name": "Fake", "version": "1"}
             return httpx.Response(200, json={"fhirVersion": self.fhir, "software": software})
-        if path == "Patient":
-            return httpx.Response(200, json={"total": self.patients})
+        if request.method == "GET":
+            assert request.headers["Cache-Control"] == "no-cache"  # no reused HAPI searches
+            total = self.patients if path == "Patient" else self.existing.get(path, 0)
+            return httpx.Response(200, json={"total": total})
         assert request.method == "POST" and path == ""
         types = [e["resource"]["resourceType"] for e in json.loads(request.content)["entry"]]
         self.posted.append(types)
@@ -114,7 +118,7 @@ def test_checksum_changes_with_the_data(folder):
 @pytest.mark.parametrize(
     ("server", "message"),
     [
-        (FakeServer(patients=3), "already has 3 patients"),
+        (FakeServer(patients=3), "already has 3 Patient resources"),
         (FakeServer(fhir="5.0.0"), "FHIR 5.0.0, not R4"),
         (FakeServer(http_status=400), "hospitalInformation1.json: HTTP 400"),
         (
@@ -127,6 +131,15 @@ def test_checksum_changes_with_the_data(folder):
 def test_load_stops_on_problems(folder, server, message):
     with pytest.raises(LoadError, match=message):
         load(server.client(), bundle_files(folder), log=lambda m: None)
+
+
+@pytest.mark.parametrize("resource", ["Organization", "Location", "Practitioner"])
+def test_a_partly_loaded_server_is_refused(folder, resource):
+    server = FakeServer()
+    server.existing[resource] = 5
+    with pytest.raises(LoadError, match=f"already has 5 {resource}"):
+        load(server.client(), bundle_files(folder), log=lambda m: None)
+    assert server.posted == []
 
 
 def test_load_stops_if_the_server_has_another_patient_count(folder):
@@ -151,13 +164,32 @@ def test_only_transactions_are_sent(folder):
         load(FakeServer().client(), bundle_files(folder), log=lambda m: None)
 
 
-def test_existing_record_is_never_overwritten(folder):
+ARGS = ["--synthea", "s", "--server", "h", "--java", "j"]
+
+
+def test_existing_record_is_never_overwritten(folder, monkeypatch, capsys):
+    monkeypatch.setattr(httpx, "Client", lambda **kw: pytest.fail("contacted the server"))
     out = folder / "record.txt"
     out.write_text("keep")
-    args = ["--bundles", str(folder), "--out", str(out), "--synthea", "s", "--server", "h"]
-    with pytest.raises(SystemExit):
-        main([*args, "--java", "j"])
+    with pytest.raises(SystemExit) as e:
+        main(["--bundles", str(folder), "--out", str(out), *ARGS])
+    assert e.value.code == 2 and "already exists" in capsys.readouterr().err
     assert out.read_text() == "keep"
+
+
+def test_unexpected_reply_is_a_short_error(folder, monkeypatch):
+    def bad_count(request):
+        if request.url.path.endswith("metadata"):
+            return httpx.Response(200, json={"fhirVersion": "4.0.1"})
+        return httpx.Response(200, json={"no": "total"})
+
+    client = httpx.Client
+    transport = httpx.MockTransport(bad_count)
+    monkeypatch.setattr(httpx, "Client", lambda **kw: client(transport=transport, **kw))
+    out = folder / "record.txt"
+    with pytest.raises(SystemExit, match="fab-load: KeyError"):
+        main(["--bundles", str(folder), "--out", str(out), *ARGS])
+    assert not out.exists()
 
 
 def test_compose_publishes_on_localhost_only_and_pins_the_image():
@@ -175,7 +207,8 @@ def test_synthea_script_refuses_another_jar_and_a_used_folder(tmp_path):
     jar.write_bytes(b"not synthea")
 
     def run(*args):
-        return subprocess.run(["sh", script, *args], capture_output=True, text=True)
+        env = {**os.environ, "CDPATH": str(tmp_path)}
+        return subprocess.run(["sh", script, *args], capture_output=True, text=True, env=env)
 
     assert run().returncode == 2
     wrong = run(str(jar), str(out))
