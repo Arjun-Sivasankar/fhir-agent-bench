@@ -117,6 +117,8 @@ async def run_benchmark(
     rows = [done[i] for i in ids if i in done]
     summary = aggregate(rows)
     summary["run_errors"] = sum(bool(r["run"].get("error")) for r in rows)
+    # questions where the token limit cut off at least one model reply
+    summary["cut_off"] = sum("length" in r["run"].get("finish_reasons", []) for r in rows)
     return summary
 
 
@@ -189,7 +191,9 @@ def main(argv: list[str] | None = None) -> None:
     )
     ap.add_argument("--backend", default="", help="serving stack, e.g. 'vllm 0.x' or 'mlx-lm'")
     ap.add_argument("--hardware", default="", help="where the model runs")
-    ap.add_argument("--model-revision", default="", help="model commit the server loaded")
+    ap.add_argument(
+        "--model-revision", default="", help="model commit the server loaded, saved as given"
+    )
     ap.add_argument("--max-tokens", type=int, default=1024, help="limit per model call")
     ap.add_argument(
         "--stop", action="append", default=[], help="extra stop string (repeat for several)"
@@ -206,6 +210,12 @@ def main(argv: list[str] | None = None) -> None:
         ap.error("give --model-kind or --provider")
     if args.provider and args.model_kind == "stub-gold":
         ap.error("--provider runs a real model; do not combine it with --model-kind stub-gold")
+    if args.provider and args.disable_thinking:
+        ap.error("--disable-thinking is for local vLLM or MLX-LM servers, not for --provider")
+    if args.max_tokens < 1:
+        ap.error("--max-tokens must be at least 1")
+    if not all(args.stop):
+        ap.error("--stop must not be empty")
     preset = PROVIDERS.get(args.provider, {})
     if preset:
         args.model_kind = "openai"
@@ -288,6 +298,7 @@ def main(argv: list[str] | None = None) -> None:
                     "refusal_correct",
                     "format_failures",
                     "run_errors",
+                    "cut_off",
                 )
             },
             indent=2,

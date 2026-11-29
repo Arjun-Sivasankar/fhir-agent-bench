@@ -301,5 +301,50 @@ def test_model_options_are_saved_and_checked_on_resume(tmp_path, monkeypatch):
     meta = json.loads((tmp_path / "q.json").read_text(encoding="utf-8"))["meta"]
     assert (meta["max_tokens"], meta["stop"]) == (99, ["<|endoftext|>"])
     assert meta["thinking_disabled"] and meta["model_revision"] == "abc"
-    with pytest.raises(SystemExit, match="thinking_disabled"):
-        main([*args, "--stop", "<|endoftext|>", "--max-tokens", "99"])
+    changes = {
+        "max_tokens": ["--stop", "<|endoftext|>", "--disable-thinking", "--max-tokens", "98"],
+        "stop": ["--stop", "other", "--disable-thinking", "--max-tokens", "99"],
+        "thinking_disabled": ["--stop", "<|endoftext|>", "--max-tokens", "99"],
+        "model_revision": [*options, "--model-revision", "def"],
+    }
+    for setting, changed in changes.items():
+        with pytest.raises(SystemExit, match=setting):
+            main([*args, *changed])
+
+
+@pytest.mark.parametrize(
+    ("options", "message"),
+    [
+        (["--provider", "opencode-go", "--disable-thinking"], "local vLLM or MLX-LM"),
+        (["--model-kind", "stub-gold", "--max-tokens", "0"], "at least 1"),
+        (["--model-kind", "stub-gold", "--stop", ""], "must not be empty"),
+    ],
+)
+def test_bad_options_are_refused_before_a_client_is_made(
+    tmp_path, monkeypatch, capsys, options, message
+):
+    import fhir_agent_bench.runner as runner
+
+    monkeypatch.setattr(runner, "make_chat_model", lambda *a, **k: pytest.fail("made a client"))
+    monkeypatch.setenv("OPENCODE_API_KEY", "x")
+    with pytest.raises(SystemExit):
+        main(["--name", "x", "--model", "m", "--results-dir", str(tmp_path), *options])
+    assert message in capsys.readouterr().err
+    assert not list(tmp_path.iterdir())
+
+
+def test_cut_off_replies_are_counted(tmp_path, monkeypatch):
+    import fhir_agent_bench.runner as runner
+
+    def fake_make_chat_model(*args, **kwargs):
+        reply = final_message([])
+        reply.response_metadata["finish_reason"] = "length"
+        return ScriptedModel(script=[reply])
+
+    monkeypatch.setattr(runner, "make_chat_model", fake_make_chat_model)
+    args = ["--name", "c", "--model-kind", "openai", "--base-url", "http://127.0.0.1:9/v1"]
+    args += ["--model", "m", "--hardware", "h", "--questions", str(QUESTIONS_PATH)]
+    main([*args, "--limit", "1", "--results-dir", str(tmp_path)])
+    assert json.loads((tmp_path / "c.json").read_text(encoding="utf-8"))["summary"]["cut_off"] == 1
+    row = json.loads((tmp_path / "c.jsonl").read_text(encoding="utf-8"))
+    assert row["run"]["finish_reasons"] == ["length"]
