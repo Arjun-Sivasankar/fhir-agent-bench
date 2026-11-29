@@ -28,6 +28,8 @@ def _write(folder, name, i, **meta):
         "n": 3,
         "n_completed": 3 - i % 2,
         **scores,
+        "missed_refusals": 4,
+        "false_refusals": 5,
         "format_failures": 1,
         "cut_off": 2,
         "run_errors": i,
@@ -74,8 +76,9 @@ def test_tables_use_each_runs_own_numbers(results):
     text = build(results)
     assert "**Hardware and software: Mac <M4>; mlx**" in text
     first, second = RUNS[0][0], RUNS[1][0]
-    assert f"| {first} | 0.900 | 0.800 | 0.100 | 0.750 | 1 | 2 | 1 | 2.5 | 4.2 / 9.9 |" in text
-    assert f"| {second} | 0.900 | 0.800 | 0.200 | 0.750 | 1 | 2 | 2 | 2.5 | 4.2 / 9.9 |" in text
+    end = "2.5 | 4.2 / 9.9 |"
+    assert f"| {first} | 0.900 | 0.800 | 0.100 | 0.750 | 4 | 5 | 1 | 2 | 1 | {end}" in text
+    assert f"| {second} | 0.900 | 0.800 | 0.200 | 0.750 | 4 | 5 | 1 | 2 | 2 | {end}" in text
     assert "| Model | lookup (n=2) | multi step (n=1) |" in text
     assert f"| {second} | 0.500 | 0.800 |" in text
     assert f"{second}: `{RUNS[1][2]}` at `rev2`" in text and "`0123456789abcdef`" in text
@@ -84,8 +87,17 @@ def test_tables_use_each_runs_own_numbers(results):
 
 
 def test_how_wrong_formats_count_is_explained(results):
-    text = "counts as no answer and as not refusing, even if it says it refuses"
-    assert text in build(results) and text in build_page(results)
+    for text in (
+        "counts as no answer and as not refusing, even if it says it refuses",
+        "a refusal in the wrong format counts as a right decision",
+    ):
+        assert text in build(results) and text in build_page(results)
+
+
+def test_missed_and_wrong_refusals_have_their_own_columns(results):
+    head = next(line for line in build(results).splitlines() if line.startswith("| Model | Right"))
+    columns = [c.strip() for c in head.strip("|").split("|")]
+    assert columns[4:7] == ["Right refusal decision", "Missed refusals", "Wrong refusals"]
 
 
 def test_no_note_when_every_model_has_a_result(results):

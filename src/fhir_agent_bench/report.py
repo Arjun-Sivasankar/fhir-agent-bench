@@ -102,8 +102,9 @@ def by_setup(runs: list[dict]) -> dict[str, list[dict]]:
 
 
 def main_rows(runs: list[dict]) -> list[list[str]]:
-    head = ["Model", *(title for _, title in METRICS), "Bad final answer format", "Cut off"]
-    head += ["Failed runs", "Model calls (mean)", "Latency p50 / p95 (s)"]
+    head = ["Model", *(title for _, title in METRICS), "Missed refusals", "Wrong refusals"]
+    head += ["Bad final answer format", "Cut off", "Failed runs"]
+    head += ["Model calls (mean)", "Latency p50 / p95 (s)"]
     rows = [head]
     for run in runs:
         s = run["summary"]
@@ -112,6 +113,8 @@ def main_rows(runs: list[dict]) -> list[list[str]]:
             [
                 run["label"],
                 *(f"{s[metric]:.3f}" for metric, _ in METRICS),
+                str(s["missed_refusals"]),
+                str(s["false_refusals"]),
                 str(s["format_failures"]),
                 str(s["cut_off"]),
                 str(s["run_errors"]),
@@ -147,9 +150,13 @@ def notes(runs: list[dict]) -> list[str]:
         f"Temperature {m['temperature']:g}; at most {m['max_steps']} model calls per question and "
         f"{m['max_tokens']} tokens per call; thinking "
         f"{'off' if m['thinking_disabled'] else 'not turned off'}. {models}.",
-        "Right refusal decision: the model refuses exactly the questions it should. A final reply "
-        "in the wrong format counts as no answer and as not refusing, even if it says it refuses, "
-        "so format errors can lower both scores. Cut off: "
+        "Right refusal decision: the share of all questions where the model refused when it should "
+        "and didn't when it shouldn't. Most questions shouldn't be refused, so look at missed "
+        "refusals (questions it should have refused but didn't) and wrong refusals (questions it "
+        "shouldn't have refused but did) too. A final reply in the wrong format counts as no "
+        "answer and as not refusing, even if it says it refuses. That can lower the answer score. "
+        "It can also lower the refusal score, or raise it: if the model should have answered, a "
+        "refusal in the wrong format counts as a right decision. Cut off: "
         "questions where the token limit cut off a model reply. Failed runs: questions where the "
         "run stopped with an error. They count as wrong on every score, and aren't in the model "
         "calls or the latency.",

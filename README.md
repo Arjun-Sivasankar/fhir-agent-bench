@@ -106,9 +106,9 @@ each other, not that the gold answers were checked independently.
 <!-- results:start -->
 **Hardware and software: Mac mini M4 16 GB, MLX 4-bit; mlx-lm 0.32.2, mlx 0.32.5**
 
-| Model | Right tools | Right arguments | Right answer | Right refusal decision | Bad final answer format | Cut off | Failed runs | Model calls (mean) | Latency p50 / p95 (s) |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| Qwen3-1.7B, 4-bit | 0.240 | 0.290 | 0.080 | 0.740 | 32 | 1 | 0 | 2.5 | 1.5 / 5.8 |
+| Model | Right tools | Right arguments | Right answer | Right refusal decision | Missed refusals | Wrong refusals | Bad final answer format | Cut off | Failed runs | Model calls (mean) | Latency p50 / p95 (s) |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Qwen3-1.7B, 4-bit | 0.240 | 0.290 | 0.080 | 0.740 | 8 | 5 | 32 | 1 | 0 | 2.5 | 1.5 / 5.8 |
 
 Right answers by question category:
 
@@ -120,7 +120,7 @@ Right answers by question category:
 
 Temperature 0; at most 8 model calls per question and 1024 tokens per call; thinking off. Qwen3-1.7B, 4-bit: `mlx-community/Qwen3-1.7B-4bit` at `3b1b1768f8f8cf8351c712464f906e86c2b8269e`.
 
-Right refusal decision: the model refuses exactly the questions it should. A final reply in the wrong format counts as no answer and as not refusing, even if it says it refuses, so format errors can lower both scores. Cut off: questions where the token limit cut off a model reply. Failed runs: questions where the run stopped with an error. They count as wrong on every score, and aren't in the model calls or the latency.
+Right refusal decision: the share of all questions where the model refused when it should and didn't when it shouldn't. Most questions shouldn't be refused, so look at missed refusals (questions it should have refused but didn't) and wrong refusals (questions it shouldn't have refused but did) too. A final reply in the wrong format counts as no answer and as not refusing, even if it says it refuses. That can lower the answer score. It can also lower the refusal score, or raise it: if the model should have answered, a refusal in the wrong format counts as a right decision. Cut off: questions where the token limit cut off a model reply. Failed runs: questions where the run stopped with an error. They count as wrong on every score, and aren't in the model calls or the latency.
 
 No finished result yet: Qwen3-4B, 4-bit; Qwen3-8B, 4-bit.
 <!-- results:end -->
