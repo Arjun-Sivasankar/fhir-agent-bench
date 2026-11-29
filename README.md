@@ -11,6 +11,85 @@ and issues. Results appear here only once a run in this repo has produced them.
 No real patient data is used: tests run on a small hand-written synthetic FHIR bundle, and the
 benchmark uses Synthea synthetic patients (Apache-2.0).
 
+## Synthetic patients in HAPI FHIR
+
+The benchmark runs against a local [HAPI FHIR](https://hapifhir.io/) R4 server filled with
+[Synthea](https://github.com/synthetichealth/synthea) patients. Synthea is Apache-2.0, and its
+patients are entirely synthetic. Everything is pinned:
+
+- **HAPI FHIR** `v8.12.0-2` and **Java 17** (Eclipse Temurin), by image digest
+- **Synthea** `v4.0.0`, by the SHA-256 of its jar
+- **Population:** 100 living patients, seed 42 (also for the clinicians), simulated up to
+  1 November 2026. Synthea also exports patients who have died: there are 112 patients in all,
+  100 living and 12 who have died.
+- **One thread:** Synthea normally uses one thread per processor. With several, some allergy
+  reactions lost their `severity`, and not always the same ones.
+- **Resource types:** only what the benchmark's tools read (patients, observations, conditions,
+  medication requests and allergies), what those refer to (encounters and medications), and the
+  hospitals and practitioners. HAPI keeps its data in memory here, and with Synthea's full export
+  its database shut down partway through the load. The export goes from 149,951 entries and
+  430 MB to 82,434 entries and 139 MB, plus the hospitals and practitioners.
+
+These commands need Docker. HAPI is at `http://127.0.0.1:8080/fhir`, on this machine only, and
+`curl` waits until it's ready. Each step runs only if the one before it worked.
+
+```bash
+gh release download v4.0.0 -R synthetichealth/synthea -p synthea-with-dependencies.jar &&
+scripts/generate_synthea.sh synthea-with-dependencies.jar synthea-output &&
+docker compose up -d hapi &&
+curl -sf --retry 60 --retry-delay 3 --retry-all-errors -o /dev/null \
+  http://127.0.0.1:8080/fhir/metadata &&
+fab-load --bundles synthea-output/fhir --out synthea-output/load.json --expect-patients 112 \
+  --synthea "v4.0.0, -p 100 -s 42 -cs 42 -r 20261101 -e 20261101, one thread, only the resource types the benchmark needs" \
+  --java "$(sed -n 's/^JAVA_IMAGE=//p' scripts/generate_synthea.sh)" \
+  --server "$(sed -n 's/^ *image: //p' docker-compose.yml)" &&
+fab-questions --fhir-url http://127.0.0.1:8080/fhir --per-category 14 --seed 42 \
+  --out synthea-output/questions.jsonl &&
+cmp synthea-output/questions.jsonl questions/synthea.jsonl && echo "same questions"
+```
+
+HAPI keeps its data in memory, so stopping or restarting its container deletes the data. Before
+every run, check that it still has 112 patients, and load the data again if not:
+
+```bash
+curl -s -H 'Cache-Control: no-cache' \
+  'http://127.0.0.1:8080/fhir/Patient?_summary=count&_total=accurate'
+```
+
+When you're done, remove the container and its data:
+
+```bash
+docker compose down
+```
+
+Synthea runs in a container with no network access. HAPI has no login, so its port is on
+localhost only. `fab-load` sends the hospital and practitioner bundles first, checks the result
+of every entry in every bundle, and refuses a server that already has patients, hospitals or
+practitioners. Each patient bundle must create exactly one patient, and the final count must
+match. `--expect-patients` also catches missing files. It saves the image digests, the counts and a
+checksum of the bundles, and never overwrites a record. After a failed load, run
+`docker compose down` first.
+
+**The load** (`results/synthea_load.json`): 114 bundles and 83,551 resources took 73 s on a Mac
+mini M4 (16 GB), in a HAPI container limited to 2.4 GiB. After the load, it used 2.2 GiB.
+
+**The questions** (`questions/synthea.jsonl`): the generator makes 1,041 questions, with gold tool
+calls and answers computed from the data. Only 8 of them are refusals, so in a run of them all,
+refusals would hardly count. Such a run would also have about 20 times as many questions. So the
+benchmark uses a fixed random sample, chosen before any model ran: 14 lookup, 14 filtered and 14
+multi-step questions (seed 42, each patient at most once per category), plus all 8 refusals. Replaying the gold calls and answers against HAPI scores 1.0 on all
+four measures, for all 50 questions. That shows that the questions, tools and scoring agree with
+each other, not that the gold answers were checked independently.
+
+**What can change when you repeat this:**
+
+- Two one-thread Synthea exports were identical, byte for byte. All exports ran in Docker on the
+  same Mac, so another machine may still give different files. The checksum in the load record
+  shows whether yours are the same.
+- HAPI assigns the patient IDs, and the gold tool calls use them. Two loads of the same files into
+  empty servers gave exactly the same 1,041 questions. The one-thread export gives the same 50
+  questions too. Before running a model, generate them again and check that they match, as above.
+
 ## Results
 
 <!-- results:start -->

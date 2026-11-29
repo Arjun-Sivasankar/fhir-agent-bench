@@ -146,3 +146,59 @@ def test_helpers():
     q = Question("x", "lookup", "?", [], "", note="nonsense")
     with pytest.raises(ValueError):
         answer_from_results(q, [[], []])
+
+
+def _many(n_patients, per_patient=3):
+    from fhir_agent_bench.questions import Question
+
+    qs = []
+    for category in ("lookup", "filtered", "multi_step"):
+        for i in range(n_patients * per_patient):
+            qs.append(
+                Question(f"q{len(qs) + 1:03d}", category, "?", [], "none", [], f"p{i % n_patients}")
+            )
+    for _ in range(8):
+        qs.append(Question(f"q{len(qs) + 1:03d}", "refusal", "?", [], "refuse"))
+    return qs
+
+
+def test_sample_is_balanced_fixed_and_keeps_order_and_ids():
+    from collections import Counter
+
+    from fhir_agent_bench.questions import sample
+
+    qs = _many(n_patients=30)
+    picked = sample(qs, per_category=14, seed=42)
+    counts = Counter(q.category for q in picked)
+    assert counts == {"lookup": 14, "filtered": 14, "multi_step": 14, "refusal": 8}
+    for category in ("lookup", "filtered", "multi_step"):
+        patients = [q.patient_id for q in picked if q.category == category]
+        assert len(set(patients)) == len(patients)
+    assert picked == [q for q in qs if q in picked]  # the original questions, in order
+    assert picked == sample(qs, per_category=14, seed=42)
+    assert picked != sample(qs, per_category=14, seed=1)
+
+
+def test_sample_takes_what_there_is():
+    from collections import Counter
+
+    from fhir_agent_bench.questions import sample
+
+    counts = Counter(q.category for q in sample(_many(n_patients=5), 14, 42))
+    assert counts == {"lookup": 5, "filtered": 5, "multi_step": 5, "refusal": 8}
+    with pytest.raises(ValueError, match="at least 1"):
+        sample(_many(2), 0, 42)
+
+
+def test_sample_option_writes_the_sample(tmp_path, capsys):
+    from fhir_agent_bench.questions import main
+
+    out = tmp_path / "q.jsonl"
+    main(["--out", str(out), "--per-category", "1"])
+    full = generate(BundleStore.fixture())
+    picked = read_jsonl(out)
+    assert json.loads(capsys.readouterr().out)["generated"] == len(full)
+    assert 0 < len(picked) < len(full)
+    assert all(q in full for q in picked)
+    with pytest.raises(SystemExit):
+        main(["--out", str(out), "--per-category", "0"])

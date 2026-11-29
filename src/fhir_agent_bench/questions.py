@@ -26,6 +26,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import random
 import re
 from collections import Counter
 from dataclasses import asdict, dataclass, field
@@ -293,6 +294,26 @@ def generate(store: FhirStore) -> list[Question]:
     return qs
 
 
+def sample(questions: list[Question], per_category: int, seed: int) -> list[Question]:
+    """A fixed random sample: every refusal, and up to `per_category` questions from each other
+    category, with each patient at most once per category. Keeps the original order and IDs."""
+    if per_category < 1:
+        raise ValueError("per_category must be at least 1")
+    rng = random.Random(seed)
+    keep = {q.id for q in questions if q.category == "refusal"}
+    for category in sorted({q.category for q in questions} - {"refusal"}):
+        pool = [q for q in questions if q.category == category]
+        rng.shuffle(pool)
+        patients: set[str | None] = set()
+        for q in pool:
+            if len(patients) == per_category:
+                break
+            if q.patient_id not in patients:
+                patients.add(q.patient_id)
+                keep.add(q.id)
+    return [q for q in questions if q.id in keep]
+
+
 def write_jsonl(questions: list[Question], path: Path) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
     with open(path, "w", encoding="utf-8", newline="\n") as f:
@@ -318,11 +339,22 @@ def main(argv: list[str] | None = None) -> None:
     ap = argparse.ArgumentParser(prog="fab-questions", description=__doc__)
     ap.add_argument("--fhir-url", default="", help="HAPI FHIR R4 base URL (default: fixture)")
     ap.add_argument("--out", type=Path, default=Path("questions/fixture.jsonl"))
+    ap.add_argument(
+        "--per-category",
+        type=int,
+        help="keep every refusal, but only this many questions from each other category",
+    )
+    ap.add_argument("--seed", type=int, default=42, help="for --per-category")
     args = ap.parse_args(argv)
+    if args.per_category is not None and args.per_category < 1:
+        ap.error("--per-category must be at least 1")
     store = HapiStore(args.fhir_url) if args.fhir_url else BundleStore.fixture()
     qs = generate(store)
+    total = len(qs)
+    if args.per_category is not None:
+        qs = sample(qs, args.per_category, args.seed)
     write_jsonl(qs, args.out)
-    print(json.dumps({"wrote": str(args.out), **stats(qs)}, indent=2))
+    print(json.dumps({"wrote": str(args.out), "generated": total, **stats(qs)}, indent=2))
 
 
 if __name__ == "__main__":

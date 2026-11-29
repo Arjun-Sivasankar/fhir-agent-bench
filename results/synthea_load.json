@@ -1,0 +1,28 @@
+{
+  "synthea": "v4.0.0, -p 100 -s 42 -cs 42 -r 20261101 -e 20261101, one thread, only the resource types the benchmark needs",
+  "java": "eclipse-temurin:17-jre@sha256:541b08fc7f494edf14e436ff6bfb55767e4a115c87bfc547b8c5de957b58737f",
+  "server": "hapiproject/hapi:v8.12.0-2@sha256:0ff86aac4c7bd13a1ee226444a70263bb46ed1c28ef543c30a44f865b80ca04e",
+  "bundles": 114,
+  "bundles_sha256": "c911f5bf5944ca125310a35604d26ecdc4764f65bdfc95ad60287f4936a3121d",
+  "patients": 112,
+  "created": {
+    "AllergyIntolerance": 135,
+    "Condition": 3957,
+    "Encounter": 7156,
+    "Location": 280,
+    "Medication": 1954,
+    "MedicationRequest": 5531,
+    "Observation": 63589,
+    "Organization": 279,
+    "Patient": 112,
+    "Practitioner": 279,
+    "PractitionerRole": 279
+  },
+  "fhir_version": "4.0.1",
+  "server_software": {
+    "name": "HAPI FHIR Server",
+    "version": "8.12.0"
+  },
+  "load_seconds": 73.0,
+  "finished_utc": "2026-11-29T15:44:29+00:00"
+}

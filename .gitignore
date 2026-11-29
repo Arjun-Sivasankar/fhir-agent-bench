@@ -10,3 +10,5 @@ __pycache__/
 /site/
 # Internal working notes, not published
 docs/PLAN.md
+synthea-output/
+synthea-with-dependencies.jar
